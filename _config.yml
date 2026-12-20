@@ -247,15 +247,6 @@ giscus:
 # PRO version only!
 # tinyletter:            <username>
 
-# Setting a ChannelIO ID will enable the chat widget.
-# Active only when JEKYLL_ENV=production (GitHub Actions).
-# Set enabled: false to disable even in production.
-# https://docs.channel.io/help/en
-channel_io:
-  plugin_key:  e99f88b7-5722-4f32-8771-08cff75455ee
-  language:    en # en, ko, ja
-  enabled:     true
-
 
 # Hydejack Settings
 # ----------------------------------------------------------------------------------------
