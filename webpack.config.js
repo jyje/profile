@@ -64,7 +64,7 @@ const babelPresetModern = {
     [
       "babel-plugin-polyfill-corejs3",
       {
-        method: "entry-global",
+        method: "usage-global",
         version: "3.49",
         targets: {
           esmodules: true,
@@ -138,6 +138,7 @@ module.exports = [
       module: {
         rules: [{
           test: /(\.jsx|\.js)$/,
+          exclude: /node_modules/,
           loader: "babel-loader",
           options: babelPresetModern,
         }, {
@@ -175,6 +176,7 @@ module.exports = [
       module: {
         rules: [{
           test: /(\.jsx|\.js)$/,
+          exclude: /node_modules/,
           resolve: {
             fullySpecified: false,
           },
