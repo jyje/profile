@@ -206,4 +206,4 @@ This site is my professional profile page. It contains career documents such as 
   {% include components/dingbat.html %}
 </div>
 
-![Logo of this site](/assets/icons/icon-128x128.png){:.centered style="margin-top:10rem; margin-bottom:10rem;"}
+![Logo of this site](/assets/icons/icon-128x128.png){:.centered width="128" height="128" style="margin-top:10rem; margin-bottom:10rem;"}
