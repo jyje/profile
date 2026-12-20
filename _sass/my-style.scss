@@ -243,3 +243,32 @@ footer .commit-rev {
     cursor: not-allowed;
   }
 }
+
+// =============================================================================
+// Accessibility & Rendering Optimizations
+// =============================================================================
+
+// Skip layout/paint work for off-screen cards on long portfolio/post lists
+main.layout-portfolio .work-item,
+main:not(.layout-resume):not(.layout-portfolio):not(.layout-cv) .column .project-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 320px;
+}
+
+@media print {
+  main.layout-portfolio .work-item,
+  main:not(.layout-resume):not(.layout-portfolio):not(.layout-cv) .column .project-card {
+    content-visibility: visible;
+    contain-intrinsic-size: none;
+  }
+}
+
+// Respect user motion preferences
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

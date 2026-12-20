@@ -11,3 +11,11 @@
 <meta name="application-name" content="{{ site.title }}">
 
 <meta name="generator" content="Hydejack v9.2.1" />
+<meta name="color-scheme" content="light dark">
+<script>
+  try {
+    var dm = localStorage.getItem('hydejack-dark-mode');
+    if (dm === 'true' || dm === 'dark') document.documentElement.style.colorScheme = 'dark';
+    else if (dm === 'false' || dm === 'light') document.documentElement.style.colorScheme = 'light';
+  } catch (e) {}
+</script>
