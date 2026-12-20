@@ -1,0 +1,106 @@
+name: Lighthouse Audit
+
+on:
+  workflow_run:
+    workflows: ["Publish GitHub Pages"]
+    types: [completed]
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: "lighthouse-audit"
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Measure deployed site
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Restore Playwright browser cache
+        id: playwright-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Chromium for Lighthouse
+        run: |
+          if [[ '${{ steps.playwright-cache.outputs.cache-hit }}' == 'true' ]]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install chromium --with-deps
+          fi
+          chrome_path=$(node -p 'require("playwright").chromium.executablePath()')
+          test -x "$chrome_path"
+          printf 'CHROME_PATH=%s\n' "$chrome_path" >> "$GITHUB_ENV"
+
+      - name: Save Playwright browser cache
+        if: steps.playwright-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
+
+      - name: Run Lighthouse audit
+        env:
+          SITE_URL: https://jyje.online
+          AUDIT_LABEL: ${{ github.sha }}
+          LIGHTHOUSE_OUTPUT: ${{ runner.temp }}/lighthouse
+        run: |
+          AUDIT_LABEL="${AUDIT_LABEL:0:7}" node scripts/audit-lighthouse.js
+
+      - name: Upload Lighthouse reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-report
+          path: ${{ runner.temp }}/lighthouse
+
+      - name: Publish SVG gauges and update README
+        run: |
+          cp scripts/update-lighthouse-readme.js "$RUNNER_TEMP/"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          if git ls-remote --exit-code origin refs/heads/lighthouse-results; then
+            git fetch origin refs/heads/lighthouse-results
+            git switch --detach FETCH_HEAD
+          else
+            status=$?
+            [[ "$status" == 2 ]] || exit "$status"
+            git switch --orphan lighthouse-results
+            git rm -rf . || true
+          fi
+          cp "$RUNNER_TEMP"/lighthouse/*.svg .
+          git add -- lighthouse-*.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "🤖 ci(seo): refresh Lighthouse SVG gauges"
+          fi
+          image_revision=$(git rev-parse HEAD)
+          git fetch origin refs/heads/main
+          git switch --detach FETCH_HEAD
+          node "$RUNNER_TEMP/update-lighthouse-readme.js" "$RUNNER_TEMP/lighthouse" "$image_revision"
+          git add -- README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "📄 docs(seo): update Lighthouse audit table in README"
+          fi
+          git push --atomic origin "$image_revision:refs/heads/lighthouse-results" HEAD:refs/heads/main
