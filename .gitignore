@@ -41,3 +41,9 @@ _data/deploy.yml
 
 # Playwright MCP
 .playwright-mcp/
+
+# Local tooling / scratch directories
+.venv-pdf/
+.mypy_cache/
+.ruby-lsp/
+tmp/
