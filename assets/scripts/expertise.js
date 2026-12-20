@@ -1,4 +1,3 @@
-<script>
 (function() {
   var COLORS = {
     '1': '#2166ac', '2': '#4393c3', '3': '#31a354',
@@ -94,4 +93,3 @@
   var ps = document.getElementById('_pushState');
   if (ps) ps.addEventListener('hy-push-state-after', processExpertise);
 })();
-</script>
