@@ -404,6 +404,8 @@ exclude:
   - assets/bower_components/katex/test
   - assets/bower_components/katex/website
   - assets/bower_components/katex/dockers
+  - assets/bower_components/MathJax
+  - assets/bower_components/html5shiv
 include:
   - .well-known
   - LICENSE.md
@@ -489,7 +491,8 @@ compress_html:
 
 sass:
   style:               compressed
-  quiet_deps:           true
+  quiet_deps:          true
+  sourcemap:           never
 
 mermaid:
   src:                 https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js
