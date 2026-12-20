@@ -62,11 +62,14 @@ layout: compress
     }
   }
   function scheduleLoad() {
-    if ("requestIdleCallback" in w) {
-      w.requestIdleCallback(l, { timeout: 3000 });
-    } else {
-      w.setTimeout(l, 1500);
+    var events = ["pointerdown", "keydown", "scroll", "touchstart"];
+    var fallbackTimer = w.setTimeout(l, 8000);
+    function onInteract() {
+      w.clearTimeout(fallbackTimer);
+      events.forEach(function(ev) { w.removeEventListener(ev, onInteract); });
+      l();
     }
+    events.forEach(function(ev) { w.addEventListener(ev, onInteract, { passive: true, once: true }); });
   }
   if (document.readyState === "complete") {
     scheduleLoad();

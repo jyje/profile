@@ -1,7 +1,7 @@
 (function() {
   var YEAR_PX = 28;
   var COLORS = {
-    '1': '#2166ac', '2': '#4393c3', '3': '#31a354',
+    '1': '#2166ac', '2': '#1d6a96', '3': '#1f7a3d',
     '4': '#762a83', '5': '#680c2c'
   };
   var PHASE_LABELS_EN = {

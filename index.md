@@ -217,4 +217,4 @@ items:
   {% include components/dingbat.html %}
 </div>
 
-![이 사이트의 로고](/assets/icons/icon-128x128.png){:.centered style="margin-top:10rem; margin-bottom:10rem;"}
+![이 사이트의 로고](/assets/icons/icon-128x128.png){:.centered width="128" height="128" style="margin-top:10rem; margin-bottom:10rem;"}
