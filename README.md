@@ -152,6 +152,46 @@ cd ..
 
 **Note**: `assets/bower_components/` is gitignored and will be automatically installed during CI/CD builds. You don't need to commit these files.
 
+## Optimization
+
+GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages after each deployment to `main`. The images and tables below show the latest Lighthouse audit. Full reports are available in the [Lighthouse workflow artifacts](https://github.com/jyje/profile/actions/workflows/lighthouse.yml).
+
+### English
+
+<!-- lighthouse:en -->
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/jyje/profile/2045323c9fc390bc73b86f1360bfb2fc2d2b0a6a/lighthouse-en-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/jyje/profile/2045323c9fc390bc73b86f1360bfb2fc2d2b0a6a/lighthouse-en-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 92 | 92 | 100 | 100 | 1.87 s |
+| Desktop | 81 | 87 | 100 | 100 | 0.50 s |
+
+<!-- /lighthouse:en -->
+
+### Korean
+
+<!-- lighthouse:ko -->
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/jyje/profile/2045323c9fc390bc73b86f1360bfb2fc2d2b0a6a/lighthouse-ko-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/jyje/profile/2045323c9fc390bc73b86f1360bfb2fc2d2b0a6a/lighthouse-ko-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 85 | 92 | 100 | 100 | 4.14 s |
+| Desktop | 79 | 87 | 100 | 100 | 0.81 s |
+
+<!-- /lighthouse:ko -->
+
 ## License
 
 This project uses the [Hydejack](https://hydejack.com/) theme.
