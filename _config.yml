@@ -114,7 +114,7 @@ copyright:             "2023-2026 ⓒ jyje.online by Jeayoung Jeon 🧑‍💻"
 # ----------------------------------------------------------------------------------------
 
 # Sidebar image and theme color of the site.
-accent_image:          /assets/img/common/5fe0646a-8736-4401-929f-21eee9b64dae.jpg # /assets/img/sidebar-bg.jpg
+accent_image:          /assets/img/common/sidebar-bg.webp # /assets/img/common/5fe0646a-8736-4401-929f-21eee9b64dae.jpg
 accent_color:          rgb(104, 12, 44)
 
 # This is used for the `theme-color` meta tag,
