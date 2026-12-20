@@ -116,6 +116,11 @@ jobs:
       env:
         PDF_OUTPUT_DIR: _site/assets
 
+    - name: Generate responsive WebP images
+      run: npm run optimize:images
+      env:
+        SITE_DIR: _site
+
     - name: Upload artifact
       uses: actions/upload-pages-artifact@v5
       with:
