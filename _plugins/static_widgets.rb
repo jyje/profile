@@ -21,7 +21,13 @@ module Jekyll
     }.freeze
 
     def self.decode_entities(str)
-      CGI.unescapeHTML(str.to_s).gsub(/<[^>]+>/, '')
+      decoded = CGI.unescapeHTML(str.to_s)
+      previous = nil
+      while decoded != previous
+        previous = decoded
+        decoded = decoded.gsub(/<[^>]+>/, '')
+      end
+      decoded
     end
 
     def self.strip_front_matter_fences(raw)
