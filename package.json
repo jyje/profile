@@ -9,6 +9,7 @@
     "build": "npm run build:js & npm run build:css & npm run build:scripts & wait",
     "generate-pdf": "node scripts/generate-pdf.js",
     "generate-pdf:resume": "node scripts/generate-pdf.js --targets=resume",
+    "check:seo": "node scripts/check-seo-a11y.js",
     "build:js": "webpack --mode production --color",
     "build:js:stats": "webpack --mode production --progress --color --json > stats.json",
     "build:css": ".scripts/build-css.js",
