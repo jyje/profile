@@ -63,7 +63,7 @@ layout: page
             {% assign img_path = post.image %}
           {% endif %}
           <div class="img-container">
-            <img src="{{ img_path | relative_url }}" alt="{{ post.title }}" loading="lazy">
+            <img src="{{ img_path | relative_url }}" alt="{{ post.title }}" loading="lazy" decoding="async">
           </div>
         {% endif %}
       </div>
