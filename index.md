@@ -1,7 +1,7 @@
 ---
 layout: welcome
 title: jyje.online
-cover: true
+cover: false
 show_language_toggle: true
 ---
 
