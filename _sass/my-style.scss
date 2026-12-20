@@ -6,6 +6,10 @@
 
 // Ensure light-mode muted/footer text meets WCAG AA 4.5:1 contrast on white
 // (Hydejack default #777 is 4.47:1; #666 is 5.74:1)
+body:not(.dark-mode) {
+  --gray: #666;
+  --gray-text: #666;
+}
 body:not(.dark-mode) footer[role="contentinfo"] small,
 body:not(.dark-mode) .gray {
   color: #666 !important;
