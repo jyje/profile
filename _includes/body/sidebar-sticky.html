@@ -10,7 +10,7 @@
   <div class="sidebar-about">
     {% if site.logo %}
       <a class="no-hover" href="{% if lang == 'ko' %}{{ '/' | relative_url }}{% else %}{{ '/en/' | relative_url }}{% endif %}" tabindex="-1">
-        <img src="{% include_cached smart-url url=site.logo %}" class="avatar" alt="{{ site.short_title | default:site.title }}" width="120" height="120" loading="lazy" />
+        <img src="{% include_cached smart-url url=site.logo %}" class="avatar" alt="{{ site.short_title | default:site.title }}" width="120" height="120" fetchpriority="high" decoding="async" />
       </a>
       <small class="sidebar-username">@jyje</small>
     {% endif %}

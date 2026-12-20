@@ -32,8 +32,6 @@ layout: compress
 
 <body class="{% include_cached base-classes print_columns=site.data.variables.print_columns %} layout-{{ page.layout }}">
   {% include body/index.html %}
-</body>
-
 {% if site.channel_io and site.channel_io.plugin_key and site.channel_io.enabled and jekyll.environment == 'production' %}
 <script>
 (function() {
@@ -63,11 +61,17 @@ layout: compress
       x.parentNode.insertBefore(s, x);
     }
   }
+  function scheduleLoad() {
+    if ("requestIdleCallback" in w) {
+      w.requestIdleCallback(l, { timeout: 3000 });
+    } else {
+      w.setTimeout(l, 1500);
+    }
+  }
   if (document.readyState === "complete") {
-    l();
+    scheduleLoad();
   } else {
-    w.addEventListener("DOMContentLoaded", l);
-    w.addEventListener("load", l);
+    w.addEventListener("load", scheduleLoad, { once: true });
   }
 })();
 
@@ -77,3 +81,4 @@ ChannelIO('boot', {
 });
 </script>
 {% endif %}
+</body>
