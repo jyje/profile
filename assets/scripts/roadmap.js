@@ -1,4 +1,3 @@
-<script>
 (function() {
   function parseRoadmap(text) {
     var items = [];
@@ -89,4 +88,3 @@
   var ps = document.getElementById('_pushState');
   if (ps) ps.addEventListener('hy-push-state-after', processRoadmaps);
 })();
-</script>

@@ -1,4 +1,3 @@
-<script>
 (function() {
   var YEAR_PX = 28;
   var COLORS = {
@@ -172,4 +171,3 @@
   var ps = document.getElementById('_pushState');
   if (ps) ps.addEventListener('hy-push-state-after', processGantts);
 })();
-</script>
