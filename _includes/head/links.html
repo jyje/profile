@@ -1,2 +1,26 @@
-{% assign lang = include.lang | default:site.lang | default:'en' %}
-<link rel="alternate" href="{{ page.url | absolute_url }}" hreflang="{{ lang | downcase | replace:'_','-' }}">
+{% assign lang = include.lang | default: site.lang | default: 'en' | split: ',' | first | strip %}
+{% assign ko_url = nil %}
+{% assign en_url = nil %}
+{% if page.url == '/' or page.url == '/en/' %}
+  {% assign ko_url = '/' %}
+  {% assign en_url = '/en/' %}
+{% elsif page.url contains '/ko/' %}
+  {% assign ko_url = page.url %}
+  {% assign candidate_en = page.url | replace_first: '/ko/', '/en/' %}
+  {% assign matched_en = site.pages | where: 'url', candidate_en | first %}
+  {% unless matched_en %}{% assign matched_en = site.posts | where: 'url', candidate_en | first %}{% endunless %}
+  {% if matched_en %}{% assign en_url = candidate_en %}{% endif %}
+{% elsif page.url contains '/en/' %}
+  {% assign en_url = page.url %}
+  {% assign candidate_ko = page.url | replace_first: '/en/', '/ko/' %}
+  {% assign matched_ko = site.pages | where: 'url', candidate_ko | first %}
+  {% unless matched_ko %}{% assign matched_ko = site.posts | where: 'url', candidate_ko | first %}{% endunless %}
+  {% if matched_ko %}{% assign ko_url = candidate_ko %}{% endif %}
+{% endif %}
+{% if ko_url and en_url %}
+<link rel="alternate" href="{{ ko_url | absolute_url }}" hreflang="ko">
+<link rel="alternate" href="{{ en_url | absolute_url }}" hreflang="en">
+<link rel="alternate" href="{{ ko_url | absolute_url }}" hreflang="x-default">
+{% else %}
+<link rel="alternate" href="{{ page.url | absolute_url }}" hreflang="{{ lang | downcase | replace: '_', '-' }}">
+{% endif %}
