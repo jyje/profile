@@ -37,11 +37,30 @@
   /* start tracking will respect consent if set */
   gtag('config', '{{ site.google_analytics }}');
 
+  var gaLoaded = false;
+  function loadGA() {
+    if (gaLoaded) return;
+    gaLoaded = true;
+    w.loadJSDeferred('https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}');
+  }
+
   d.addEventListener('hy--cookies-ok', function () {
     gtagConsentUpdateOn();
+    loadGA();
   });
 
-  w.loadJSDeferred('https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}');
+  if (d.cookie.indexOf("hy--cookies-ok=true") > -1) {
+    loadGA();
+  } else {
+    var gaEvents = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+    var gaTimer = w.setTimeout(loadGA, 8000);
+    function onGaInteract() {
+      w.clearTimeout(gaTimer);
+      gaEvents.forEach(function (ev) { w.removeEventListener(ev, onGaInteract); });
+      loadGA();
+    }
+    gaEvents.forEach(function (ev) { w.addEventListener(ev, onGaInteract, { passive: true, once: true }); });
+  }
 }(window, document);
 </script>
 {% endif %}
