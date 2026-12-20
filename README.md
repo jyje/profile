@@ -17,7 +17,7 @@ Personal portfolio website powered by Jekyll with Hydejack theme.
 
 ### Prerequisites
 
-- Ruby 3.3+
+- Ruby 3.4+
 - Node.js 20+
 - Bundler
 
@@ -72,7 +72,7 @@ button for the CI-built A4 artifact.
 
 ## PDF Generation
 
-Resume and project portfolio PDFs are automatically generated during deployment when relevant files change.
+Resume and project portfolio PDFs are automatically generated during GitHub Actions deployment.
 
 ### Configuration
 
@@ -90,7 +90,7 @@ targets:
 pdf_options:
   format: A4
   margin:
-    top: 16mm
+    top: 8mm
     # ...
 ```
 
@@ -113,16 +113,7 @@ PDFs will be created in the `assets/` directory (as configured in `pdf-config.ym
 
 ### CI/CD PDF Generation
 
-PDFs are automatically generated during GitHub Actions deployment when changes are detected in:
-- `pdf-config.yml` - PDF configurations
-- `_data/resume*.yml` or `_data/portfolio*.yml`
-- `profile/` pages
-- `_layouts/resume.html` or `_layouts/portfolio*.html`
-- `_includes/pro/resume/` templates
-- `_sass/` stylesheets
-- `scripts/generate-pdf.js`
-
-To force PDF regeneration, use the "Run workflow" button in GitHub Actions with the "Force PDF generation" option enabled.
+PDFs are generated on every GitHub Actions deployment (`.github/workflows/publish-github-pages.yml`) into `_site/assets/` using Playwright Chromium and Pretendard fonts, so all four PDF download links stay up to date on the live site. You can also trigger a manual run via the "Run workflow" button in GitHub Actions.
 
 ## Building
 
