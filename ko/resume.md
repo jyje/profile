@@ -3,8 +3,7 @@ layout: resume
 title: 이력서
 permalink: /ko/resume
 description: >
-  This is the `description` of your resume page, as it will be seen by search engines.
-  You'll probably want to modify it in `resume.md`, and maybe set `hide_description` to `true` in the front matter.
+  전제영(Jeayoung Jeon)의 국문 이력서입니다. Agentic AI, AIOps, MLOps, Cloud-Native Kubernetes 플랫폼 엔지니어링 경력, 프로젝트, 기술 스택 및 자격증을 확인하세요.
 hide_description: true
 data_file: resume-ko
 show_language_toggle: true
