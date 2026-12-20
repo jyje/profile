@@ -7,6 +7,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      ruby-gems:
+        patterns:
+          - "*"
     commit-message:
       prefix: "🤖 ci"
       prefix-development: "🤖 ci"
@@ -16,6 +20,17 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      npm-dev-minor-patch:
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-prod-minor-patch:
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       # lit-html 2+/3+ break @hydecorp/drawer and search.js; allow minor/patch within 1.x
       - dependency-name: "lit-html"
@@ -29,6 +44,10 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
     commit-message:
       prefix: "🤖 ci"
       prefix-development: "🤖 ci"
