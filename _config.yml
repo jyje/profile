@@ -142,6 +142,7 @@ defaults:
       path:            ""
     values:
       lang:            ko
+      image:           /assets/img/profile/jyje-o2025.jpg
   - scope:
       path:            en
     values:
@@ -451,11 +452,11 @@ plugins:
 #   admins:              <id>
 
 # Used on index and about sites
-# social:
-#   name:                <firstname> <lastname>
-#   links:
-#     - https://twitter.com/<username>
-#     - https://github.com/<username>
+social:
+  name:                Jeayoung Jeon
+  links:
+    - https://github.com/jyje
+    - https://www.linkedin.com/in/jyje
 
 
 # Plugin Configs
