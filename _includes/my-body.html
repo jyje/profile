@@ -52,7 +52,7 @@ Example code for using Matamo as alternative analytics solution.
       pathname = urlObj.pathname;
     }
     
-    // Normalize trailing slash or index.html for comparisons
+    /* Normalize trailing slash or index.html for comparisons */
     var cleanPath = pathname;
     if (cleanPath.endsWith('/index.html')) {
       cleanPath = cleanPath.slice(0, -10);
