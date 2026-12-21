@@ -16,13 +16,13 @@ This project is the official portfolio site for developer Jeayoung Jeon (전제�
 ## Technology Stack
 
 ### Build System
-- **Jekyll**: 3.9.2 (Ruby-based static site generator)
+- **Jekyll**: ~> 4.4 (Ruby-based static site generator)
 - **Webpack**: JavaScript/CSS bundling
-- **Ruby**: 3.3
+- **Ruby**: 3.4
 - **Node.js**: 20
 
 ### Theme and Framework
-- **Hydejack**: 9.2.0 (Jekyll theme, fork of Hyde)
+- **Hydejack**: 9.2.1 (Jekyll theme, fork of Hyde)
 - **SCSS**: Stylesheet preprocessor
 - **KaTeX**: Mathematical formula rendering
 
@@ -75,21 +75,13 @@ profile/
 ├── scripts/                # Build and automation scripts
 │   └── generate-pdf.js    # PDF generation script (Playwright-based)
 ├── pdf-config.yml          # PDF generation configuration
-├── profile/                # Profile-related pages
-│   ├── resume.md          # Resume page
-│   ├── portfolio.md        # Portfolio page
-│   └── ko/                # Korean pages
-├── posts/                  # Blog post collection
-│   └── _posts/
-├── works/                  # Works collection
-│   └── _posts/
-├── certifications/         # Certifications collection
-│   └── _posts/
-├── articles/               # Articles collection
-│   └── _posts/
+├── en/                     # English pages (resume, portfolio, posts)
+├── ko/                     # Korean pages (resume, portfolio, posts)
 ├── .github/                # GitHub settings
+│   ├── dependabot.yaml     # Grouped dependency updates
 │   └── workflows/
-│       └── publish-github-pages.yml  # Deployment workflow
+│       ├── ci.yml                     # Pull request build check
+│       └── publish-github-pages.yml   # Deployment + PDF workflow
 ├── Gemfile                 # Ruby dependencies
 ├── package.json            # Node.js dependencies
 └── webpack.config.js       # Webpack configuration
@@ -182,32 +174,21 @@ Stores portfolio data:
 
 Deployment is performed automatically via GitHub Actions:
 
-1. **Trigger**: Automatically runs on push to `main` branch
+1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/ci.yml`)
 2. **Build Step**:
-   - Setup Ruby 3.3 environment
-   - Setup Node.js 20 environment
-   - Run `bundle install` and `npm ci`
-   - Run `bundle exec jekyll build` (production mode)
-3. **Conditional PDF Generation** (when relevant files change):
-   - Install Playwright browser and Korean fonts
+   - Setup Ruby 3.4 environment (with Bundler cache)
+   - Setup Node.js 20 environment (with npm cache)
+   - Run `npm ci`, `npx bower install`, and `npm run build`
+   - Run `JEKYLL_ENV=production bundle exec jekyll build`
+3. **PDF Generation** (always executed on deploy):
+   - Restore Playwright cache and install Chromium + Pretendard font
    - Generate PDFs to `_site/assets/` directory
    - PDFs are included in the deployment automatically
 4. **Deployment Step**: Automatic deployment to GitHub Pages
 
-Workflow file: `.github/workflows/publish-github-pages.yml`
-
-#### PDF Generation Trigger Conditions
-
-PDFs are regenerated when any of these files change:
-- `pdf-config.yml` - PDF generation configuration
-- `_data/resume*.yml` or `_data/portfolio*.yml`
-- `profile/` pages
-- `_layouts/resume.html` or `_layouts/portfolio*.html`
-- `_includes/pro/resume/` templates
-- `_sass/` stylesheets
-- `scripts/generate-pdf.js`
-
-You can also force PDF regeneration via the GitHub Actions "Run workflow" button with the "Force PDF generation" option.
+Workflow files:
+- `.github/workflows/publish-github-pages.yml`
+- `.github/workflows/ci.yml`
 
 ## Data Structure and Working Guidelines
 
@@ -266,10 +247,10 @@ targets:
 pdf_options:
   format: A4
   margin:
-    top: 16mm
-    right: 16mm
-    bottom: 16mm
-    left: 16mm
+    top: 8mm
+    right: 8mm
+    bottom: 8mm
+    left: 8mm
 
 # Browser viewport for rendering
 viewport:

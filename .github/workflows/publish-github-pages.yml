@@ -40,14 +40,7 @@ jobs:
       uses: ruby/setup-ruby@v1
       with:
         ruby-version: '3.4'
-        bundler-cache: false
-        cache-version: 0
-
-    - name: Setup Bundle
-      run: |
-        bundle lock --add-platform ruby
-        bundle lock --add-platform x86_64-linux
-        bundle install --no-cache
+        bundler-cache: true
 
     - name: Setup Node
       uses: actions/setup-node@v7
@@ -80,7 +73,7 @@ jobs:
         JEKYLL_ENV: production
         JEKYLL_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    # PDF Generation Steps (always executed)
+    # PDF Generation Steps (always executed so deployed _site/assets/*.pdf stays current)
     - name: Restore Playwright browser cache
       id: playwright-cache
       uses: actions/cache/restore@v4

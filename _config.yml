@@ -376,8 +376,13 @@ collections:
 
 exclude:
   - temp
+  - tmp
+  - _legacy
   - .claude
   - .agents
+  - .venv-pdf
+  - .mypy_cache
+  - .ruby-lsp
   - ./#jekyll-theme-hydejack/node_modules
   - ./#jekyll-theme-hydejack/.git
   - .jekyll-cache
