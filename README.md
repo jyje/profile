@@ -153,15 +153,15 @@ GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages
 
 <table>
   <tr>
-    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/jyje/profile/0a602cc0b3cd2d17b6004b04bc1be90750c8a48f/lighthouse-en-mobile.svg"></td>
-    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/jyje/profile/0a602cc0b3cd2d17b6004b04bc1be90750c8a48f/lighthouse-en-desktop.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/jyje/profile/08906f2f92a87210cc8a1bc6eb099d82f4a4f4b6/lighthouse-en-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/jyje/profile/08906f2f92a87210cc8a1bc6eb099d82f4a4f4b6/lighthouse-en-desktop.svg"></td>
   </tr>
 </table>
 
 | Device | Performance | Accessibility | Best Practices | SEO | LCP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 99 | 100 | 100 | 100 | 1.66 s |
-| Desktop | 100 | 100 | 100 | 100 | 0.51 s |
+| Mobile | 99 | 100 | 100 | 100 | 1.55 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.52 s |
 
 <!-- /lighthouse:en -->
 
@@ -171,15 +171,15 @@ GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages
 
 <table>
   <tr>
-    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/jyje/profile/0a602cc0b3cd2d17b6004b04bc1be90750c8a48f/lighthouse-ko-mobile.svg"></td>
-    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/jyje/profile/0a602cc0b3cd2d17b6004b04bc1be90750c8a48f/lighthouse-ko-desktop.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/jyje/profile/08906f2f92a87210cc8a1bc6eb099d82f4a4f4b6/lighthouse-ko-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/jyje/profile/08906f2f92a87210cc8a1bc6eb099d82f4a4f4b6/lighthouse-ko-desktop.svg"></td>
   </tr>
 </table>
 
 | Device | Performance | Accessibility | Best Practices | SEO | LCP |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Mobile | 100 | 100 | 100 | 100 | 1.52 s |
-| Desktop | 100 | 100 | 100 | 100 | 0.56 s |
+| Mobile | 100 | 100 | 100 | 100 | 1.53 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.52 s |
 
 <!-- /lighthouse:ko -->
 
