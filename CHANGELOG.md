@@ -1,0 +1,13 @@
+# jyje-profile
+
+## v1.1.0(2026-12-25)
+
+### Minor Changes
+
+- 3f199ab: Redesign the resume and portfolio: a colour header band, one rounded card per section, icon badges, and a QR code to the site in the PDFs. Labels in the PDFs now sit in the centre of their capsules.
+- 107d946: Remove the dark theme. The site always uses the light theme, whatever the system setting, and the toggle is gone from the navigation bar.
+- b1ae69d: Give the site its own version, separate from the Hydejack theme version. The footer shows it with the release date, except on the resume and portfolio.
+
+### Patch Changes
+
+- 3f199ab: Move the last update date of the resume and portfolio to the lower right corner of the header, in small, light type.
