@@ -269,6 +269,8 @@ timeout:
 #### PDF Quality Rules
 
 `scripts/generate-pdf.js` corrects the output while generating it:
+- The page is laid out `rules.render_zoom` times larger and scaled back, so that text stays centred in
+  tags, pills, and badges (Chromium snaps print positions to whole pixels).
 - Text below `rules.min_font_size` is raised to that size.
 - A document longer than its `max_pages` is tightened (spacing first, then scale) until it fits.
 - A failed page is retried twice, and an HTTP error page is never saved as a PDF.
