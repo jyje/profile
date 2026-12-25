@@ -367,6 +367,8 @@ exclude:
   - temp
   - tmp
   - _legacy
+  - CHANGELOG.md
+  - docs/ROADMAP.md
   - .claude
   - .agents
   - .venv-pdf

@@ -6,7 +6,10 @@ const { BannerPlugin, EnvironmentPlugin } = require("webpack");
 const { merge } = require("webpack-merge");
 const mode = process.env.NODE_ENV || "production";
 
-const { name: filename, version } = require("./package.json");
+// Bundle names carry the theme version, which the templates refer to.
+// The site has its own version in package.json.
+const filename = "hydejack";
+const { version } = require("./assets/version.json");
 
 const banner = readFileSync(resolve("./_includes/header.txt"), "utf-8");
 

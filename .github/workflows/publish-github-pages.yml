@@ -134,3 +134,32 @@ jobs:
     - name: Deploy to GitHub Pages
       id: deployment
       uses: actions/deploy-pages@v5
+
+  # Publishes the version in package.json once, after it is live. A version that is already
+  # released, or that has no changelog entry yet, is skipped.
+  release:
+    name: Release 🏷️
+    runs-on: ubuntu-26.04
+    needs: deploy
+    permissions:
+      contents: write
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+
+    - name: Read the release notes
+      id: notes
+      run: node scripts/release.js notes "$RUNNER_TEMP/notes.md" >> "$GITHUB_OUTPUT"
+
+    - name: Create the GitHub release
+      if: steps.notes.outputs.tag != ''
+      env:
+        GH_TOKEN: ${{ github.token }}
+        TAG: ${{ steps.notes.outputs.tag }}
+        TITLE: ${{ steps.notes.outputs.title }}
+      run: |
+        if gh release view "$TAG" >/dev/null 2>&1; then
+          echo "$TAG is already released."
+        else
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TITLE" --notes-file "$RUNNER_TEMP/notes.md"
+        fi

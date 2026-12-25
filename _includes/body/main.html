@@ -5,5 +5,8 @@
 >
   {% unless site.hydejack.no_breadcrumbs %}{% include body/breadcrumbs.html url=page.url %}{% endunless %}
   {{ content }}
-  {% include_cached body/footer.html %}
+  {% comment %} Resume and portfolio are publications: they never carry the site version. {% endcomment %}
+  {% assign show_release = true %}
+  {% if page.layout == 'resume' or page.layout == 'portfolio' or page.layout == 'cv' %}{% assign show_release = false %}{% endif %}
+  {% include_cached body/footer.html show_release=show_release %}
 </main>
