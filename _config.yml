@@ -135,7 +135,7 @@ font:                  '"Pretendard Variable", Pretendard, -apple-system, BlinkM
 font_heading:          '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
 
 # The font used for code blocks. Expects a string that is a valid CSS font-family value.
-font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace;
+font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace
 
 defaults:
   - scope:

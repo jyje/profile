@@ -175,6 +175,11 @@
     }
   }
 
+  // Pretendard has no italics, and a slanted Hangul is a distorted one.
+  i:lang(ko) {
+    font-style: normal;
+  }
+
   // ── Summary ───────────────────────────────────────────────────────────────
   article > .note.abstract {
     margin: 0 0 var(--doc-gap) !important;
