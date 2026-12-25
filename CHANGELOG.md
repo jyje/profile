@@ -1,5 +1,12 @@
 # jyje-profile
 
+## v1.1.2(2026-12-25)
+
+### Patch Changes
+
+- 87288a1: Keep the durations of current positions right on the site and in the PDFs, by building the site again twice a month.
+- 15914c8: Stop publishing developer files, such as `AGENTS.md` and the design documents, on the site and in the sitemap.
+
 ## v1.1.1(2026-12-25)
 
 ### Patch Changes
