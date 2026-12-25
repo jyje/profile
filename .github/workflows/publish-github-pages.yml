@@ -12,6 +12,12 @@ on:
   push:
     branches: ["main"]
 
+  # The durations of current positions ("1년 11개월") are calculated while building, so the site is
+  # built again when they change: day 1 and day 24, the start days of the current project and job.
+  # 18:23 UTC is 03:23 the next day in Korea.
+  schedule:
+    - cron: "23 18 1,24 * *"
+
   # Allows you to run this workflow manually from the Actions tab
   workflow_dispatch:
 
