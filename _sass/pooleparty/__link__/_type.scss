@@ -104,7 +104,6 @@ abbr {
 }
 
 blockquote {
-  @extend .color-transition !optional;
   padding: .5rem 1rem;
   margin: .8rem 0;
   color: var(--gray);
@@ -137,7 +136,6 @@ blockquote {
 }
 
 .faded {
-  @extend .color-transition !optional;
   color: var(--gray);
 }
 

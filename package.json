@@ -1,7 +1,7 @@
 {
-  "name": "hydejack",
-  "version": "9.2.1",
-  "description": "The best Jekyll theme by a mile",
+  "name": "jyje-profile",
+  "version": "1.1.0",
+  "description": "Portfolio site of Jeayoung Jeon (https://jyje.online), built on the Hydejack theme",
   "scripts": {
     "clean": "rm -f assets/js/hydejack-*.js",
     "test": "exit 0",
@@ -20,15 +20,10 @@
     "watch:js": "webpack --watch --mode development --progress --color",
     "watch:css": "npm run build:css && onchange '_sass/**/*.scss' -e '_sass/**/__*/*' -- npm run build:css '{{changed}}'",
     "dev": "npm run watch",
-    "preversion": "npm run preversion:js && npm run preversion:css",
-    "preversion:js": "sed -i '' 's:/assets/js/\\*hydejack-\\*:#<removed/js>:' .gitignore",
-    "preversion:css": "sed -i '' 's:/_sass/\\*/__\\*__:#<removed/css>:' .gitignore",
-    "version": ".scripts/version.js && npm run format && npm run build && git add .",
-    "postversion": "(npm run postversion:js && npm run postversion:css) && git add . && git ci -m 'Restore pre-version .gitignore' && npm run postversion:tagfix && npm run postversion:forward",
-    "postversion:tagfix": "git tag -s pro/v$npm_package_version HEAD^1 -m '$npm_package_version' && git tag -d v$npm_package_version",
-    "postversion:forward": "git branch -f pro/v9 pro/v$npm_package_version",
-    "postversion:js": "sed -i '' 's:#<removed/js>:/assets/js/*hydejack-*:' .gitignore && git rm --cached assets/js/*hydejack-*",
-    "postversion:css": "sed -i '' 's:#<removed/css>:/_sass/*/__*__:' .gitignore && git rm --cached -r _sass/*/__*__"
+    "changeset": "changeset",
+    "release:version": "node scripts/release.js version",
+    "release:notes": "node scripts/release.js notes",
+    "release:check": "node scripts/release.js check"
   },
   "config": {
     "port": 4000
@@ -39,6 +34,7 @@
   "devDependencies": {
     "@babel/core": "^8.1.9",
     "@babel/preset-env": "^8.1.5",
+    "@changesets/cli": "^3.2.0",
     "babel-loader": "^10.1.1",
     "babel-plugin-polyfill-corejs3": "^1.0.0",
     "bower": "^1.8.14",
@@ -90,12 +86,12 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/qwtel/hydejack.git"
+    "url": "https://github.com/jyje/profile.git"
   },
   "bugs": {
-    "url": "https://github.com/qwtel/hydejack/issues"
+    "url": "https://github.com/jyje/profile/issues"
   },
-  "homepage": "https://hydejack.com/",
+  "homepage": "https://jyje.online",
   "engines": {
     "node": ">=22.13"
   }

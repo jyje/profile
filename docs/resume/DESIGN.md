@@ -92,6 +92,7 @@ and gaps are `--doc-*` tokens; the print block reassigns them in `pt` with opaqu
 | Element | Rule |
 |---|---|
 | Header band (`.resume-hero`) | Name, title, and contact row on the accent colour. Shared with Portfolio. |
+| Last update (`.resume-updated`) | Small and faint, lower right corner of the band. The site version never appears here. |
 | QR code (`qr.html`) | Print/PDF only, white modules directly on the band. Links to `basics.website`; it is skipped when that value no longer matches the encoded address. |
 | Summary (`.note.abstract`) | Tinted rounded box. |
 | Section | One rounded, bordered card per section in the main column. The secondary column (`Skills`, `Certifications`, `Languages`) uses the tint instead of a border, so the main column stays dominant. |
@@ -302,6 +303,7 @@ procedure for how to propose a fix rather than silently truncating text.
 
 ## Changelog
 
+- Moved the last update date from the title line to the lower right corner of the header band.
 - Refactored the template into a header band, one rounded card per section, and icon badges, with all
   tokens in `_resume-design.scss`; added the print-only QR code.
 - Introduced local `?print=1` A4 preview reusing `@media print` rules on screen, with zoom

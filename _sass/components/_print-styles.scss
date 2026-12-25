@@ -15,7 +15,7 @@
 
   @bottom-right {
     content: counter(page) ' / ' counter(pages);
-    font-family: 'Pretendard';
+    font-family: 'Pretendard', 'Pretendard Variable', sans-serif;
     font-size: 7pt;
     color: #666666;
   }
@@ -30,11 +30,13 @@
   }
 
   // ── Font and base ─────────────────────────────────────────────────────────
+  // The installed Pretendard comes first (static TrueType, for the PDFs); a visitor who prints
+  // from the browser gets the web font, which is named 'Pretendard Variable'.
   // Override Hydejack defaults: use Pretendard consistently without
   // fallback to DejaVu/WenQuanYi; layout and colors render reliably in print.
   html,
   body {
-    font-family: 'Pretendard' !important;
+    font-family: 'Pretendard', 'Pretendard Variable', sans-serif !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -64,7 +66,7 @@
     .h4,
     header,
     section {
-      font-family: 'Pretendard' !important;
+      font-family: 'Pretendard', 'Pretendard Variable', sans-serif !important;
     }
 
     code,

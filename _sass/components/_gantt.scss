@@ -148,7 +148,7 @@
   color: rgba(255, 255, 255, 0.92);
   font-size: 0.58rem;
   font-weight: 600;
-  font-family: Pretendard, system-ui, sans-serif;
+  font-family: var(--font-family);
   padding: 3px 0;
   white-space: nowrap;
   overflow: hidden;
@@ -167,7 +167,7 @@
   border-radius: 6px;
   padding: 0.5rem 0.75rem;
   font-size: 0.72rem;
-  font-family: Pretendard, system-ui, sans-serif;
+  font-family: var(--font-family);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
   pointer-events: none;
   z-index: 1000;

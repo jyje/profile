@@ -1,4 +1,4 @@
-@mixin lightmode-syntax() {
+body {
   .highlight,
   pre.highlight {
     // background: #fafafa;
@@ -129,15 +129,5 @@
   }
   .highlight .language-json .kc {
     color: #0184bc;
-  }
-}
-
-body {
-  @include lightmode-syntax();
-}
-
-@media screen {
-  body.light-mode {
-    @include lightmode-syntax();
   }
 }

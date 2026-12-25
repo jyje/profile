@@ -4,15 +4,15 @@
 // Global: basic image and layout utilities
 // =============================================================================
 
-// Ensure light-mode muted/footer text meets WCAG AA 4.5:1 contrast on white
+// Ensure muted/footer text meets WCAG AA 4.5:1 contrast on white
 // (Hydejack default #777 is 4.47:1; #666 is 5.74:1)
-body:not(.dark-mode) {
+body {
   --gray: #666;
   --gray-text: #666;
   --menu-text: #666;
 }
-body:not(.dark-mode) footer[role="contentinfo"] small,
-body:not(.dark-mode) .gray {
+footer[role="contentinfo"] small,
+.gray {
   color: #666 !important;
 }
 
@@ -90,45 +90,6 @@ table.no-border {
 main:not(.layout-resume):not(.layout-portfolio):not(.layout-cv) .column {
   padding-left: 0.5rem;
   padding-right: 0.5rem;
-}
-
-// =============================================================================
-// Dark theme: emphasis colors with better contrast on dark background
-// =============================================================================
-body.dark-mode {
-  --accent-color: #c95d7a;
-  --accent-color-faded: rgba(201, 93, 122, 0.5);
-  --accent-color-highlight: rgba(201, 93, 122, 0.1);
-  --accent-color-darkened: #b84d6a;
-
-  .layout-resume,
-  .layout-portfolio,
-  .layout-cv {
-    .work-header-role {
-      background-color: #b84d6a !important;
-      border-color: #b84d6a !important;
-      color: #fff !important;
-    }
-    .work-header-result {
-      background-color: #4a8ba8 !important;
-      border-color: #4a8ba8 !important;
-      color: #fff !important;
-    }
-    .skill-tag-highlight {
-      background-color: #b84d6a !important;
-      border-color: #b84d6a !important;
-      color: #fff !important;
-    }
-  }
-
-  // First-item card border and background: subtle light tint for dark bg
-  .layout-portfolio .column-3-0 > section:first-child > section:first-of-type,
-  .layout-portfolio .column-3-0 > section:first-child > .work-item:first-of-type,
-  .layout-cv .column-3-5 > section:first-child > section:first-of-type,
-  .layout-cv .column-3-5 > section:first-child > .work-item:first-of-type {
-    border-color: rgba(255, 255, 255, 0.2) !important;
-    background-color: rgba(255, 255, 255, 0.06) !important;
-  }
 }
 
 // =============================================================================

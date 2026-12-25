@@ -135,7 +135,7 @@ font:                  '"Pretendard Variable", Pretendard, -apple-system, BlinkM
 font_heading:          '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
 
 # The font used for code blocks. Expects a string that is a valid CSS font-family value.
-font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace;
+font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace
 
 defaults:
   - scope:
@@ -331,17 +331,6 @@ hydejack:
   # TODO
   hide_last_modified:  false
 
-  # Note that dark mode only works in the PRO version of Hydejack.
-  dark_mode:
-    # Set to `true` to always use the dark theme.
-    always:            false
-
-    # Set to `true` to use the dark theme based on visitors' preference (OS setting).
-    dynamic:           false
-
-    # Set to `true` to allow visitors to switch between light and dark mode.
-    icon:              true
-
   # ⚡️ DANGER ZONE ⚡️
   # ----------------
   # This is an _experimental_ feature.
@@ -378,6 +367,8 @@ exclude:
   - temp
   - tmp
   - _legacy
+  - CHANGELOG.md
+  - docs/ROADMAP.md
   - .claude
   - .agents
   - .venv-pdf

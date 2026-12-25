@@ -428,9 +428,6 @@ layout: page
     cursor: default;
     opacity: 0.8;
   }
-  body.dark-mode .lang-unavailable {
-    color: rgba(255, 255, 255, 0.5);
-  }
   /* List view: language as hypertext (not buttons) */
   .collection-list-langs {
     margin-left: 0.5rem;
@@ -457,22 +454,5 @@ layout: page
   #collection-view-list .collection-list-langs a.lang-link-inline:hover {
     background: transparent !important;
     border: none !important;
-  }
-  body.dark-mode #collection-view-list .collection-list-langs .lang-link,
-  body.dark-mode #collection-view-list .collection-list-langs a.lang-link-inline {
-    background: none !important;
-    border: none !important;
-    color: var(--text-color);
-    text-decoration-color: var(--accent-color);
-  }
-
-  /* Dark mode: Grid language links */
-  body.dark-mode .lang-link {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border-color: rgba(255, 255, 255, 0.15) !important;
-    color: #e0e0e0 !important;
-  }
-  body.dark-mode .lang-link:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
   }
 </style>

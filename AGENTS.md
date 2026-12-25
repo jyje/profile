@@ -75,7 +75,10 @@ profile/
 ├── scripts/                # Build and automation scripts
 │   ├── generate-pdf.js    # PDF generation script (Playwright-based)
 │   ├── check-pdf.js       # PDF lint (fonts, text size, page count, metadata)
+│   ├── release.js         # Site version, changelog, and release notes
 │   └── install-pdf-fonts.sh  # Pretendard TrueType fonts for PDF generation
+├── .changeset/             # Changes waiting for the next release
+├── CHANGELOG.md            # Released changes (written by scripts/release.js)
 ├── pdf-config.yml          # PDF generation configuration
 ├── en/                     # English pages (resume, portfolio, posts)
 ├── ko/                     # Korean pages (resume, portfolio, posts)
@@ -340,6 +343,26 @@ This project supports Korean and English:
 - Data files: Korean versions distinguished by `-ko.yml` suffix
 - Pages: Korean pages in `profile/ko/` directory
 - `_config.yml` setting: `lang: en-US, ko-KR`
+
+### Versioning and Releases
+
+The site has its own semantic version in `package.json`. The Hydejack version (9.2.1) is separate: it stays
+in `assets/version.json` and in the bundle names, and a site release must not change it.
+
+1. Add a changeset for every change a visitor can notice: `npm run changeset`, or a file in `.changeset/`.
+   `minor` is a new or removed feature, `patch` is a fix, `major` is a break in public URLs or data.
+2. To release, run `npm run release:version` and commit the result. It consumes the changesets and updates
+   `package.json`, `CHANGELOG.md`, and `_data/release.yml` with the label `vX.Y.Z(YYYY-MM-DD)` (Korean time;
+   pass another date with `npm run release:version -- 2026-01-31`).
+3. After `main` is deployed, `publish-github-pages.yml` creates the GitHub release with the tag `site-vX.Y.Z`.
+   Plain `vX.Y.Z` tags belong to the Hyde and Hydejack history.
+
+The site footer shows the version. The resume and portfolio never do, on screen or in the PDFs.
+Plans are in `docs/ROADMAP.md`.
+
+### Theme
+
+The site has a light theme only. Do not add dark-mode styles or `prefers-color-scheme` rules.
 
 ### Commit Message Rules
 

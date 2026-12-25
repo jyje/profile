@@ -16,7 +16,7 @@
 @use "variables" as *;
 @use "injected" as *;
 
-@mixin light-mode() {
+@mixin theme-colors() {
   --accent-color: #{$accent-color};
   --accent-color-two: #{$accent-color-two};
   --accent-color-fill: #{$accent-color-fill};
@@ -30,7 +30,6 @@
   --gray-text: #{$gray-text};
   --menu-text: #{$menu-text};
   --inv-body-color: #ccc;
-  --inv-body-bg: var(--dark-mode-body-bg);
 
   .content {
     -webkit-font-smoothing: initial;
@@ -61,10 +60,6 @@
   content: "";
   display: table;
   clear: both;
-}
-
-.color-transition {
-  transition: none;
 }
 
 @mixin fallback-image() {

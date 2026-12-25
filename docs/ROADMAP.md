@@ -1,0 +1,26 @@
+# Roadmap
+
+Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.changeset](../.changeset).
+
+## v1.1.0
+
+The first release with a version of its own.
+
+| # | Step | Done when | Status |
+|---|---|---|---|
+| 1 | Redesign the resume and portfolio | Merged and deployed (#212) | Done |
+| 2 | Remove the dark theme | No toggle, style, script, or setting is left, and the light theme looks the same as before | Done |
+| 3 | Move the last update date | Small and faint, lower right corner of the header, on screen and in the PDFs | Done |
+| 4 | Separate the site version from the theme version | `package.json` holds the site version; bundle names keep the Hydejack version | Done |
+| 5 | Manage changes with Changesets | One command turns the changesets into a version, a changelog entry, and a date | Done |
+| 6 | Fix the Hangul font | Pretendard is in use on screen, in print, and in the PDFs, with or without a local copy | Done |
+| 7 | Publish the release | The deployment of `main` creates the GitHub release `v1.1.0(YYYY-MM-DD)` | On merge |
+
+## Decisions
+
+- **Starting point**: the site had no version. It is counted as 1.0.0 before this release.
+- **Tags**: `site-vX.Y.Z`. The repository still has the tags of Hyde and Hydejack, `v1.0.0` to `v9.2.1`,
+  and `v1.1.0` is one of them (2013).
+- **Label**: `vX.Y.Z(YYYY-MM-DD)`, with the date in Korean time.
+- **Resume and portfolio**: never show the site version, on screen or in the PDFs. They show their own
+  update date.

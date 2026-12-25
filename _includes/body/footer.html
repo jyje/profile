@@ -16,6 +16,9 @@
   {% if site.copyright.size > 0 %}
   <p><small class="copyright">{{ site.copyright | markdownify | replace:'<p>','' | replace:'</p>','' }}</small></p>
   {% endif %}
+  {% if include.show_release and site.data.release %}
+    <p><small><a class="site-release no-mark-external" href="https://github.com/{{ site.repository }}/releases/tag/{{ site.data.release.tag }}">v{{ site.data.release.version }}({{ site.data.release.date }})</a></small></p>
+  {% endif %}
   <hr class="sr-only"/>
 </footer>
 {% endif %}

@@ -18,21 +18,11 @@
 @use "my-variables" as *;
 @use "mixins" as *;
 
-{% if site.hydejack.dark_mode.dynamic %}
-@use "pro/dark-mode-dynamic";
-{% else %}
-@use "pro/dark-mode";
-{% endif %}
-
 @use "reboot-mod";
 
 @use "spinner";
 @use "tippy";
 @use "syntax";
-@use "pro/syntax-dark";
-{% if site.hydejack.dark_mode.dynamic %}
-@use "pro/dark-mode-dynamic-syntax";
-{% endif %}
 
 {% unless site.hydejack.no_inline_css or jekyll.environment == 'development' %}
 // __link__ partials use $break-point-* etc.; load with @import so they see root variables
