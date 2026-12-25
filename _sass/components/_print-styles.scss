@@ -563,6 +563,30 @@
       justify-content: space-between;
     }
 
+    // Icon alignment. The theme nudges icons by fixed pixels meant for the
+    // screen, which is too much next to print-size text.
+    // Transforms, because Chromium rounds `top` to whole pixels in print.
+    h2.hr-bottom .symbol {
+      margin-top: 0;
+      transform: translateY(-0.02em);
+
+      // These glyphs are drawn low in their box.
+      &.icon-briefcase,
+      &.icon-checkmark {
+        transform: translateY(-0.055em);
+      }
+    }
+
+    .resume-meta-icon {
+      display: inline-block;
+      transform: translateY(0.09em);
+
+      // Drawn high in its box.
+      &.icon-user-tie {
+        transform: translateY(0.12em);
+      }
+    }
+
     .contact dt::after {
       display: none !important;
     }
@@ -571,6 +595,12 @@
     .contact dd.adr {
       display: block !important;
     }
+  }
+
+  body .layout-resume .contact dt [class*="icon-"],
+  body .layout-cv .contact dt [class*="icon-"] {
+    top: 0;
+    transform: translateY(-0.065em);
   }
 
   // Even line rhythm, and no stray space below the last row of a card.
