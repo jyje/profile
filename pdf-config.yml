@@ -54,6 +54,7 @@ pdf_options:
 # scripts/check-pdf.js
 rules:
   min_font_size: 6.5         # pt
+  render_zoom: 4             # Layout precision: text and boxes snap to 1/4 px instead of 1 px
   type3_font_allow:          # Color emoji can only be embedded as Type 3
     - NotoColorEmoji
 
