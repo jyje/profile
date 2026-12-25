@@ -9,6 +9,7 @@
       {% else %}
         {% assign name = pro.network %}
       {% endif %}
+      <div class="resume-contact-item">
       <dt class="faded">
         <span class="{{ icon | default:icons.fallback | default:'icon-link' }}" title="{{ name }}"></span>
         <span class="sr-only">{{ name }}</span>
@@ -17,6 +18,7 @@
         {% capture link_class %}{% if forloop.first %}nickname p-nickname{% endif %}{% endcapture %}
         {% include components/link.html href=pro.url class=link_class title=pro.username property="sameAs" %}
       </dd>
+      </div>
     {% endfor %}
   </dl>
 {% endif %}

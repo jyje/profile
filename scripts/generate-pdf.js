@@ -73,6 +73,7 @@ function parseConfig(yamlConfig, overrides = {}) {
     
     targets: yamlConfig.targets || [],
     minFontSize: yamlConfig.rules?.min_font_size || 0,
+    renderZoom: yamlConfig.rules?.render_zoom || 1,
     
     pdfOptions: {
       format: pdfOptions.format || 'A4',
@@ -256,11 +257,17 @@ const FIT_STEPS = [
 
 async function printToFit(page, target, config) {
   let buffer;
+  // Chromium snaps every text baseline and box edge to a whole CSS pixel in
+  // print. Next to 6.5pt text that is visible: labels float up inside their
+  // capsules, each by a different amount. Laying the page out `render_zoom`
+  // times larger and scaling it back makes that grid as many times finer.
+  const zoom = config.renderZoom;
+  await page.evaluate((value) => { document.body.style.zoom = value; }, zoom);
   for (const step of FIT_STEPS) {
     await page.evaluate((fit) => {
       if (fit) document.documentElement.dataset.pdfFit = fit;
     }, step.fit);
-    buffer = await page.pdf({ ...config.pdfOptions, scale: step.scale || 1 });
+    buffer = await page.pdf({ ...config.pdfOptions, scale: (step.scale || 1) / zoom });
     const pages = await countPages(buffer);
     if (!target.max_pages || pages <= target.max_pages) {
       if (step.fit) console.log(`   🔧 Fitted to ${pages} page(s) using ${step.name}`);

@@ -124,8 +124,6 @@ body.dark-mode {
   // First-item card border and background: subtle light tint for dark bg
   .layout-portfolio .column-3-0 > section:first-child > section:first-of-type,
   .layout-portfolio .column-3-0 > section:first-child > .work-item:first-of-type,
-  .layout-resume .column-3-5 > section:first-child > section:first-of-type,
-  .layout-resume .column-3-5 > section:first-child > .work-item:first-of-type,
   .layout-cv .column-3-5 > section:first-child > section:first-of-type,
   .layout-cv .column-3-5 > section:first-child > .work-item:first-of-type {
     border-color: rgba(255, 255, 255, 0.2) !important;
@@ -170,6 +168,7 @@ footer .commit-rev {
 @import "components/inline-cards";
 @import "components/resume-portfolio";
 @import "components/print-styles";
+@import "components/resume-design";
 @import "components/print-preview";
 @import "components/category-view";
 @import "components/sidebar-custom";

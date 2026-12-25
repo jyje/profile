@@ -1,3 +1,4 @@
+<div class="resume-hero">
 <header>
   <h1 class="page-title fn p-name" property="name">
     {{ basics.contents[data_file].title }}{{ site.data.strings.colon }} {{ basics.name }}
@@ -18,6 +19,13 @@
 
   {% include components/message.html text=page.description hide=page.hide_description %}
 </header>
+
+<div class="columns contact {% unless no_third_column %}columns-break{% endunless %}">
+  {% include pro/resume/basics.html %}
+  {% include pro/resume/profiles.html %}
+</div>
+{% include pro/resume/qr.html %}
+</div>
 
 {% assign top_note_content = page.top_note.text | default: page.top_note %}
 {% if top_note_content != nil and top_note_content != "" %}

@@ -83,6 +83,35 @@ Implementation: `_includes/pro/resume/projects.html` checks
 `header — content` convention, instead of emitting
 `.resume-results-list`.
 
+## Design language
+
+`_sass/components/_resume-design.scss` holds the look shared by screen and print. Sizes, colours,
+and gaps are `--doc-*` tokens; the print block reassigns them in `pt` with opaque colours, and
+`html[data-pdf-fit]` tightens them when a PDF exceeds its page limit.
+
+| Element | Rule |
+|---|---|
+| Header band (`.resume-hero`) | Name, title, and contact row on the accent colour. Shared with Portfolio. |
+| QR code (`qr.html`) | Print/PDF only, white modules directly on the band. Links to `basics.website`; it is skipped when that value no longer matches the encoded address. |
+| Summary (`.note.abstract`) | Tinted rounded box. |
+| Section | One rounded, bordered card per section in the main column. The secondary column (`Skills`, `Certifications`, `Languages`) uses the tint instead of a border, so the main column stays dominant. |
+| Section heading | Icon badge plus accent title. `Projects` and `Work` use different icons. |
+| Item | Title on the left, period on the right. Items are separated by a hairline, not by another box. On narrow screens the period sits above the title. |
+| Ongoing item (`.resume-current-item`) | The period becomes a filled pill. |
+
+Portfolio shares the band, the summary, and the section headings, and keeps one card per item.
+
+The layout borrows from Reactive Resume (Lapras for framed sections, Pikachu for the rounded header
+band, Leafish for the tinted summary), and from neat-cv (Typst) for the narrow secondary column.
+
+### Vertical centring
+
+Chromium snaps text baselines and box edges to whole CSS pixels in print, separately. At 6.5pt this
+moves labels up to 2px off centre inside tags, pills, and badges, each by a different amount. Do not
+correct it with per-element pixel offsets: `rules.render_zoom` in `pdf-config.yml` lays the page out
+4 times larger and scales it back, which reduces the error to about 0.3px. The browser's own Print
+button does not have this step.
+
 ## Visual system
 
 All measurements below are the resolved (computed) values at the reference viewport used
@@ -244,8 +273,8 @@ across `/ko/resume`, `/en/resume` (and Portfolio equivalents), in both normal we
   `display`, `font-size`, and `line-height` as Project's `.resume-role-row` (the reference).
 - **Level-4 depth**: Project result items and Resume Work role items must stay indented
   deeper than level-3 rows, so the two levels never collapse into each other by accident.
-- **Print contact spacing**: the contact row must keep equal top and bottom margins so it
-  remains vertically separated from both the abstract and the first content section.
+- **Print contact spacing**: the contact row must keep equal top and bottom margins (both are zero
+  inside the header band; its padding does the spacing).
 - **Page integrity**: every target must return a successful HTTP response and render the
   expected card/reference elements, so an empty or error page cannot pass silently.
 
@@ -273,6 +302,8 @@ procedure for how to propose a fix rather than silently truncating text.
 
 ## Changelog
 
+- Refactored the template into a header band, one rounded card per section, and icon badges, with all
+  tokens in `_resume-design.scss`; added the print-only QR code.
 - Introduced local `?print=1` A4 preview reusing `@media print` rules on screen, with zoom
   and physical-calibration toolbar (no `window.print()` call).
 - Unified `Projects`/`Work`/`Education` card padding, spacing, and compact date/period
