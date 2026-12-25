@@ -11,3 +11,4 @@
 ### Patch Changes
 
 - 3f199ab: Move the last update date of the resume and portfolio to the lower right corner of the header, in small, light type.
+- 06635bb: Show Hangul in Pretendard on every page and when printing from the browser. The font was downloaded but never applied.
