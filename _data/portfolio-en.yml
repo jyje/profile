@@ -21,15 +21,13 @@ basics:
     - network: LinkedIn
       username: LinkedIn
       url: https://www.linkedin.com/in/jyje
-    - network: Github
-      username: Github
+    - network: GitHub
+      username: GitHub
       url: http://github.com/jyje
     # - network: StackShare
     #   username: StackShare
     #   url: https://stackshare.io/jyje/jyje-pro-stack
   contents:
-    skills:
-      note: "Highlighted items are specialized in industry-ready."
     publications:
       note: "Full list is available on [Google Scholar](https://scholar.google.com/citations?user=gwCPQM8AAAAJ&hl=ko)."
     portfolio-en:
@@ -40,7 +38,7 @@ basics:
           - <span class="resume-abstract-emoji no-print" aria-hidden="true">🐳</span> **GenAI development:** Implementing and operating **GenAI workloads** and **AIOps platforms** in cloud-native environments.
           - <span class="resume-abstract-emoji no-print" aria-hidden="true">🤝</span> **Team leadership:** Leading **collaboration, architecture, and platform engineering** in teams of about ten.
           - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧑‍🔧</span> **Architecture:** Building **hybrid Kubernetes clusters** for **high performance**, **high availability**, and **GPU optimization**.
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧑‍🎓</span> **Technical expertise:** Contributing to **Agentic AI, ML, DevOps** decisions with backgrounds in **Computer Visions and Automotives**.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧑‍🎓</span> **Technical expertise:** Contributing to **Agentic AI, ML, DevOps** decisions with backgrounds in **Computer Vision and Automotives**.
         
         I'm open to new challenges in **automotive**, **AI**, and beyond. Please feel free to contact me if you have a team I can contribute to.
         See my [**resume**](https://jyje.online/en/resume) for my background and achievements.
@@ -49,7 +47,7 @@ work:
   -
     company: Hyundai AutoEver
     headerIcon: "🧑‍💻"
-    position: Intermediate Software Engineer [책임, Professional]
+    position: Lead AI Platform Engineer [책임, Professional]
     website: https://www.hyundai-autoever.com/eng
     startDate: "2025-02-24"
     endDate: {}
@@ -66,7 +64,7 @@ work:
   -
     company: MAXST
     headerIcon: "🧑‍🔬"
-    position: "Intermediate Software Engineer [선임-책임연구원]"
+    position: "Lead MLOps & DevOps Engineer [선임-책임연구원]"
     website: https://www.linkedin.com/company/maxst
     startDate: "2021-01-16"
     endDate: "2024-10-31"
@@ -431,7 +429,7 @@ projects:
     position: Computer Vision and ADAS Researcher (Integrated Program)
     company: POSTECH
     website: "https://eee.postech.ac.kr/"
-    startDate: "2012-01-03"
+    startDate: "2012-03-01"
     endDate: "2020-08-27"
     roles:
       description: "Graduate Student Researcher ~ Computer Vision and ADAS Research [full-time]"
@@ -447,7 +445,7 @@ projects:
             </ul>
         - header: 2012-2018
           content: >
-            <i>Advanced Signal Processing Lab. (Prod. H, Jeong)</i><br/>
+            <i>Advanced Signal Processing Lab. (Prof. H, Jeong)</i><br/>
             <b>Advanced Driver Assistance Systems (ADAS) and Edge Computer Vision Research</b>
             <ul>
               <li>High-Performance, Efficient FPGA Implementation of ADAS</li>
@@ -472,7 +470,7 @@ projects:
         - Automotives
         - Autonomous Driving
         - Advanced Driver Assistance Systems (ADAS)
-        - Finite Programmable Gate Array (FPGA)
+        - Field Programmable Gate Array (FPGA)
         - Traffic Sign Detection
         - Lane Terrain Detection
         - MATLAB/Simulink
@@ -515,7 +513,7 @@ education:
     #   - Digital Signal Processing
     #   - Visual Light Communication
     #   - Electronic Communication with Complex Analysis
-    #   - Finite Programmable Gate Array (FPGA)
+    #   - Field Programmable Gate Array (FPGA)
 
 skills:
   -
@@ -737,22 +735,24 @@ certificates:
     # description: >
     #   A credential that verifies expertise in version control and collaboration tools using GitHub.
     website: https://www.credly.com/badges/876fa6b3-0b27-4ddf-bbb3-a9d853918566
-  -
-    title: "🐙 CAPA: Certified Argo Project Associate"
-    organization: Cloud Native Computing Foundation
-    verified: "2024-09-13"
-    expired: "2026-09-13"
-    # description: >
-    #   A credential that verifies expertise in the Kubernetes native DevOps tool, Argo Projects
-    website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
-  -
-    title: "🐳 CKAD: Certified Kubernetes Application Developer"
-    organization: Cloud Native Computing Foundation
-    verified: "2024-06-01"
-    expired: "2026-06-01"
-    # description: >
-    #   A credential that verifies expertise in developing cloud-native applications using Kubernetes.
-    website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
+  # Expired on 2026-09-13; restore after renewal.
+  # -
+  #   title: "🐙 CAPA: Certified Argo Project Associate"
+  #   organization: Cloud Native Computing Foundation
+  #   verified: "2024-09-13"
+  #   expired: "2026-09-13"
+  #   # description: >
+  #   #   A credential that verifies expertise in the Kubernetes native DevOps tool, Argo Projects
+  #   website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
+  # Expired on 2026-06-01; restore after renewal.
+  # -
+  #   title: "🐳 CKAD: Certified Kubernetes Application Developer"
+  #   organization: Cloud Native Computing Foundation
+  #   verified: "2024-06-01"
+  #   expired: "2026-06-01"
+  #   # description: >
+  #   #   A credential that verifies expertise in developing cloud-native applications using Kubernetes.
+  #   website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
   -
     title: "🐳 CKA: Certified Kubernetes Administrator"
     organization: Cloud Native Computing Foundation

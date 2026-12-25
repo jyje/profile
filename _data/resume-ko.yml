@@ -21,8 +21,8 @@ basics:
     - network: LinkedIn
       username: LinkedIn
       url: https://www.linkedin.com/in/jyje
-    - network: Github
-      username: Github
+    - network: GitHub
+      username: GitHub
       url: http://github.com/jyje
     # - network: StackShare
     #   username: StackShare
@@ -188,7 +188,7 @@ education:
     #   - Digital Signal Processing
     #   - Visual Light Communication
     #   - Electronic Communication with Complex Analysis
-    #   - Finite Programmable Gate Array (FPGA)
+    #   - Field Programmable Gate Array (FPGA)
 
 skills:
   -
@@ -369,20 +369,22 @@ certificates:
     verified: "2025-10-22"
     expired: "2027-10-22"
     website: https://www.credly.com/badges/759e92f0-7b3b-4788-8eff-c20ad1e2c645
-  -
-    title: "CAPA"
-    organization: Cloud Native Computing Foundation
-    organization_short: CNCF
-    verified: "2024-09-13"
-    expired: "2026-09-13"
-    website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
-  -
-    title: "CKAD"
-    organization: Cloud Native Computing Foundation
-    organization_short: CNCF
-    verified: "2024-06-01"
-    expired: "2026-06-01"
-    website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
+  # Expired on 2026-09-13; restore after renewal.
+  # -
+  #   title: "CAPA"
+  #   organization: Cloud Native Computing Foundation
+  #   organization_short: CNCF
+  #   verified: "2024-09-13"
+  #   expired: "2026-09-13"
+  #   website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
+  # Expired on 2026-06-01; restore after renewal.
+  # -
+  #   title: "CKAD"
+  #   organization: Cloud Native Computing Foundation
+  #   organization_short: CNCF
+  #   verified: "2024-06-01"
+  #   expired: "2026-06-01"
+  #   website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
   -
     title: "CKA"
     organization: Cloud Native Computing Foundation
