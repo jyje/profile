@@ -73,3 +73,32 @@ jobs:
 
       - name: Run SEO & accessibility checks
         run: npm run check:seo
+
+      - name: Install Pretendard font for PDF
+        run: scripts/install-pdf-fonts.sh
+
+      - name: Lint resume and portfolio layout
+        run: |
+          bundle exec jekyll serve --skip-initial-build --no-watch --detach
+          curl -fsS --retry 10 --retry-delay 1 --retry-connrefused -o /dev/null http://127.0.0.1:4000/ko/resume
+          node .agents/skills/resume-lint/scripts/lint-resume-layout.js \
+            || echo "::warning title=resume-lint::Some rows wrap or shift; see the log of this step."
+
+      - name: Generate PDF files
+        run: npm run generate-pdf
+        env:
+          PDF_OUTPUT_DIR: ${{ runner.temp }}/pdf
+
+      - name: Lint PDF files
+        run: npm run check:pdf
+        env:
+          PDF_OUTPUT_DIR: ${{ runner.temp }}/pdf
+
+      - name: Upload PDF preview
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: pdf-preview
+          path: ${{ runner.temp }}/pdf
+          if-no-files-found: ignore
+          retention-days: 7

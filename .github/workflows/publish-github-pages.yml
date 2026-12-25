@@ -97,15 +97,15 @@ jobs:
         key: ${{ steps.playwright-cache.outputs.cache-primary-key }}
 
     - name: Install Pretendard font for PDF
-      run: |
-        sudo mkdir -p /usr/share/fonts/truetype/pretendard
-        curl -sL -o /tmp/pretendard.zip https://github.com/orioncactus/pretendard/releases/download/v1.3.9/Pretendard-1.3.9.zip
-        unzip -o /tmp/pretendard.zip -d /tmp/pretendard-extract
-        sudo find /tmp/pretendard-extract -type f \( -name "*.ttf" -o -name "*.otf" \) -exec cp {} /usr/share/fonts/truetype/pretendard/ \;
-        sudo fc-cache -fv
+      run: scripts/install-pdf-fonts.sh
 
     - name: Generate PDF files
       run: npm run generate-pdf
+      env:
+        PDF_OUTPUT_DIR: _site/assets
+
+    - name: Lint PDF files
+      run: npm run check:pdf
       env:
         PDF_OUTPUT_DIR: _site/assets
 

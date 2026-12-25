@@ -21,17 +21,13 @@ basics:
     - network: LinkedIn
       username: LinkedIn
       url: https://www.linkedin.com/in/jyje
-    - network: Github
-      username: Github
+    - network: GitHub
+      username: GitHub
       url: http://github.com/jyje
     # - network: StackShare
     #   username: StackShare
     #   url: https://stackshare.io/jyje/jyje-pro-stack
   contents:
-    skills:
-      note: >
-        제 스킬 중 현업에 바로 쓸 수 있는 것은 강조하였습니다.
-
     portfolio-ko:
       title: 포트폴리오
       abstract: >
@@ -49,7 +45,7 @@ work:
   -
     company: Hyundai AutoEver
     headerIcon: "🧑‍💻"
-    position: "Intermediate Software Engineer [책임]"
+    position: "리드 AI 플랫폼 엔지니어 [책임]"
     website: https://www.hyundai-autoever.com
     startDate: "2025-02-24"
     endDate: {}
@@ -66,7 +62,7 @@ work:
   -
     company: MAXST
     headerIcon: "🧑‍🔬"
-    position: "Intermediate Software Engineer [선임-책임연구원]"
+    position: "리드 MLOps & DevOps 엔지니어 [선임-책임연구원]"
     website: https://www.linkedin.com/company/maxst
     startDate: "2021-01-16"
     endDate: "2024-10-31"
@@ -216,11 +212,11 @@ projects:
     startDate: "2025-02-24"
     endDate: "2025-11-30"
     roles:
-      description: "개발환경플랫폼팀의 AI/MLOps 엔지니어 ~ RAG, Tool를 이용한 대화형 Agentic AI 개발"
+      description: "개발환경플랫폼팀의 AI/MLOps 엔지니어 ~ RAG, Tool을 이용한 대화형 Agentic AI 개발"
       items:
         - header: Agentic AI 개발
           content: >
-            RAG, Tool를 이용한 대화형 Agentic AI 자체개발
+            RAG, Tool을 이용한 대화형 Agentic AI 자체개발
         - header: RAG
           content: >
             다양한 전략의 벡터스토어 지식기반을 구성하여 문맥증강
@@ -431,7 +427,7 @@ projects:
     position: 컴퓨터 비전 및 ADAS 연구원 (통합박사과정)
     company: POSTECH
     website: "https://eee.postech.ac.kr/"
-    startDate: "2012-01-03"
+    startDate: "2012-03-01"
     endDate: "2020-08-27"
     roles:
       description: "대학원생 연구원 ~ 카메라 기반 컴퓨터 비전 및 자동차 기술 연구/개발 [full-time]"
@@ -447,7 +443,7 @@ projects:
             </ul>
         - header: 2012-2018
           content: >
-            <i>첨단 신호 처리 연구실 (Prod. 정홍)</i><br/>
+            <i>첨단 신호 처리 연구실 (Prof. 정홍)</i><br/>
             <b>운전자 보조 시스템(ADAS) 및 고성능-소형화(Edge) 컴퓨터 비전 연구</b>
             <ul>
               <li>고성능, 교효율의 FPGA를 이용한 실시간 ADAS 구현</li>
@@ -472,7 +468,7 @@ projects:
         - Automotives
         - Autonomous Driving
         - Advanced Driver Assistance Systems (ADAS)
-        - Finite Programmable Gate Array (FPGA)
+        - Field Programmable Gate Array (FPGA)
         - Traffic Sign Detection
         - Lane Terrain Detection
         - MATLAB/Simulink
@@ -515,7 +511,7 @@ education:
     #   - Digital Signal Processing
     #   - Visual Light Communication
     #   - Electronic Communication with Complex Analysis
-    #   - Finite Programmable Gate Array (FPGA)
+    #   - Field Programmable Gate Array (FPGA)
 
 skills:
   -
@@ -739,22 +735,24 @@ certificates:
     # description: >
     #   A credential that verifies expertise in version control and collaboration tools using GitHub.
     website: https://www.credly.com/badges/876fa6b3-0b27-4ddf-bbb3-a9d853918566
-  -
-    title: "🐙 CAPA: Certified Argo Project Associate"
-    organization: Cloud Native Computing Foundation
-    verified: "2024-09-13"
-    expired: "2026-09-13"
-    # description: >
-    #   A credential that verifies expertise in the Kubernetes native DevOps tool, Argo Projects
-    website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
-  -
-    title: "🐳 CKAD: Certified Kubernetes Application Developer"
-    organization: Cloud Native Computing Foundation
-    verified: "2024-06-01"
-    expired: "2026-06-01"
-    # description: >
-    #   A credential that verifies expertise in developing cloud-native applications using Kubernetes.
-    website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
+  # Expired on 2026-09-13; restore after renewal.
+  # -
+  #   title: "🐙 CAPA: Certified Argo Project Associate"
+  #   organization: Cloud Native Computing Foundation
+  #   verified: "2024-09-13"
+  #   expired: "2026-09-13"
+  #   # description: >
+  #   #   A credential that verifies expertise in the Kubernetes native DevOps tool, Argo Projects
+  #   website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
+  # Expired on 2026-06-01; restore after renewal.
+  # -
+  #   title: "🐳 CKAD: Certified Kubernetes Application Developer"
+  #   organization: Cloud Native Computing Foundation
+  #   verified: "2024-06-01"
+  #   expired: "2026-06-01"
+  #   # description: >
+  #   #   A credential that verifies expertise in developing cloud-native applications using Kubernetes.
+  #   website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
   -
     title: "🐳 CKA: Certified Kubernetes Administrator"
     organization: Cloud Native Computing Foundation
