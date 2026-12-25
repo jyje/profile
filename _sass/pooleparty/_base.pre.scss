@@ -32,15 +32,10 @@ html {
 }
 
 body {
-  @extend .color-transition !optional;
   color: var(--body-color);
   background-color: var(--body-bg);
   font-weight: var(--font-weight);
   overflow-y: scroll;
-}
-
-p {
-  @extend .color-transition !optional;
 }
 
 .content img, .img,

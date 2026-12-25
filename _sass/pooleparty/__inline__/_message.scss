@@ -24,7 +24,6 @@
 
 
 .message {
-  @extend .color-transition !optional;
   margin-bottom: 1rem;
   padding: 1rem;
   color: var(--gray-text);

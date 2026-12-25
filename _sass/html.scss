@@ -7,7 +7,7 @@ html {
   --font-family-heading: #{$font-family-heading};
   --code-font-family: #{$code-font-family};
 
-  @include light-mode();
+  @include theme-colors();
 
   --root-font-size: #{$root-font-size};
   --root-font-size-medium: #{$root-font-size-medium};

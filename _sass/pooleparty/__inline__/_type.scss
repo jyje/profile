@@ -132,14 +132,12 @@ ul, ol {
 }
 
 hr, .hr {
-  @extend .color-transition !optional;
   border: 0;
   margin: 1rem 0;
   border-top: 1px solid var(--border-color);
 }
 
 .hr-after::after {
-  @extend .color-transition !optional;
   content: "";
   display: block;
   margin: 1rem 0;
@@ -147,7 +145,6 @@ hr, .hr {
 }
 
 .hr-bottom {
-  @extend .color-transition !optional;
   border-bottom: 1px solid var(--border-color);
   padding-bottom: .75rem;
   margin-bottom: 1rem;

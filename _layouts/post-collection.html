@@ -117,58 +117,6 @@ layout: page
     -webkit-text-fill-color: inherit !important;
   }
 
-  /* Dark mode: OS prefers-color-scheme OR Hydejack body.dark-mode class */
-  @media (prefers-color-scheme: dark) {
-    .tag-filter-btn {
-      border-color: rgba(255, 255, 255, 0.22) !important;
-      color: #9ca3af !important;
-      -webkit-text-fill-color: #9ca3af !important;
-    }
-    .tag-filter-btn:hover {
-      background: rgba(255, 255, 255, 0.07) !important;
-      border-color: rgba(255, 255, 255, 0.45) !important;
-      color: #f9fafb !important;
-      -webkit-text-fill-color: #f9fafb !important;
-    }
-  }
-
-  body.dark-mode .tag-filter-btn {
-    border-color: rgba(255, 255, 255, 0.22) !important;
-    color: #9ca3af !important;
-    -webkit-text-fill-color: #9ca3af !important;
-  }
-  body.dark-mode .tag-filter-btn:hover {
-    background: rgba(255, 255, 255, 0.07) !important;
-    border-color: rgba(255, 255, 255, 0.45) !important;
-    color: #f9fafb !important;
-    -webkit-text-fill-color: #f9fafb !important;
-  }
-  body.dark-mode .tag-filter-btn.active,
-  body.dark-mode .tag-filter-btn.active:hover {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-  }
-
-  /* Light mode override: apply whenever dark-mode class is NOT present.
-     Specificity (0,3,1) beats @media dark (0,2,0) even with !important. */
-  body:not(.dark-mode) .tag-filter-btn {
-    border-color: rgba(0, 0, 0, 0.28) !important;
-    color: #4b5563 !important;
-    -webkit-text-fill-color: #4b5563 !important;
-  }
-  body:not(.dark-mode) .tag-filter-btn:hover {
-    background: rgba(0, 0, 0, 0.06) !important;
-    border-color: rgba(0, 0, 0, 0.5) !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
-  }
-  /* Active state must win over the :not(.dark-mode) base rule — specificity (0,4,1) */
-  body:not(.dark-mode) .tag-filter-btn.active,
-  body:not(.dark-mode) .tag-filter-btn.active:hover {
-    color: #fff !important;
-    -webkit-text-fill-color: #fff !important;
-  }
-
   .year-group[hidden] {
     display: none !important;
   }

@@ -24,7 +24,6 @@ table:not(.rouge-table) {
   margin-bottom: 1.5rem;
 
   td, th {
-    @extend .color-transition !optional;
     padding: .5em .75em;
 
     &:first-child {
@@ -47,26 +46,22 @@ table:not(.rouge-table) {
   }
 
   thead {
-    @extend .color-transition !optional;
     background-color: var(--body-bg);
   }
 
   thead + tbody,
   tbody + tbody,
   tfoot {
-    @extend .color-transition !optional;
     border-top: 1px solid var(--border-color);
   }
 
   tbody tr:nth-child(even) td,
   tbody tr:nth-child(even) th {
-    @extend .color-transition !optional;
     background-color: var(--body-bg);
   }
 
   tbody tr:nth-child(odd) td,
   tbody tr:nth-child(odd) th {
-    @extend .color-transition !optional;
     background-color: var(--gray-bg);
   }
 }
