@@ -12,9 +12,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {%- endif -%}
 {% endif %}
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+{% assign web_font = site.static_files | where: 'path', '/assets/fonts/jyje-online.woff2' | first %}
+{% if web_font %}
+  {% comment %}Pretendard reduced to the characters in use: scripts/build-webfont.js{% endcomment %}
+  {% assign web_font_url = web_font.path | relative_url %}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}">
+  <style>@font-face{font-family:"Jyje Online";font-weight:400 900;font-display:swap;src:url("{{ web_font_url }}") format("woff2")}</style>
+{% else %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+{% endif %}
 
 {% if site.google_analytics %}
   <link rel="dns-prefetch" href="https://www.google-analytics.com">

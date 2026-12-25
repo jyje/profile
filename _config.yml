@@ -128,11 +128,11 @@ google_fonts:          Nanum+Gothic+Coding
 
 # The text font. Expects a string that is a valid CSS font-family value.
 # To change font-weight, see _sass/variables.scss
-font:                  '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
+font:                  '"Jyje Online", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
 
 # The font used for headings. Expects a string that is a valid CSS font-family value.
 # To change font-weight, see _sass/variables.scss
-font_heading:          '"Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
+font_heading:          '"Jyje Online", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
 
 # The font used for code blocks. Expects a string that is a valid CSS font-family value.
 font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace

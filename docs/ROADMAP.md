@@ -2,6 +2,13 @@
 
 Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.changeset](../.changeset).
 
+## v1.1.1
+
+| # | Step | Done when | Status |
+|---|---|---|---|
+| 1 | Stop the text from moving while the font loads | Lighthouse performance is back to 99 or more on the home pages | On merge |
+| 2 | Use Korean company names in the Korean portfolio | Work and Projects use the same names | Done |
+
 ## v1.1.0
 
 The first release with a version of its own.

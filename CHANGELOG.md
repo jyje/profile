@@ -1,5 +1,12 @@
 # jyje-profile
 
+## v1.1.1(2026-12-25)
+
+### Patch Changes
+
+- 3f3587f: Load the text faster and without movement: the site font is now one small file, down from up to 17.
+- aff82f1: Use Korean company names throughout the Korean portfolio.
+
 ## v1.1.0(2026-12-25)
 
 ### Minor Changes
