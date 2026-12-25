@@ -368,7 +368,16 @@ exclude:
   - tmp
   - _legacy
   - CHANGELOG.md
-  - docs/ROADMAP.md
+  # Files for developers and build tools, not pages of the site
+  - AGENTS.md
+  - README.md
+  - docs
+  - utilities
+  - package.json
+  - package-lock.json
+  - pdf-config.yml
+  - webpack.config.js
+  - jekyll-theme-hydejack.gemspec
   - .claude
   - .agents
   - .venv-pdf
