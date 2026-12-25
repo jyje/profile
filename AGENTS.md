@@ -18,8 +18,8 @@ This project is the official portfolio site for developer Jeayoung Jeon (전제�
 ### Build System
 - **Jekyll**: ~> 4.4 (Ruby-based static site generator)
 - **Webpack**: JavaScript/CSS bundling
-- **Ruby**: 3.4
-- **Node.js**: 20
+- **Ruby**: 4.0
+- **Node.js**: 26
 
 ### Theme and Framework
 - **Hydejack**: 9.2.1 (Jekyll theme, fork of Hyde)
@@ -178,8 +178,8 @@ Deployment is performed automatically via GitHub Actions:
 
 1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/seo-check.yml`)
 2. **Build Step**:
-   - Setup Ruby 3.4 environment (with Bundler cache)
-   - Setup Node.js 20 environment (with npm cache)
+   - Setup Ruby 4.0 environment (with Bundler cache)
+   - Setup Node.js 26 environment (with npm cache)
    - Run `npm ci`, `npx bower install`, and `npm run build`
    - Run `JEKYLL_ENV=production bundle exec jekyll build`
 3. **PDF Generation** (always executed on deploy):

@@ -17,8 +17,8 @@ Personal portfolio website powered by Jekyll with Hydejack theme.
 
 ### Prerequisites
 
-- Ruby 3.4+
-- Node.js 20+
+- Ruby 4.0
+- Node.js 26 (LTS; 22.13 or later also works)
 - Bundler
 
 ### Setup
