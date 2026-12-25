@@ -28,10 +28,6 @@ layout: base
   {% include pro/resume/header.html %}
   {% include pro/resume/buttons.html %}
 
-  <div class="columns contact {% unless no_third_column %}columns-break{% endunless %}">
-    {% include pro/resume/basics.html %}
-    {% include pro/resume/profiles.html %}
-  </div>
   <div class="columns mt2 {% unless no_third_column %}columns-break{% endunless %}">
     <div class="column column-3-0">
       {% for sec in page.sections %}

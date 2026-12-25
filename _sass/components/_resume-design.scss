@@ -1,0 +1,616 @@
+// =============================================================================
+// Resume/Portfolio design: header band, section cards, section badges.
+//
+// One set of rules for screen and print. Every size, colour, and gap that
+// differs between the two is a `--doc-*` token, so the print block at the end
+// mostly reassigns tokens. See docs/resume/DESIGN.md ("Design language").
+//
+// `#_main` is needed for specificity: the older card rules use `!important`.
+// =============================================================================
+
+#_main:is(.layout-resume, .layout-portfolio, .layout-cv) {
+  --doc-band: #680c2c;
+  --doc-accent: var(--accent-color);
+  --doc-line: color-mix(in srgb, var(--accent-color) 24%, transparent);
+  --doc-hair: color-mix(in srgb, var(--accent-color) 14%, transparent);
+  --doc-tint: color-mix(in srgb, var(--accent-color) 5%, transparent);
+  --doc-surface: var(--body-bg);
+
+  --doc-radius: 0.75rem;
+  --doc-gap: 1rem;
+  --doc-pad: 1rem 1.15rem;
+  --doc-item-gap: 0.8rem;
+  --doc-badge: 1.65rem;
+  --doc-icon-shift: 0.04em;
+
+  // ── Header band: name, title, contact ─────────────────────────────────────
+  .resume-hero {
+    margin: 0 0 var(--doc-gap);
+    padding: 1.4rem 1.6rem 1.25rem;
+    border-radius: var(--doc-radius);
+    background: var(--doc-band);
+
+    &,
+    h1,
+    .subline,
+    .subline time,
+    dt,
+    dt [class*='icon-'],
+    dd,
+    a {
+      color: #fff !important;
+    }
+
+    a:not(.btn):not(.no-hover) {
+      border-color: rgba(255, 255, 255, 0.5) !important;
+      text-decoration-color: rgba(255, 255, 255, 0.5) !important;
+    }
+
+    a::after {
+      color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    a:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    > header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.15rem 0.8rem;
+      margin: 0;
+
+      &::after,
+      .hr,
+      hr {
+        display: none !important;
+      }
+    }
+
+    h1.page-title {
+      margin: 0;
+      padding: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .subline {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+  }
+
+  // Print only, see the print block below.
+  .resume-qr {
+    display: none;
+  }
+
+  .contact {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.25rem;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0.8rem 0 0 !important;
+
+    &::after {
+      content: none;
+    }
+
+    > dl.column {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      float: none;
+      width: auto !important;
+      margin: 0;
+      padding: 0;
+    }
+
+    .resume-contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    dt,
+    dd {
+      float: none;
+      width: auto;
+      margin: 0;
+      padding: 0;
+      line-height: 1.4;
+    }
+
+    dt::after {
+      display: none !important;
+    }
+
+    // Centre each glyph on the capitals next to it; two are drawn lower.
+    dt [class*='icon-'] {
+      --icon-shift: 0em;
+
+      top: 0;
+      display: block;
+      line-height: 1;
+      transform: translateY(calc(var(--doc-icon-shift) + var(--icon-shift)));
+
+      &.icon-envelop {
+        --icon-shift: -0.03em;
+      }
+
+      &.icon-home3 {
+        --icon-shift: -0.015em;
+      }
+    }
+  }
+
+  // A hairline between the name and the contact row.
+  .resume-hero > header + .contact {
+    border-top: 0;
+
+    &::before {
+      content: '';
+      flex: 0 0 100%;
+      height: 1px;
+      margin-bottom: 0.45rem;
+      background: rgba(255, 255, 255, 0.28);
+    }
+  }
+
+  // ── Summary ───────────────────────────────────────────────────────────────
+  article > .note.abstract {
+    margin: 0 0 var(--doc-gap) !important;
+    padding: var(--doc-pad) !important;
+    border: 0;
+    border-radius: var(--doc-radius);
+    background: var(--doc-tint);
+
+    li::marker {
+      color: var(--doc-accent);
+    }
+  }
+
+  article > .screen-only {
+    margin-bottom: var(--doc-gap);
+  }
+
+  // ── Section heading: icon badge + accent title ────────────────────────────
+  h2.hr-bottom {
+    display: flex !important;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.55rem;
+    color: var(--doc-accent);
+    letter-spacing: -0.01em;
+
+    .symbol {
+      order: -1;
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      float: none;
+      width: var(--doc-badge);
+      height: var(--doc-badge);
+      margin: 0;
+      border-radius: 28%;
+      background: var(--doc-band);
+      color: #fff;
+      font-size: calc(var(--doc-badge) * 0.54);
+      line-height: 1;
+    }
+  }
+}
+
+// ── Resume: one rounded card per section ────────────────────────────────────
+#_main.layout-resume {
+  .columns:not(.contact) {
+    width: auto !important;
+    margin-left: 0;
+
+    > .column {
+      width: 100%;
+      padding-left: 0;
+    }
+  }
+
+  .column > section {
+    margin: 0 0 var(--doc-gap) !important;
+    padding: var(--doc-pad);
+    border: 1px solid var(--doc-line);
+    border-radius: var(--doc-radius);
+    background: var(--doc-surface);
+  }
+
+  // Secondary facts sit on a tint, so the main column stays dominant.
+  .column-2-5 > section {
+    border-color: transparent;
+    background: var(--doc-tint);
+  }
+
+  .column > section .npb {
+    margin: 0;
+  }
+
+  h2.hr-bottom {
+    margin: 0 0 0.6rem !important;
+    padding: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  // Items are separated by a hairline: a box inside a box is noise.
+  .column > section > section {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+
+    & + section {
+      margin-top: var(--doc-item-gap) !important;
+      padding-top: var(--doc-item-gap) !important;
+      border-top: 1px solid var(--doc-hair) !important;
+    }
+
+    > header {
+      margin: 0 !important;
+    }
+  }
+
+  // The company, or the school with its GPA, moves to the next line as one unit.
+  .resume-card-title-link,
+  .resume-card-unit {
+    display: inline-block;
+    max-width: 100%;
+  }
+
+  // Ongoing items: the period becomes a filled pill.
+  .resume-current-item > header > p.faded {
+    align-self: flex-start;
+    width: fit-content;
+    padding: 0.2rem 0.6rem !important;
+    border-radius: 99rem;
+    background: var(--doc-band);
+    font-weight: 600;
+
+    &,
+    * {
+      color: #fff !important;
+    }
+  }
+
+  .resume-role-row,
+  .resume-results,
+  .resume-detail-group {
+    margin-left: 0;
+  }
+
+  .resume-meta-icon {
+    color: var(--doc-accent);
+    transform: translateY(0.08em);
+  }
+
+  .resume-detail-list li::marker {
+    color: var(--doc-accent);
+  }
+
+  // Skills and languages
+  .skills {
+    margin: 0;
+
+    > dt {
+      margin: 0.7rem 0 0.3rem;
+
+      &:first-of-type {
+        margin-top: 0;
+      }
+
+      &::after {
+        content: none;
+      }
+    }
+  }
+
+  ul.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .skill-tag {
+    margin: 0;
+    padding: 0.19rem 0.45rem 0.11rem;
+    border-color: var(--doc-line);
+    border-radius: 0.4rem;
+    background: var(--doc-surface);
+  }
+
+  .column > section > :last-child {
+    margin-bottom: 0;
+  }
+}
+
+// Two columns, each with its own stack of cards.
+@media screen and (min-width: 86em) {
+  #_main.layout-resume .columns:not(.contact) {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--doc-gap);
+
+    > .column-3-5 {
+      flex: 1 1 0;
+      min-width: 0;
+      width: auto;
+    }
+
+    > .column-2-5 {
+      flex: 0 0 31%;
+      width: 31%;
+    }
+  }
+}
+
+// Title on the left, period on the right, once a line is long enough.
+@media screen and (min-width: 42em) {
+  #_main.layout-resume :is(.resume-work-item, .resume-project-item, .resume-education-item, .resume-volunteer-item) > header {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+
+    > p.faded {
+      flex: none;
+      margin: 0 !important;
+    }
+  }
+}
+
+// ── Print ───────────────────────────────────────────────────────────────────
+@media print {
+  #_main:is(.layout-resume, .layout-portfolio, .layout-cv) {
+    // Opaque colours: transparency makes the PDF heavier and slower to print.
+    --doc-accent: #680c2c;
+    --doc-line: #dcc8cf;
+    --doc-hair: #eadfe3;
+    --doc-tint: #faf5f7;
+    --doc-surface: #ffffff;
+
+    --doc-radius: 7pt;
+    --doc-gap: 8pt;
+    --doc-pad: 7pt 8.5pt;
+    --doc-item-gap: 4.2pt;
+    --doc-badge: 13pt;
+    --doc-icon-shift: -0.02em;
+
+    .resume-hero {
+      position: relative;
+      padding: 13pt 14pt 12pt;
+      break-inside: avoid;
+
+      // Room for the QR code, so the text and the hairline stop before it.
+      &:has(.resume-qr) {
+        padding-right: 72pt;
+      }
+
+      > header {
+        gap: 0 7pt;
+      }
+
+      h1.page-title {
+        font-size: 19pt;
+        line-height: 1.1;
+      }
+
+      .subline {
+        font-size: 8pt;
+      }
+    }
+
+    // White modules straight on the band, which also serves as the quiet zone:
+    // 25 modules on 15mm, so 0.6mm per module.
+    .resume-qr {
+      position: absolute;
+      top: 0;
+      right: 15pt;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3.5pt;
+      font-size: 6.5pt;
+      font-weight: 600;
+      line-height: 1;
+      text-decoration: none !important;
+
+      svg {
+        width: 15mm;
+        height: 15mm;
+      }
+    }
+
+    .contact,
+    .contact > dl.column {
+      flex-wrap: nowrap;
+      gap: 0 9pt;
+    }
+
+    .contact {
+      flex-wrap: wrap;
+      padding-top: 6pt !important;
+
+      .resume-contact-item {
+        gap: 3.5pt;
+      }
+
+      dd {
+        white-space: nowrap;
+      }
+
+      dt [class*='icon-'] {
+        font-size: 9pt;
+      }
+    }
+
+    .resume-hero > header + .contact::before {
+      height: 0.6pt;
+      margin-bottom: 6pt;
+    }
+
+    article > .note.abstract {
+      padding: 8pt 11pt !important;
+      font-size: 7.6pt;
+      line-height: 1.5;
+
+      > * {
+        margin: 0 0 2.5pt;
+      }
+
+      > ul {
+        padding-left: 11pt;
+      }
+
+      > ul > li {
+        margin: 0 0 0.8pt;
+      }
+
+      > :last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    h2.hr-bottom {
+      gap: 4.5pt;
+      margin-bottom: 4pt !important;
+      padding: 0 !important;
+      border-bottom: 0 !important;
+      line-height: 1 !important;
+
+      .symbol {
+        color: #fff;
+      }
+    }
+  }
+
+  #_main.layout-resume {
+    article {
+      // Keeps the right borders clear of the page edge (see .column-3-0 above).
+      padding-right: 1px;
+    }
+
+    .columns:not(.contact) {
+      display: flex;
+      align-items: stretch;
+      gap: var(--doc-gap);
+
+      > .column {
+        float: none;
+      }
+
+      > .column-3-5 {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto !important;
+      }
+
+      > .column-2-5 {
+        flex: 0 0 28.5%;
+        width: 28.5% !important;
+      }
+    }
+
+    .column > section {
+      border-width: 0.75pt;
+
+      &:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+
+    .column > section > section + section {
+      border-top-width: 0.6pt !important;
+    }
+
+    // Certificates print as one inline list, so they take no separators.
+    .column > section > .certificates-item + .certificates-item {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: 0 !important;
+    }
+
+    :is(.resume-work-item, .resume-project-item, .resume-education-item, .resume-volunteer-item) > header {
+      display: flex;
+      flex-direction: row-reverse;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6pt;
+      margin: 0 0 1pt !important;
+
+      > p.faded {
+        flex: none;
+        margin: 0 !important;
+        white-space: nowrap;
+      }
+    }
+
+    .resume-card-title {
+      margin: 0 !important;
+    }
+
+    .resume-current-item > header > p.faded {
+      padding: 1.2pt 5pt !important;
+    }
+
+    .resume-detail-list {
+      margin: 0 0 0 11pt;
+      padding-left: 8pt;
+    }
+
+    .skills > dt {
+      margin: 5pt 0 2pt;
+    }
+
+    ul.skill-tags {
+      gap: 2.2pt;
+    }
+
+    .skill-tag {
+      margin: 0;
+      padding: 1.8pt 4pt 1.4pt;
+      border: 0.6pt solid var(--doc-line) !important;
+      border-radius: 3.5pt;
+      background: var(--doc-surface) !important;
+      line-height: 1.15;
+    }
+
+    .languages-row {
+      margin-bottom: 1.5pt;
+    }
+  }
+
+  // Keep ink off the very top of a page: Chromium may paint the first quarter
+  // pixel of a page at the bottom of the previous one, as a stray hairline.
+  #_main.layout-portfolio .column-3-0 > section > * {
+    position: relative;
+    top: 0.5px;
+  }
+
+  // Tighter steps for scripts/generate-pdf.js when a page limit is exceeded.
+  html[data-pdf-fit] #_main.layout-resume {
+    --doc-gap: 6pt;
+    --doc-pad: 5.5pt 8.5pt;
+    --doc-item-gap: 3pt;
+  }
+
+  html[data-pdf-fit='2'] #_main.layout-resume {
+    --doc-gap: 4.5pt;
+    --doc-pad: 4.5pt 8.5pt;
+    --doc-item-gap: 2.2pt;
+  }
+}

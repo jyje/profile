@@ -17,7 +17,7 @@
       <h3 class="h4 faded resume-card-title" {% if edu.endDate.size > 0 %}property="alumniOf" typeof="EducationalOrganization"{% endif %}>
         {% capture institution_class %}resume-card-title-link resume-card-primary{% endcapture %}
         {% capture institution %}{% include components/link.html title=edu.institution href=edu.website class=institution_class span_class="bc" property="name" %}{% endcapture %}
-        {% if edu.studyType and edu.studyType != '' %}<span class="bc resume-card-secondary">{% if edu.headerIcon %}<span class="resume-card-emoji no-print" aria-hidden="true">{{ edu.headerIcon }}</span> {% endif %}{{ edu.studyType }}</span> <span class="resume-title-separator" aria-hidden="true">·</span> {% endif %}{{ institution }}{% if edu.gpa and edu.gpa != '' %} <span class="resume-title-separator" aria-hidden="true">·</span> <span class="bc resume-card-secondary">{{ edu.gpa }}</span>{% endif %}
+        {% if edu.studyType and edu.studyType != '' %}<span class="bc resume-card-secondary">{% if edu.headerIcon %}<span class="resume-card-emoji no-print" aria-hidden="true">{{ edu.headerIcon }}</span> {% endif %}{{ edu.studyType }}</span> <span class="resume-title-separator" aria-hidden="true">·</span> {% endif %}<span class="resume-card-unit">{{ institution }}{% if edu.gpa and edu.gpa != '' %} <span class="resume-title-separator" aria-hidden="true">·</span> <span class="bc resume-card-secondary">{{ edu.gpa }}</span>{% endif %}</span>
       </h3>
     </header>
 

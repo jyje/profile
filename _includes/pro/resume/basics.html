@@ -7,6 +7,7 @@
     location.region.size > 0 or
     location.countryCode.size > 0
   %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.location | default:'icon-location' }}" title="{{ strings.resume.location | default:'Location' }}"></span>
       <span class="sr-only">{{ strings.resume.location | default:"Location" }}</span>
@@ -45,33 +46,41 @@
         {% endif %}
       {% endif %}
     </dd>
+    </div>
   {% endif %}
 
   {% if basics.born.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.born | default:'icon-quill' }}" title="{{ strings.resume.born | default:'Born' }}"></span>
       <span class="sr-only">{{ strings.resume.born | default:"Born" }}</span>
     </dt>
     <dd class="bold">{{ basics.born }}</dd>
+    </div>
   {% endif %}
 
   {% if basics.citizenship.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.citizenship | default:'icon-flag' }}" title="{{ strings.resume.citizenship | default:'Citizenship' }}"></span>
       <span class="sr-only">{{ strings.resume.citizenship | default:"Citizenship" }}</span>
     </dt>
     <dd class="bold">{{ basics.citizenship }}</dd>
+    </div>
   {% endif %}
 
   {% if basics.maritalStatus.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.maritalStatus | default:'icon-man-woman' }}" title="{{ strings.resume.maritalStatus | default:'Marital status' }}"></span>
       <span class="sr-only">{{ strings.resume.maritalStatus | default:"Marital status" }}</span>
     </dt>
     <dd class="bold">{{ basics.maritalStatus }}</dd>
+    </div>
   {% endif %}
 
   {% if basics.email.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.email | default:'icon-mail2' }}" title="{{ strings.resume.email | default:'Email' }}"></span>
       <span class="sr-only">{{ strings.resume.email | default:"Email" }}</span>
@@ -80,9 +89,11 @@
       <meta property="email" content="{{ basics.email }}"/>
       <a href="mailto:{{ basics.email }}" class="external no-print-link email u-email">{{ basics.email }}</a>
     </dd>
+    </div>
   {% endif %}
 
   {% if basics.phone.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.phone | default:'icon-phone' }}" title="{{ strings.resume.phone | default:'Phone' }}"></span>
       <span class="sr-only">{{ strings.resume.phone | default:"Phone" }}</span>
@@ -91,9 +102,11 @@
       <meta property="telephone" content="{{ basics.phone }}"/>
       <a href="tel:{{ basics.phone | replace:' ','' }}" class="external no-print-link tel p-tel">{{ basics.phone }}</a>
     </dd>
+    </div>
   {% endif %}
 
   {% if basics.website.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.website | default:'icon-home3' }}" title="{{ strings.resume.website | default:'Website' }}"></span>
       <span class="sr-only">{{ strings.resume.website | default:"Website" }}</span>
@@ -101,6 +114,7 @@
     <dd class="bold">
       <a href="{{ basics.website }}" class="external no-print-link url u-url" property="sameAs">{{ basics.website }}</a>
     </dd>
+    </div>
   {% endif %}
 
   <!-- Social -->
@@ -108,6 +122,7 @@
 
   <!-- LinkedIn -->
   {% if basics.linkedin.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.linkedin | default:'icon-linkedin' }}" title="{{ strings.resume.linkedin | default:'LinkedIn' }}"></span>
       <span class="sr-only">{{ strings.resume.linkedin | default:"LinkedIn" }}</span>
@@ -117,10 +132,12 @@
       {% capture linkedin_title %}{{ social.linkedin.name }}{{ strings.colon }} {{ basics.linkedin }}{% endcapture %}
       {% include components/link.html href=linkedin_href class=link_class title=linkedin_title property="sameAs" %}
     </dd>
+    </div>
   {% endif %}
 
   <!-- GitHub -->
   {% if basics.github.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.github | default:'icon-github' }}" title="{{ strings.resume.github | default:'GitHub' }}"></span>
       <span class="sr-only">{{ strings.resume.github | default:"GitHub" }}</span>
@@ -130,10 +147,12 @@
       {% capture github_title %}{{ social.github.name }}{{ strings.colon }} {{ basics.github }}{% endcapture %}
       {% include components/link.html href=github_href class=link_class title=github_title property="sameAs" %}
     </dd>
+    </div>
   {% endif %}
 
   <!-- Google Scholar -->
   {% if basics.googlescholar.size > 0 %}
+    <div class="resume-contact-item">
     <dt class="faded">
       <span class="{{ icons.googlescholar | default:'icon-scholar' }}" title="{{ site.data.resume.name | default:'Google Scholar' }}"></span>
       <span class="sr-only">{{ strings.resume.googlescholar | default:"Google Scholar" }}</span>
@@ -143,6 +162,7 @@
       {% capture googlescholar_title %}{{ social.google-scholar.name }}{{ strings.colon }} {{ basics.name-english }}{% endcapture %}
       {% include components/link.html href=googlescholar_href class=link_class title=googlescholar_title property="sameAs" %}
     </dd>
+    </div>
   {% endif %}
 
 

@@ -49,23 +49,6 @@
 }
 
 // =============================================================================
-// Resume/Portfolio/CV: contact row (basics + profiles) as 2 columns when width allows
-// Theme uses 86em for 2-col; we use a lower breakpoint so contact is 2-col earlier
-// =============================================================================
-@media screen and (min-width: 52em) {
-  body .layout-resume .columns.contact.columns-break,
-  body .layout-portfolio .columns.contact.columns-break,
-  body .layout-cv .columns.contact.columns-break {
-    > .column-3-5 {
-      width: 50%;
-    }
-    > .column-2-5 {
-      width: 50%;
-    }
-  }
-}
-
-// =============================================================================
 // Portfolio & Resume/CV: wrap each item in a thin rounded rect
 // =============================================================================
 body .layout-portfolio .column-3-0 .work-item,
@@ -347,13 +330,6 @@ body .layout-cv section:has(h2#certificates) .certificates-item:not(:first-child
   > :last-child {
     margin-bottom: 0;
   }
-}
-
-// =============================================================================
-// Contact section dt::after colon — hidden (screen + print)
-.layout-resume .columns.contact dt::after,
-.layout-cv .columns.contact dt::after {
-  display: none !important;
 }
 
 // =============================================================================
