@@ -7,6 +7,7 @@ Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.c
 | # | Step | Done when | Status |
 |---|---|---|---|
 | 1 | Keep the text still when the font is late | No visible movement on the home pages with a slow mobile connection, or with a font that is 0.3 s late | Done |
+| 2 | Remove the location from the resume | "Seoul, South Korea" is gone from the header, on screen and in the PDFs | Done |
 
 ## v1.1.2
 
