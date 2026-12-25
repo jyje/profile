@@ -72,12 +72,15 @@ function parseConfig(yamlConfig, overrides = {}) {
     outputDir: overrides.outputDir || process.env.PDF_OUTPUT_DIR || 'assets',
     
     targets: yamlConfig.targets || [],
+    minFontSize: yamlConfig.rules?.min_font_size || 0,
     
     pdfOptions: {
       format: pdfOptions.format || 'A4',
       printBackground: pdfOptions.print_background !== false,
       preferCSSPageSize: pdfOptions.prefer_css_page_size !== false,
       displayHeaderFooter: pdfOptions.display_header_footer || false,
+      tagged: pdfOptions.tagged !== false,
+      outline: pdfOptions.outline !== false,
       margin: pdfOptions.margin || {
         top: '16mm',
         right: '16mm',
@@ -209,6 +212,66 @@ async function waitForPageReady(page, config) {
 }
 
 /**
+ * Raise any text that would print below the minimum size (in pt).
+ * Returns the number of adjusted elements.
+ */
+function enforceMinFontSize(page, minPt) {
+  return page.evaluate((minPx) => {
+    let adjusted = 0;
+    for (const element of document.querySelectorAll('main *')) {
+      const hasText = [...element.childNodes].some((node) => node.nodeType === 3 && node.data.trim());
+      if (!hasText || !element.getClientRects().length) continue;
+      const size = parseFloat(getComputedStyle(element).fontSize);
+      // A size of 0 is used on purpose to hide text in print.
+      if (size > 0 && size < minPx - 0.05) {
+        element.style.setProperty('font-size', `${minPx}px`, 'important');
+        adjusted += 1;
+      }
+    }
+    return adjusted;
+  }, minPt * 96 / 72);
+}
+
+async function countPages(buffer) {
+  const pdfjs = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const task = pdfjs.getDocument({ data: new Uint8Array(buffer), verbosity: pdfjs.VerbosityLevel.ERRORS });
+  const { numPages } = await task.promise;
+  await task.destroy();
+  return numPages;
+}
+
+/**
+ * Print the page, tightening it step by step until it fits `max_pages`.
+ * Spacing goes first (see `data-pdf-fit` in _print-styles.scss); scaling the
+ * whole page is the last resort because it also shrinks the text.
+ */
+const FIT_STEPS = [
+  { name: 'default' },
+  { name: 'compact spacing', fit: '1' },
+  { name: 'tight spacing', fit: '2' },
+  { name: 'tight spacing, 96% scale', fit: '2', scale: 0.96 },
+  { name: 'tight spacing, 92% scale', fit: '2', scale: 0.92 },
+  { name: 'tight spacing, 88% scale', fit: '2', scale: 0.88 },
+];
+
+async function printToFit(page, target, config) {
+  let buffer;
+  for (const step of FIT_STEPS) {
+    await page.evaluate((fit) => {
+      if (fit) document.documentElement.dataset.pdfFit = fit;
+    }, step.fit);
+    buffer = await page.pdf({ ...config.pdfOptions, scale: step.scale || 1 });
+    const pages = await countPages(buffer);
+    if (!target.max_pages || pages <= target.max_pages) {
+      if (step.fit) console.log(`   🔧 Fitted to ${pages} page(s) using ${step.name}`);
+      return buffer;
+    }
+  }
+  console.log(`   ⚠️  Still longer than ${target.max_pages} page(s) after every fit step`);
+  return buffer;
+}
+
+/**
  * Generate PDF from a single page
  */
 async function generatePDF(browser, baseUrl, target, outputDir, config) {
@@ -234,19 +297,30 @@ async function generatePDF(browser, baseUrl, target, outputDir, config) {
     await page.emulateMedia({ media: 'print' });
     
     console.log('   ⏳ Loading page...');
-    await page.goto(url, {
+    const response = await page.goto(url, {
       waitUntil: 'domcontentloaded',
       timeout: config.timeout.navigation
     });
+    // An error page still renders, so without this check it becomes a "successful" PDF.
+    if (!response || !response.ok()) {
+      throw new Error(`Page returned HTTP ${response ? response.status() : 'no response'}`);
+    }
     
     console.log('   ⏳ Waiting for content...');
     await waitForPageReady(page, config);
     
+    // Chromium uses the document title as the PDF title.
+    if (target.title) {
+      await page.evaluate((title) => { document.title = title; }, target.title);
+    }
+    
+    if (config.minFontSize) {
+      const adjusted = await enforceMinFontSize(page, config.minFontSize);
+      if (adjusted) console.log(`   🔧 Raised ${adjusted} element(s) to ${config.minFontSize}pt`);
+    }
+    
     console.log('   📝 Generating PDF...');
-    await page.pdf({
-      path: outputPath,
-      ...config.pdfOptions
-    });
+    fs.writeFileSync(outputPath, await printToFit(page, target, config));
     
     if (fs.existsSync(outputPath)) {
       const stats = fs.statSync(outputPath);
@@ -368,7 +442,11 @@ async function main() {
     // Generate PDFs sequentially
     const results = [];
     for (const target of config.targets) {
-      const result = await generatePDF(browser, baseUrl, target, outputDir, config);
+      let result = await generatePDF(browser, baseUrl, target, outputDir, config);
+      for (let retry = 1; !result.success && retry <= 2; retry += 1) {
+        console.log(`   🔁 Retry ${retry}/2`);
+        result = await generatePDF(browser, baseUrl, target, outputDir, config);
+      }
       results.push({ ...result, target });
     }
     

@@ -7,22 +7,32 @@
 #   3. npm run generate-pdf
 
 # PDF targets to generate
-# Each target specifies a page to convert to PDF
+# Each target specifies a page to convert to PDF.
+# When a page prints longer than `max_pages`, the generator tightens the spacing
+# and then the scale until it fits. `data` is checked by scripts/check-pdf.js.
 targets:
   - path: /en/resume
     output: jeayoungjeon-resume-en.pdf
+    data: _data/resume-en.yml
+    max_pages: 1
     title: "Resume - Jeayoung Jeon"
     
   - path: /ko/resume
     output: jeayoungjeon-resume-ko.pdf
+    data: _data/resume-ko.yml
+    max_pages: 1
     title: "이력서 - 전제영"
     
   - path: /en/portfolio
     output: jeayoungjeon-portfolio-en.pdf
+    data: _data/portfolio-en.yml
+    max_pages: 5
     title: "Portfolio - Jeayoung Jeon"
     
   - path: /ko/portfolio
     output: jeayoungjeon-portfolio-ko.pdf
+    data: _data/portfolio-ko.yml
+    max_pages: 5
     title: "포트폴리오 - 전제영"
 
 # PDF output options (Playwright page.pdf() options)
@@ -32,11 +42,20 @@ pdf_options:
   print_background: true
   prefer_css_page_size: true
   display_header_footer: false
+  tagged: true    # Accessibility tags and document language
+  outline: true   # Bookmarks generated from headings
   margin:
     top: 8mm
     right: 8mm
     bottom: 8mm
     left: 8mm
+
+# Rules applied while generating (scripts/generate-pdf.js) and reported by
+# scripts/check-pdf.js
+rules:
+  min_font_size: 6.5         # pt
+  type3_font_allow:          # Color emoji can only be embedded as Type 3
+    - NotoColorEmoji
 
 # Browser viewport for rendering
 viewport:
