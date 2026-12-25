@@ -379,8 +379,10 @@ The site has a light theme only. Do not add dark-mode styles or `prefers-color-s
 
 ### Web Font
 
-`npm run build` reduces Pretendard to the characters in the pages and data, and Jekyll preloads that one file,
-so the text does not move while loading. Run `npm run build:font` again after adding text with new characters.
+`npm run build` reduces Pretendard to the characters in the pages and data, in three files: `latin`, `ko` (the
+Korean home page and resume), and `rest`. `_includes/head/web-font.html` preloads what the page needs first and
+holds the first paint until it is ready, at most 800 ms, so the text does not move while loading. Run
+`npm run build:font` again after adding text with new characters.
 The reduced font is named "Jyje Online", because the license reserves the name Pretendard for the original.
 If it is not built, the site uses the CDN font.
 

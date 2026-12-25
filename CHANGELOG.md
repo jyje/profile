@@ -1,5 +1,13 @@
 # jyje-profile
 
+## v1.1.3(2026-12-25)
+
+### Patch Changes
+
+- c0c944d: Keep the text still on slow connections too: the font needed first is smaller, and the page waits for it for a moment.
+- 3e59a33: Remove the location from the header of the resume, on the site and in the PDFs.
+- f2a9b98: Remove the location from the introduction of the portfolio, on the site and in the PDFs.
+
 ## v1.1.2(2026-12-25)
 
 ### Patch Changes

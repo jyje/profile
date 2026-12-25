@@ -1,0 +1,16 @@
+{% if site.data.webfont %}
+  {% comment %}Pretendard reduced to the characters in use: scripts/build-webfont.js{% endcomment %}
+  {% assign web_font_url = '/assets/fonts/jyje-online-' | relative_url %}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}latin.woff2">
+  {% unless page.lang == 'en' %}<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}ko.woff2">{% endunless %}
+  <style>
+    {% for font in site.data.webfont %}@font-face{font-family:"Jyje Online";font-weight:400 900;font-display:swap;src:url("{{ web_font_url }}{{ font.name }}.woff2") format("woff2");unicode-range:{{ font.range }}}{% endfor %}
+    .font-wait body{visibility:hidden}
+  </style>
+  {% comment %}Holds the first paint until the preloaded fonts are ready, for a limited time, so the text does not move.{% endcomment %}
+  <script>!function(d){if(d.fonts){var c=d.documentElement.classList,show=function(){c.remove("font-wait")};c.add("font-wait");setTimeout(show,800);d.fonts.load('1em "Jyje Online"','{% if page.lang == 'en' %}A{% else %}A가{% endif %}').then(show,show)}}(document)</script>
+{% else %}
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preload" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"></noscript>
+{% endif %}

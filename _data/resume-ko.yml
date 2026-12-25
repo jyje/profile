@@ -14,8 +14,8 @@ basics:
   location:
     address: "" # "2712 Broadway St"
     postalCode: "" # "CA 94115"
-    city: "Seoul" # "Seoul"
-    countryCode: "KR" # "KR"
+    city: "" # "Seoul"
+    countryCode: "" # "KR"
     region: "" # "California"
   profiles:
     - network: LinkedIn
