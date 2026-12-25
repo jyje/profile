@@ -73,14 +73,16 @@ profile/
 │   ├── js/                # Built JavaScript files
 │   └── *.pdf              # PDF files (auto-generated, gitignored)
 ├── scripts/                # Build and automation scripts
-│   └── generate-pdf.js    # PDF generation script (Playwright-based)
+│   ├── generate-pdf.js    # PDF generation script (Playwright-based)
+│   ├── check-pdf.js       # PDF lint (fonts, text size, page count, metadata)
+│   └── install-pdf-fonts.sh  # Pretendard TrueType fonts for PDF generation
 ├── pdf-config.yml          # PDF generation configuration
 ├── en/                     # English pages (resume, portfolio, posts)
 ├── ko/                     # Korean pages (resume, portfolio, posts)
 ├── .github/                # GitHub settings
 │   ├── dependabot.yaml     # Grouped dependency updates
 │   └── workflows/
-│       ├── ci.yml                     # Pull request build check
+│       ├── seo-check.yml              # Pull request build, SEO/a11y, and PDF check
 │       └── publish-github-pages.yml   # Deployment + PDF workflow
 ├── Gemfile                 # Ruby dependencies
 ├── package.json            # Node.js dependencies
@@ -174,7 +176,7 @@ Stores portfolio data:
 
 Deployment is performed automatically via GitHub Actions:
 
-1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/ci.yml`)
+1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/seo-check.yml`)
 2. **Build Step**:
    - Setup Ruby 3.4 environment (with Bundler cache)
    - Setup Node.js 20 environment (with npm cache)
@@ -188,7 +190,7 @@ Deployment is performed automatically via GitHub Actions:
 
 Workflow files:
 - `.github/workflows/publish-github-pages.yml`
-- `.github/workflows/ci.yml`
+- `.github/workflows/seo-check.yml`
 
 ## Data Structure and Working Guidelines
 
@@ -264,6 +266,17 @@ timeout:
   fonts: 5000
 ```
 
+#### PDF Quality Rules
+
+`scripts/generate-pdf.js` corrects the output while generating it:
+- Text below `rules.min_font_size` is raised to that size.
+- A document longer than its `max_pages` is tightened (spacing first, then scale) until it fits.
+- A failed page is retried twice, and an HTTP error page is never saved as a PDF.
+
+`npm run check:pdf` reports what is left (Type 3 fonts, small text, page count, title, tags, expired
+certificates) as warnings. It fails only with `node scripts/check-pdf.js --strict`. Pull requests upload
+the PDFs as the `pdf-preview` artifact.
+
 #### Local PDF Generation
 
 ```bash
@@ -273,8 +286,12 @@ bundle exec jekyll build
 # 2. Install Playwright browser (first time only)
 npx playwright install chromium
 
-# 3. Generate PDFs
+# 3. Install the Pretendard TrueType fonts (Linux, first time only)
+scripts/install-pdf-fonts.sh
+
+# 4. Generate and check PDFs
 npm run generate-pdf
+npm run check:pdf
 ```
 
 #### Environment Variables
@@ -347,7 +364,7 @@ This project supports Korean and English:
 1. ~~**Automated Resume PDF Generation**~~ ✅ **Implemented**
    - PDF generation script: `scripts/generate-pdf.js`
    - Uses Playwright for high-quality rendering
-   - Integrated with GitHub Actions (conditional execution)
+   - Integrated with GitHub Actions
    - Supports Korean fonts (Noto Sans KR)
 
 2. **Data Consistency Validation**
