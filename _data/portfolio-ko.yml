@@ -43,7 +43,7 @@ basics:
 
 work:
   -
-    company: Hyundai AutoEver
+    company: 현대오토에버
     headerIcon: "🧑‍💻"
     position: "리드 AI 플랫폼 엔지니어 [책임]"
     website: https://www.hyundai-autoever.com
@@ -60,7 +60,7 @@ work:
           content: >
             K8s+AI를 실무에 적용하고 팀원들에게 자문하는 역할 담당
   -
-    company: MAXST
+    company: 맥스트
     headerIcon: "🧑‍🔬"
     position: "리드 MLOps & DevOps 엔지니어 [선임-책임연구원]"
     website: https://www.linkedin.com/company/maxst
@@ -83,7 +83,7 @@ work:
           content: >
             컴퓨터 비전 알고리즘 연구, 최신 논문 리뷰 및 프로토타입 구현
   # -
-  #   company: MAXST
+  #   company: 맥스트
   #   position: "🧑‍🔬 Intermediate Software Engineer [책임연구원]"
   #   website: https://www.linkedin.com/company/maxst
   #   startDate: "2024-03-01"
@@ -103,7 +103,7 @@ work:
   #         content: >
   #           웹 서비스와 머신러닝 워크로드 안정성 엔지니어링 담당
   # -
-  #   company: MAXST
+  #   company: 맥스트
   #   position: "🧑‍💻 Intermediate Software Engineer [선임연구원]"
   #   website: https://www.linkedin.com/company/maxst
   #   startDate: "2021-01-16"
