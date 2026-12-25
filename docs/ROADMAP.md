@@ -14,7 +14,7 @@ The first release with a version of its own.
 | 4 | Separate the site version from the theme version | `package.json` holds the site version; bundle names keep the Hydejack version | Done |
 | 5 | Manage changes with Changesets | One command turns the changesets into a version, a changelog entry, and a date | Done |
 | 6 | Fix the Hangul font | Pretendard is in use on screen, in print, and in the PDFs, with or without a local copy | Done |
-| 7 | Publish the release | The deployment of `main` creates the GitHub release `v1.1.0(YYYY-MM-DD)` | On merge |
+| 7 | Publish the release | The deployment of `main` creates the GitHub release `v1.1.0(YYYY-MM-DD)` | Done |
 
 ## Decisions
 
