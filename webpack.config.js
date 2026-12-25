@@ -65,7 +65,7 @@ const babelPresetModern = {
       "babel-plugin-polyfill-corejs3",
       {
         method: "usage-global",
-        version: "3.49",
+        version: "3.52",
         targets: {
           esmodules: true,
         },

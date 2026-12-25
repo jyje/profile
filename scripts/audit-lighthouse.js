@@ -54,7 +54,7 @@ function main() {
         'npx',
         [
           '--yes',
-          'lighthouse@13.7.0',
+          'lighthouse@13.9.1',
           url.href,
           ...preset,
           '--only-categories=performance,accessibility,best-practices,seo',

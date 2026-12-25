@@ -19,16 +19,13 @@ gem "jekyll-theme-hydejack"
 # *  It is not supported on GitHub Pages. 
 #    You have to build the site on your machine before uploading to GitHub,
 #    or use a more permissive cloud building tool such as Netlify.
-# *  You need some kind of JavaScript runtime on your machine.
-#    Usually installing NodeJS will suffice. 
+# *  It runs KaTeX with the Node.js on your machine. Do not add an embedded
+#    runtime such as duktape: it cannot parse current KaTeX releases.
 #    For details, see <https://github.com/kramdown/math-katex#documentation>
 #
 # If you're using the MathJax math engine instead, free to remove the line below:
 gem "kramdown-parser-gfm"
 gem "kramdown-math-katex"
-
-# A JavaScript runtime for ruby that helps with running the katex gem above.
-gem "duktape"
 
 # Fixes `jekyll serve` in ruby 3
 gem "webrick"

@@ -27,7 +27,7 @@ jobs:
   # Build job
   build:
     name: Build 🧑🏼‍🔧
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     permissions:
       contents: read
     steps:
@@ -39,13 +39,13 @@ jobs:
     - name: Setup Ruby
       uses: ruby/setup-ruby@v1
       with:
-        ruby-version: '3.4'
+        ruby-version: '4.0'
         bundler-cache: true
 
     - name: Setup Node
       uses: actions/setup-node@v7
       with:
-        node-version: "20"
+        node-version: "26"
         cache: 'npm'
 
     - name: Install Node dependencies
@@ -125,7 +125,7 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     needs: build
     permissions:
       pages: write

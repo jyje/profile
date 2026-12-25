@@ -492,7 +492,7 @@ sass:
   sourcemap:           never
 
 mermaid:
-  src:                 https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js
+  src:                 https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.min.js
 
 # Jekyll Compose Defaults
 # ---------------------------------------------------------------------------------------

@@ -51,7 +51,7 @@ async function checkPdf(pdfjs, file, target, rules) {
   if (target.title && info.Title !== target.title) {
     errors.push(['title', `"${info.Title}", expected "${target.title}"`]);
   }
-  if (!(await pdf.getMarkInfo())?.Marked) errors.push(['structure', 'PDF is not tagged']);
+  if (!(await pdf.getMarkInfo())?.get('Marked')) errors.push(['structure', 'PDF is not tagged']);
   if (!(await pdf.getOutline())?.length) errors.push(['structure', 'PDF has no bookmarks']);
 
   const type3 = new Set();
