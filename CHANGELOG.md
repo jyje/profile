@@ -1,5 +1,11 @@
 # jyje-profile
 
+## v1.1.3(2026-12-25)
+
+### Patch Changes
+
+- c0c944d: Keep the text still on slow connections too: the font needed first is smaller, and the page waits for it for a moment.
+
 ## v1.1.2(2026-12-25)
 
 ### Patch Changes

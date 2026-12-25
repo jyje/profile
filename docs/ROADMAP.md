@@ -2,6 +2,12 @@
 
 Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.changeset](../.changeset).
 
+## v1.1.3
+
+| # | Step | Done when | Status |
+|---|---|---|---|
+| 1 | Keep the text still when the font is late | No visible movement on the home pages with a slow mobile connection, or with a font that is 0.3 s late | Done |
+
 ## v1.1.2
 
 | # | Step | Done when | Status |
