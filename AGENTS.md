@@ -72,10 +72,12 @@ profile/
 │   │   └── ...
 │   ├── js/                # Built JavaScript files
 │   └── *.pdf              # PDF files (auto-generated, gitignored)
+├── _fonts/                 # Source of the web font (Pretendard, SIL OFL)
 ├── scripts/                # Build and automation scripts
 │   ├── generate-pdf.js    # PDF generation script (Playwright-based)
 │   ├── check-pdf.js       # PDF lint (fonts, text size, page count, metadata)
 │   ├── release.js         # Site version, changelog, and release notes
+│   ├── build-webfont.js  # Web font reduced to the characters in use (npm run build:font)
 │   └── install-pdf-fonts.sh  # Pretendard TrueType fonts for PDF generation
 ├── .changeset/             # Changes waiting for the next release
 ├── CHANGELOG.md            # Released changes (written by scripts/release.js)
@@ -372,6 +374,13 @@ The site has a light theme only. Do not add dark-mode styles or `prefers-color-s
   - `Update resume with new position`
   - `Add new project to portfolio`
   - `Fix typo in resume-ko.yml`
+
+### Web Font
+
+`npm run build` reduces Pretendard to the characters in the pages and data, and Jekyll preloads that one file,
+so the text does not move while loading. Run `npm run build:font` again after adding text with new characters.
+The reduced font is named "Jyje Online", because the license reserves the name Pretendard for the original.
+If it is not built, the site uses the CDN font.
 
 ## Important Notes
 
