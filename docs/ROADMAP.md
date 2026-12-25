@@ -2,11 +2,19 @@
 
 Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.changeset](../.changeset).
 
+## v1.1.2
+
+| # | Step | Done when | Status |
+|---|---|---|---|
+| 1 | Keep developer files off the site | `AGENTS.md`, `docs`, and the build settings are neither published nor in the sitemap | Done |
+| 2 | Keep the durations of current positions right | The site is built again on day 1 and day 24 of each month | Done |
+| 3 | Remove the empty CV pages | `/profile/cv` and `/profile/ko/cv` are gone from the site and the sitemap | Done |
+
 ## v1.1.1
 
 | # | Step | Done when | Status |
 |---|---|---|---|
-| 1 | Stop the text from moving while the font loads | Lighthouse performance is back to 99 or more on the home pages | On merge |
+| 1 | Stop the text from moving while the font loads | Lighthouse performance is back to 99 or more on the home pages | Done |
 | 2 | Use Korean company names in the Korean portfolio | Work and Projects use the same names | Done |
 
 ## v1.1.0

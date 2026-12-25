@@ -181,7 +181,9 @@ Stores portfolio data:
 
 Deployment is performed automatically via GitHub Actions:
 
-1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/seo-check.yml`)
+1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/seo-check.yml`),
+   and on day 1 and day 24 of each month, so that the durations of current positions stay right. When a new
+   position starts, change the days in the workflow to its start day.
 2. **Build Step**:
    - Setup Ruby 4.0 environment (with Bundler cache)
    - Setup Node.js 26 environment (with npm cache)

@@ -1,6 +1,6 @@
 {
   "name": "jyje-profile",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Portfolio site of Jeayoung Jeon (https://jyje.online), built on the Hydejack theme",
   "scripts": {
     "clean": "rm -f assets/js/hydejack-*.js",
