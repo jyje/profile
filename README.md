@@ -45,6 +45,16 @@ bundle exec jekyll serve --force_polling --livereload
 
 The site will be available at `http://localhost:4000`.
 
+## Releases
+
+Changes are collected as [changesets](.changeset/README.md) and released as `vX.Y.Z(YYYY-MM-DD)`.
+See [CHANGELOG.md](CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
+
+```bash
+npm run changeset        # describe a change
+npm run release:version  # turn the waiting changesets into a release
+```
+
 ## Print Mode
 
 The maintained Resume and Portfolio pages support a local A4 print-preview mode. Append
