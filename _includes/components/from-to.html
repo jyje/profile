@@ -1,5 +1,6 @@
 {% assign from_to_separator = strings.from_to_separator | default:strings.resume.from_to_separator | default:"–" %}
-{% assign present = strings.present | default:strings.resume.present | default:"present" %}
+{% comment %} An open end date reads as the section says it: labels.present.<section>, else labels.present.default {% endcomment %}
+{% assign present = resume.labels.present[include.section] | default:resume.labels.present.default | default:strings.present | default:strings.resume.present | default:"present" %}
 
 {% comment %} Detect language from URL, page.lang, or data_file {% endcomment %}
 {% assign current_lang = 'en' %}
@@ -51,7 +52,7 @@
   {% if include.to.size > 0 %}
   <time datetime="{{ include.to | date_to_xmlschema }}">{{ include.to | date:include.format }}</time>
   {% else %}
-  <em>{{present}}</em>
+  {% if current_lang == 'ko' %}<span>{{ present }}</span>{% else %}<em>{{ present }}</em>{% endif %}
   {% endif %}
   
   {% if calculated_duration.size > 0 %}

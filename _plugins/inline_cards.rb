@@ -89,7 +89,7 @@ module Jekyll
       lines << "      <span class=\"inline-card-icon symbol #{icon}\"></span>" unless icon.empty?
       unless title.empty?
         ext_span = external ? ' <span class="inline-card-external symbol icon-new-tab"></span>' : ''
-        lines << "      <h3 class=\"inline-card-title\">#{title}#{ext_span}</h3>"
+        lines << "      <p class=\"inline-card-title\">#{title}#{ext_span}</p>"
       end
       lines << "    </div>"
 

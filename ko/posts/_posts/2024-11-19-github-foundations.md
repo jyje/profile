@@ -18,7 +18,7 @@ comments: true
 
 ## 1. 자격증 소개
 
-GitHub Foundations 자격증은 기본 Git 작업부터 CodeSpaces 같은 엔터프라이즈 협업 기능까지, GitHub의 기본 구조와 사용법에 대한 핵심 역량을 검증합니다. 이 자격증은 2024년 개발자라면 반드시 알아야 할 필수 GitHub 지식을 다룹니다:
+GitHub Foundations 자격증은 기본 Git 작업부터 CodeSpaces 같은 엔터프라이즈 협업 기능까지, GitHub의 기본 구조와 사용법에 대한 핵심 역량을 검증합니다. 시험 범위는 다음과 같습니다:
 
 - 기본 Git 및 GitHub 사용법
 - GitHub 고급 기능: Issues, Pull Requests, Projects, Team Management
@@ -72,6 +72,6 @@ GitHub Foundations 자격증은 GitHub 역량을 검증하고 싶은 개발자�
 - 엔터프라이즈 기능과 팀 관리 개념에 집중하세요
 - 자격증 할인 기회를 노려보세요 (가끔 50~100% 할인이 있습니다)
 
-당장 다른 GitHub 자격증을 취득할 계획은 없지만, GitHub Copilot과 GitHub Models를 중심으로 한 GitHub AI 자격증에 관심을 갖고 지켜보고 있습니다. 지금은 검증된 이 역량들을 실제 프로젝트에 적용하고, 다른 분들의 GitHub 여정을 돕는 데 집중하겠습니다.
+당장 다른 GitHub 자격증을 취득할 계획은 없지만, GitHub Copilot과 GitHub Models를 중심으로 한 GitHub AI 자격증에 관심을 갖고 지켜보고 있습니다. 지금은 배운 내용을 실제 프로젝트에 적용하고, 다른 분들의 GitHub 활용을 돕는 데 집중하겠습니다.
 
-GitHub Foundations 자격증을 고려하는 분들께 이 글이 도움이 되길 바랍니다. 효과적인 버전 관리와 협업 능력은 현대 소프트웨어 개발의 기본입니다. 이 자격증을 취득하든 안 하든, 이러한 역량을 갖추는 것은 모든 개발자의 커리어 성장에 필수적입니다.
+GitHub Foundations 자격증을 고려하는 분들께 이 글이 도움이 되길 바랍니다.

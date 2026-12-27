@@ -1,0 +1,4 @@
+# Written by scripts/release.js. The site footer shows it.
+version: "1.2.0"
+date: "2026-12-27"
+tag: "site-v1.2.0"

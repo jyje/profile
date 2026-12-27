@@ -17,8 +17,8 @@ Personal portfolio website powered by Jekyll with Hydejack theme.
 
 ### Prerequisites
 
-- Ruby 3.3+
-- Node.js 20+
+- Ruby 4.0
+- Node.js 26 (LTS; 22.13 or later also works)
 - Bundler
 
 ### Setup
@@ -44,6 +44,16 @@ bundle exec jekyll serve --force_polling --livereload
 ```
 
 The site will be available at `http://localhost:4000`.
+
+## Releases
+
+Changes are collected as [changesets](.changeset/README.md) and released as `vX.Y.Z(YYYY-MM-DD)`.
+See [CHANGELOG.md](CHANGELOG.md) and the [roadmap](docs/ROADMAP.md).
+
+```bash
+npm run changeset        # describe a change
+npm run release:version  # turn the waiting changesets into a release
+```
 
 ## Print Mode
 
@@ -72,7 +82,7 @@ button for the CI-built A4 artifact.
 
 ## PDF Generation
 
-Resume and project portfolio PDFs are automatically generated during deployment when relevant files change.
+Resume and project portfolio PDFs are automatically generated during GitHub Actions deployment.
 
 ### Configuration
 
@@ -90,7 +100,7 @@ targets:
 pdf_options:
   format: A4
   margin:
-    top: 16mm
+    top: 8mm
     # ...
 ```
 
@@ -113,16 +123,7 @@ PDFs will be created in the `assets/` directory (as configured in `pdf-config.ym
 
 ### CI/CD PDF Generation
 
-PDFs are automatically generated during GitHub Actions deployment when changes are detected in:
-- `pdf-config.yml` - PDF configurations
-- `_data/resume*.yml` or `_data/portfolio*.yml`
-- `profile/` pages
-- `_layouts/resume.html` or `_layouts/portfolio*.html`
-- `_includes/pro/resume/` templates
-- `_sass/` stylesheets
-- `scripts/generate-pdf.js`
-
-To force PDF regeneration, use the "Run workflow" button in GitHub Actions with the "Force PDF generation" option enabled.
+PDFs are generated on every GitHub Actions deployment (`.github/workflows/publish-github-pages.yml`) into `_site/assets/` using Playwright Chromium and Pretendard fonts, so all four PDF download links stay up to date on the live site. You can also trigger a manual run via the "Run workflow" button in GitHub Actions.
 
 ## Building
 
@@ -151,6 +152,46 @@ cd ..
 ```
 
 **Note**: `assets/bower_components/` is gitignored and will be automatically installed during CI/CD builds. You don't need to commit these files.
+
+## Optimization
+
+GitHub Actions measures the deployed English (`/en/`) and Korean (`/`) homepages after each deployment to `main`. The images and tables below show the latest Lighthouse audit. Full reports are available in the [Lighthouse workflow artifacts](https://github.com/jyje/profile/actions/workflows/lighthouse.yml).
+
+### English
+
+<!-- lighthouse:en -->
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse EN · Mobile" src="https://raw.githubusercontent.com/jyje/profile/79e8f5f6951e184e8546a7c5697bd0914ff9b08c/lighthouse-en-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse EN · Desktop" src="https://raw.githubusercontent.com/jyje/profile/79e8f5f6951e184e8546a7c5697bd0914ff9b08c/lighthouse-en-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 99 | 100 | 100 | 100 | 1.60 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.53 s |
+
+<!-- /lighthouse:en -->
+
+### Korean
+
+<!-- lighthouse:ko -->
+
+<table>
+  <tr>
+    <td><img width="420" alt="Lighthouse KO · Mobile" src="https://raw.githubusercontent.com/jyje/profile/79e8f5f6951e184e8546a7c5697bd0914ff9b08c/lighthouse-ko-mobile.svg"></td>
+    <td><img width="420" alt="Lighthouse KO · Desktop" src="https://raw.githubusercontent.com/jyje/profile/79e8f5f6951e184e8546a7c5697bd0914ff9b08c/lighthouse-ko-desktop.svg"></td>
+  </tr>
+</table>
+
+| Device | Performance | Accessibility | Best Practices | SEO | LCP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile | 100 | 100 | 100 | 100 | 1.54 s |
+| Desktop | 100 | 100 | 100 | 100 | 0.61 s |
+
+<!-- /lighthouse:ko -->
 
 ## License
 

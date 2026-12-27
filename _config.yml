@@ -114,7 +114,7 @@ copyright:             "2023-2026 ⓒ jyje.online by Jeayoung Jeon 🧑‍💻"
 # ----------------------------------------------------------------------------------------
 
 # Sidebar image and theme color of the site.
-accent_image:          /assets/img/common/5fe0646a-8736-4401-929f-21eee9b64dae.jpg # /assets/img/sidebar-bg.jpg
+accent_image:          /assets/img/common/sidebar-bg.webp # /assets/img/common/5fe0646a-8736-4401-929f-21eee9b64dae.jpg
 accent_color:          rgb(104, 12, 44)
 
 # This is used for the `theme-color` meta tag,
@@ -124,24 +124,25 @@ theme_color:           rgb(25,55,71)
 
 # The string encoding which fonts to fetch from Google Fonts.
 # See: <https://hydejack.com/docs/configuration/>
-google_fonts:          Noto+Sans+KR|Roboto+Slab:700|Noto+Sans:400,400i,700,700i|Nanum+Gothic+Coding
+google_fonts:          Nanum+Gothic+Coding
 
 # The text font. Expects a string that is a valid CSS font-family value.
 # To change font-weight, see _sass/variables.scss
-font:                  Pretendard, sans-serif
+font:                  '"Jyje Online", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
 
 # The font used for headings. Expects a string that is a valid CSS font-family value.
 # To change font-weight, see _sass/variables.scss
-font_heading:          Pretendard, sans-serif
+font_heading:          '"Jyje Online", "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif'
 
 # The font used for code blocks. Expects a string that is a valid CSS font-family value.
-font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace;
+font_code:             Nanum Gothic Coding, Fira Code, Menlo, Monaco, Consolas, monospace
 
 defaults:
   - scope:
       path:            ""
     values:
       lang:            ko
+      image:           /assets/img/profile/jyje-o2025.jpg
   - scope:
       path:            en
     values:
@@ -246,15 +247,6 @@ giscus:
 # PRO version only!
 # tinyletter:            <username>
 
-# Setting a ChannelIO ID will enable the chat widget.
-# Active only when JEKYLL_ENV=production (GitHub Actions).
-# Set enabled: false to disable even in production.
-# https://docs.channel.io/help/en
-channel_io:
-  plugin_key:  e99f88b7-5722-4f32-8771-08cff75455ee
-  language:    en # en, ko, ja
-  enabled:     true
-
 
 # Hydejack Settings
 # ----------------------------------------------------------------------------------------
@@ -288,7 +280,7 @@ hydejack:
 
   # Set to `true` if you do not want parts of the css inlined in <head/>
   # This will increase site build speed dramatically!
-  no_inline_css:       false
+  no_inline_css:       true
 
   # Set to `true` if you don't intend on changing the accent color on a per-page basis. 
   # This will increase site build speed!
@@ -339,17 +331,6 @@ hydejack:
   # TODO
   hide_last_modified:  false
 
-  # Note that dark mode only works in the PRO version of Hydejack.
-  dark_mode:
-    # Set to `true` to always use the dark theme.
-    always:            false
-
-    # Set to `true` to use the dark theme based on visitors' preference (OS setting).
-    dynamic:           false
-
-    # Set to `true` to allow visitors to switch between light and dark mode.
-    icon:              true
-
   # ⚡️ DANGER ZONE ⚡️
   # ----------------
   # This is an _experimental_ feature.
@@ -384,8 +365,24 @@ collections:
 
 exclude:
   - temp
+  - tmp
+  - _legacy
+  - CHANGELOG.md
+  # Files for developers and build tools, not pages of the site
+  - AGENTS.md
+  - README.md
+  - docs
+  - utilities
+  - package.json
+  - package-lock.json
+  - pdf-config.yml
+  - webpack.config.js
+  - jekyll-theme-hydejack.gemspec
   - .claude
   - .agents
+  - .venv-pdf
+  - .mypy_cache
+  - .ruby-lsp
   - ./#jekyll-theme-hydejack/node_modules
   - ./#jekyll-theme-hydejack/.git
   - .jekyll-cache
@@ -404,6 +401,8 @@ exclude:
   - assets/bower_components/katex/test
   - assets/bower_components/katex/website
   - assets/bower_components/katex/dockers
+  - assets/bower_components/MathJax
+  - assets/bower_components/html5shiv
 include:
   - .well-known
   - LICENSE.md
@@ -451,11 +450,11 @@ plugins:
 #   admins:              <id>
 
 # Used on index and about sites
-# social:
-#   name:                <firstname> <lastname>
-#   links:
-#     - https://twitter.com/<username>
-#     - https://github.com/<username>
+social:
+  name:                Jeayoung Jeon
+  links:
+    - https://github.com/jyje
+    - https://www.linkedin.com/in/jyje
 
 
 # Plugin Configs
@@ -489,10 +488,11 @@ compress_html:
 
 sass:
   style:               compressed
-  quiet_deps:           true
+  quiet_deps:          true
+  sourcemap:           never
 
 mermaid:
-  src:                 https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js
+  src:                 https://cdn.jsdelivr.net/npm/mermaid@13/dist/mermaid.min.js
 
 # Jekyll Compose Defaults
 # ---------------------------------------------------------------------------------------

@@ -1,7 +1,7 @@
 ---
 layout: welcome
 title: jyje.online
-cover: true
+cover: false
 permalink: /en/
 show_language_toggle: true
 ---
@@ -12,10 +12,10 @@ I enjoy solving problems through technology and pursue growth alongside my team.
 Currently, I lead AI development on the Development Environment Platform Team at [Hyundai AutoEver]{:.heading.flip-title}.
 Here is my expertise:
 
-- 🤖 **Agentic AI Development** — I can build Agentic AI apps and infrastructure from zero to product, fostering an AI-native culture rather than producing AI slop.
-- 🐳 **Cloud-Native Operations** — I can implement and operate Agentic AI apps, AIOps, and GPU platforms in cloud-native environments.
-- 🤝 **Team Leading** — I can lead development collaboration, architecture, and platform engineering in projects with teams of up to 10 people.
-- 🧑‍🎓 **Technical Knowledge** — I leverage experience as a machine learning, computer vision, and automotive research engineer to contribute to AIOps/MLOps/DevOps decision-making.
+- 🤖 **Agentic AI Development**: I can build Agentic AI apps and infrastructure from zero to product, fostering an AI-native culture rather than producing AI slop.
+- 🐳 **Cloud-Native Operations**: I can implement and operate Agentic AI apps, AIOps, and GPU platforms in cloud-native environments.
+- 🤝 **Team Leading**: I can lead development collaboration, architecture, and platform engineering in projects with teams of up to 10 people.
+- 🧑‍🎓 **Technical Knowledge**: I leverage experience as a machine learning, computer vision, and automotive research engineer to contribute to AIOps/MLOps/DevOps decision-making.
 
 I seek challenges across AI and specialized domains. If you have a team where I can contribute, feel free to reach out. For more details, please see my [Portfolio]{:.heading.flip-title}.
 
@@ -76,22 +76,36 @@ My focus areas include **AI applications, LLM/MLOps platforms, hybrid Kubernetes
   current: true
   period: 2025 – Present
   subtitle: Lead AI Platform Engineer
-  description: Agentic AI Development Group Building · Automotive AI Harness Development & Architecture · Knowledge-based & Domain-specific Tool Development · LLM Serving & Optimization
+  description:
+    - Agentic AI Development Group Building
+    - Automotive AI Harness Development & Architecture
+    - Knowledge-based & Domain-specific Tool Development
+    - LLM Serving & Optimization
 - title: MAXST Co., Ltd.
   img: /assets/img/logos/maxst.png
   period: 2021 – 2024
   subtitle: Lead MLOps / DevOps Engineer
-  description: MLOps & AIOps · Hybrid Clusters (AWS EKS + On-Premise) · Digital Twins
+  description:
+    - MLOps & AIOps
+    - Hybrid Clusters (AWS EKS + On-Premise)
+    - Digital Twins
 - title: POSTECH (Pohang Univ. of Science & Technology)
   img: /assets/img/logos/postech.png
   period: 2012 – 2020
   subtitle: Ph.D. Integrated, Electrical Engineering
-  description: Computer Vision · Autonomous ADAS · Visual-SLAM & SfM · FPGA
+  description:
+    - Computer Vision
+    - Autonomous ADAS
+    - Visual-SLAM & SfM
+    - FPGA
 - title: Kumoh National Institute of Technology
   img: /assets/img/logos/kit.png
   period: 2008 – 2012
   subtitle: B.S. Electronic Communication Engineering
-  description: GPA 4.3/4.5 · Communications & DSP · LED Visible Light Thesis
+  description:
+    - GPA 4.3/4.5
+    - Communications & DSP
+    - LED Visible Light Thesis
 ---
 ```
 
@@ -117,57 +131,57 @@ items:
     from: 2008
     to: 2018
     phase: 1
-    skills: Signal Processing · Analog/Digital Comms · MATLAB
+    skills: Signal Processing, Analog/Digital Comms, MATLAB
   - label: Machine Learning
     from: 2008
     to: 2022
     phase: 1
-    skills: Regression · Classification · Deep Learning
+    skills: Regression, Classification, Deep Learning
   - label: Computer Vision
     from: 2012
     to: 2020
     phase: 1
-    skills: Image Processing · CNN · Object Detection
+    skills: Image Processing, CNN, Object Detection
   - label: FPGA & ADAS
     from: 2012
     to: 2018
     phase: 2
-    skills: Parallel Computing · SoC · VHDL · Real-time
+    skills: Parallel Computing, SoC, VHDL, Real-time
   - label: Autonomous Driving
     from: 2012
     to: 2020
     phase: 2
-    skills: SLAM · Path Planning · Sensor Fusion
+    skills: SLAM, Path Planning, Sensor Fusion
   - label: Visual-SLAM & SfM
     from: 2018
     to: 2024
     phase: 2
-    skills: 3D Reconstruction · Mapping · Localization
+    skills: 3D Reconstruction, Mapping, Localization
   - label: Digital Twins & AR
     from: 2018
     to: 2024
     phase: 2
-    skills: AR Platform · Scene Understanding · SDK
+    skills: AR Platform, Scene Understanding, SDK
   - label: MLOps & DevOps
     from: 2021
     to: 2026
     phase: 3
-    skills: CI/CD · Kubernetes · Model Deployment
+    skills: CI/CD, Kubernetes, Model Deployment
   - label: Hybrid Clusters
     from: 2022
     to: 2026
     phase: 3
-    skills: AWS EKS · On-Premise · GitOps · IaC
+    skills: AWS EKS, On-Premise, GitOps, IaC
   - label: ML API & Pipelines
     from: 2023
     to: 2026
     phase: 3
-    skills: Data Pipelines · RAG · AIOps · Vector DB
+    skills: Data Pipelines, RAG, AIOps, Vector DB
   - label: AI Platforms
     from: 2025
     to: 2026
     phase: 4
-    skills: Agentic AI · MCP · LLM Serving & Optimization
+    skills: Agentic AI, MCP, LLM Serving & Optimization
 ---
 ```
 
@@ -206,4 +220,4 @@ This site is my professional profile page. It contains career documents such as 
   {% include components/dingbat.html %}
 </div>
 
-![Logo of this site](/assets/icons/icon-128x128.png){:.centered style="margin-top:10rem; margin-bottom:10rem;"}
+![Logo of this site](/assets/icons/icon-128x128.png){:.centered width="128" height="128" style="margin-top:10rem; margin-bottom:10rem;"}

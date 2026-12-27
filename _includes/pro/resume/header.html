@@ -1,23 +1,29 @@
+<div class="resume-hero">
 <header>
   <h1 class="page-title fn p-name" property="name">
     {{ basics.contents[data_file].title }}{{ site.data.strings.colon }} {{ basics.name }}
   </h1>
 
   {% if basics.picture.size > 0 %}
-    <img src="{{ basics.picture | absolute_url }}" class="avatar photo u-photo" alt="{{ basics.name }}" property="image" width="120" height="120" loading="lazy" />
+    <img src="{{ basics.picture | absolute_url }}" class="avatar photo u-photo" alt="{{ basics.name }}" property="image" width="120" height="120" fetchpriority="high" decoding="async" />
   {% endif %}
 
   {% if basics.label %}
-    {% assign data_path = "_data/" | append: data_file | append: ".yml" %}
-    {% assign updated_at = data_path | git_last_modified: site.data.strings.date_formats.last_updated_at %}
-    <p class="h3 faded subline title p-job-title" property="jobTitle">
-      {{ basics.label }}
-      <time datetime="{{ updated_at }}" class="dt-published">({{ site.data.strings.last_updated_at }} {{ updated_at }})</time>
-    </p>
+    <p class="h3 faded subline title p-job-title" property="jobTitle">{{ basics.label }}</p>
   {% endif %}
 
   {% include components/message.html text=page.description hide=page.hide_description %}
 </header>
+
+<div class="columns contact {% unless no_third_column %}columns-break{% endunless %}">
+  {% include pro/resume/basics.html %}
+  {% include pro/resume/profiles.html %}
+  {% assign data_path = "_data/" | append: data_file | append: ".yml" %}
+  {% assign updated_at = data_path | git_last_modified: site.data.strings.date_formats.last_updated_at %}
+  <p class="resume-updated">{{ site.data.strings.last_updated_at }} <time datetime="{{ updated_at }}" class="dt-published">{{ updated_at }}</time></p>
+</div>
+{% include pro/resume/qr.html %}
+</div>
 
 {% assign top_note_content = page.top_note.text | default: page.top_note %}
 {% if top_note_content != nil and top_note_content != "" %}

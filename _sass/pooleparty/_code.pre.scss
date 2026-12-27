@@ -21,7 +21,6 @@ code, pre {
 }
 
 code {
-  @extend .color-transition !optional;
   padding: .25em .5em;
   background-color: var(--gray-bg);
   font-size: smaller;
@@ -29,7 +28,6 @@ code {
 
 .figure-base {
   @include border-radius();
-  @extend .color-transition !optional;
   margin-left: -1rem;
   margin-right: -1rem;
 
@@ -73,7 +71,6 @@ pre > code {
   font-size: 1em;
 
   // .__hl {
-  //   @extend .color-transition !optional;
   //   display: inline-block;
   //   position: absolute;
   //   left: -1rem;
@@ -85,7 +82,6 @@ pre > code {
 }
 
 .pre-header-common {
-  @extend .color-transition !optional;
   height: 2rem;
   border: none;
   border-bottom: 1px solid var(--border-color);

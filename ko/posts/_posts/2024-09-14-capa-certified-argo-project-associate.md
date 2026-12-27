@@ -23,8 +23,8 @@ comments: true
 ### Argo 프로젝트란?
 
 <figure class="figure" style="float: right; width: 330px; max-width: 68%; margin: 0.25rem 1.0rem">
-  <img src="/assets/img/certtifications/capa-octopus-mascot.jpg" alt="공식 마스코트는 아니에요 — 닮은꼴인 문어 인형 사진입니다" loading="lazy" style="width: 100%; height: auto; border-radius: 8px; margin: 0;" />
-  <figcaption class="figcaption" style="margin-top: 0.5rem; font-size: 0.75em; color: var(--gray);">공식 마스코트는 아니에요 — 문어(혹은 쭈꾸미)를 닮은 인형 사진이에요.<br/>Photo by <a href="https://unsplash.com/@cosiela?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Cosiela Borta</a> on <a href="https://unsplash.com/photos/a-pink-octopus-stuffed-animal-sitting-on-top-of-a-table-S3VKHlvBfMA?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a></figcaption>
+  <img src="/assets/img/certtifications/capa-octopus-mascot.jpg" alt="공식 마스코트는 아니에요. 닮은꼴인 문어 인형 사진입니다" loading="lazy" style="width: 100%; height: auto; border-radius: 8px; margin: 0;" />
+  <figcaption class="figcaption" style="margin-top: 0.5rem; font-size: 0.75em; color: var(--gray);">공식 마스코트는 아니에요. 문어(혹은 쭈꾸미)를 닮은 인형 사진이에요.<br/>Photo by <a href="https://unsplash.com/@cosiela?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Cosiela Borta</a> on <a href="https://unsplash.com/photos/a-pink-octopus-stuffed-animal-sitting-on-top-of-a-table-S3VKHlvBfMA?utm_content=creditCopyText&utm_medium=referral&utm_source=unsplash">Unsplash</a></figcaption>
 </figure>
 
 [Argo 프로젝트](https://argoproj.github.io/)는 쿠버네티스 클러스터와 결합해 클러스터를 하나의 DevOps 플랫폼처럼 동작하게 만드는 도구 모음으로, 쿠버네티스 활용 사례가 늘어나면서 점점 더 주목받고 있습니다. 4개의 구성 요소로 이루어져 있습니다:
@@ -35,7 +35,7 @@ comments: true
 - **Argo Rollouts**: 다양한 배포 전략을 지원하는 업데이트 관리 도구
 - **Argo Events**: 코드 변경 등 다양한 이벤트를 감지하는 이벤트 기반 자동화 도구
 
-겉보기에는 CI/CD 도구 모음 같지만, 실제로는 쿠버네티스와 결합해 범용으로 쓸 수 있도록 설계되었습니다. Argo Workflows로 CI 대신 데이터·ML 파이프라인을 구성할 수 있고, Argo CD로 웹서버 대신 쿠버네티스 리소스를(심지어 Argo CD 스스로도) 배포할 수 있습니다.
+겉보기에는 CI/CD 도구 모음 같지만, 실제로는 쿠버네티스와 결합해 범용으로 쓸 수 있도록 설계되었습니다. Argo Workflows로 CI 대신 데이터/ML 파이프라인을 구성할 수 있고, Argo CD로 웹서버 대신 쿠버네티스 리소스를(심지어 Argo CD 스스로도) 배포할 수 있습니다.
 
 ### CAPA 자격증이란?
 
@@ -108,7 +108,7 @@ Linux Foundation Training & Certification 대시보드의 CAPA 시험 준비 체
 - **4지선다 객관식**입니다. 오답인 티가 나는 보기가 의외로 많아 체감 난도는 낮은 편이지만, 정답과 헷갈리는 보기가 꼭 하나씩 있어 영문 설명을 꼼꼼히 읽어야 합니다.
   - 체감 난이도는 **CKAD와 비슷**했습니다. 관련 시험과 비교하면 대략 [KCNA](https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/) < [CKAD](https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/) = CAPA < [CKA](https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/) < [CKS](https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/) 순서 정도로 느껴졌습니다.
   - 75점은 4가지 Argo 앱의 주요 기능을 익숙하게 다룰 줄 알면 충분하지만, 100점을 노린다면 잘 안 쓰는 세부 기능의 이름과 사용법, 그리고 헷갈리는 오답까지 구분할 수 있어야 합니다.
-- [PSI 시큐어 브라우저](https://test-takers.psiexams.com/) 환경에서 응시합니다. CKA·CKAD·CKS에 응시해보셨다면 익숙한 환경일 거예요. 다만 지원 OS는 꼭 미리 확인하세요 — 저는 macOS 개발자 베타를 쓰다가 시험 직전에 급히 롤백한 적이 있습니다.
+- [PSI 시큐어 브라우저](https://test-takers.psiexams.com/) 환경에서 응시합니다. CKA, CKAD, CKS에 응시해보셨다면 익숙한 환경일 거예요. 다만 지원 OS는 꼭 미리 확인하세요. 저는 macOS 개발자 베타를 쓰다가 시험 직전에 급히 롤백한 적이 있습니다.
 - **오픈북이 아닙니다.** 공식 문서도 CLI도 사용할 수 없어서, 현장에서 찾아보거나 직접 검증하며 풀 수는 없습니다.
 - 60문항을 다 푼 뒤에 다시 검토할 수 있고, `review` 토글로 헷갈리는 문항을 표시해둘 수 있습니다.
 - 중간에 최대 15분 정도 휴식(화장실)을 요청할 수 있지만, 이때도 시험 시간은 계속 흐르는 것처럼 보였으니 가능하면 미리 다녀오는 게 좋습니다.
@@ -118,7 +118,7 @@ Linux Foundation Training & Certification 대시보드의 CAPA 시험 준비 체
 > 시험 약관에 따라 구체적인 문항은 언급하지 않습니다.
 
 - Argo Workflows의 YAML을 보고 어떤 순서로 실행되는지 맞히는 문항이 몇 개 나옵니다. 보기 중에 "실행 불가능"이라는 선택지도 있으니 유심히 봐야 합니다.
-- CLI뿐 아니라 GUI 관련 질문도 생각보다 많이 나옵니다. 최신 버전 Argo Workflows·Argo CD의 GUI도 한 번씩 살펴보고 가시는 걸 추천합니다.
+- CLI뿐 아니라 GUI 관련 질문도 생각보다 많이 나옵니다. 최신 버전 Argo Workflows와 Argo CD의 GUI도 한 번씩 살펴보고 가시는 걸 추천합니다.
 - 원하는 기능이 YAML의 `spec.a.b`인지 `spec.b.a`인지 `spec.c`인지 구분하는 문항도 나옵니다.
 - 전반적인 난도는 어렵지 않은 편이라, 현업에서 사용해보신 분들이라면 무난히 통과하실 수 있을 것 같습니다.
 

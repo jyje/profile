@@ -30,17 +30,3 @@ $namespace-prefix: 'tippy';
 .tippy-arrow {
   color: var(--body-bg)!important;
 }
-
-.dark-mode {
-  .tippy-content {
-    -webkit-font-smoothing: initial;
-    -moz-osx-font-smoothing: initial;
-  }
-}
-
-.light-mode {
-  .tippy-content {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-}

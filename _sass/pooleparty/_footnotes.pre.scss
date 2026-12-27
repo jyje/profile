@@ -62,7 +62,6 @@ sup {
   }
 
   &::before {
-    @extend .color-transition !optional;
     content: "";
     display: block;
     margin: 1rem 0;

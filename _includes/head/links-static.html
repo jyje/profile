@@ -7,11 +7,12 @@
 
 {% if site.google_fonts %}
   {%- capture google_fonts_url %}{{ site.google_fonts_url | default:'https://fonts.googleapis.com' }}{%- endcapture -%}
-  <link rel="dns-prefetch" href="{{ google_fonts_url }}">
+  <link rel="preconnect" href="{{ google_fonts_url }}">
   {%- if google_fonts_url == 'https://fonts.googleapis.com' -%}
-    <link rel="dns-prefetch" href="https://fonts.gstatic.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   {%- endif -%}
 {% endif %}
+
 
 {% if site.google_analytics %}
   <link rel="dns-prefetch" href="https://www.google-analytics.com">

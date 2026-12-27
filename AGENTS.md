@@ -16,13 +16,13 @@ This project is the official portfolio site for developer Jeayoung Jeon (전제�
 ## Technology Stack
 
 ### Build System
-- **Jekyll**: 3.9.2 (Ruby-based static site generator)
+- **Jekyll**: ~> 4.4 (Ruby-based static site generator)
 - **Webpack**: JavaScript/CSS bundling
-- **Ruby**: 3.3
-- **Node.js**: 20
+- **Ruby**: 4.0
+- **Node.js**: 26
 
 ### Theme and Framework
-- **Hydejack**: 9.2.0 (Jekyll theme, fork of Hyde)
+- **Hydejack**: 9.2.1 (Jekyll theme, fork of Hyde)
 - **SCSS**: Stylesheet preprocessor
 - **KaTeX**: Mathematical formula rendering
 
@@ -49,6 +49,8 @@ profile/
 │   ├── portfolio-ko.yml    # Portfolio data (Korean)
 │   ├── authors.yml         # Author information
 │   ├── social.yml          # Social media links
+│   ├── facts/              # Facts behind a post, for its JSON (same slug, Korean and English in one file)
+│   ├── llms.yml            # Fixed links of /llms.txt
 │   └── ...
 ├── _layouts/               # Layout templates
 │   ├── home.html          # Homepage layout
@@ -72,24 +74,24 @@ profile/
 │   │   └── ...
 │   ├── js/                # Built JavaScript files
 │   └── *.pdf              # PDF files (auto-generated, gitignored)
+├── _fonts/                 # Source of the web font (Pretendard, SIL OFL)
 ├── scripts/                # Build and automation scripts
-│   └── generate-pdf.js    # PDF generation script (Playwright-based)
+│   ├── generate-pdf.js    # PDF generation script (Playwright-based)
+│   ├── check-data.js      # Check of the JSON, Markdown, and llms.txt for AI
+│   ├── check-pdf.js       # PDF lint (fonts, text size, page count, metadata)
+│   ├── release.js         # Site version, changelog, and release notes
+│   ├── build-webfont.js  # Web font reduced to the characters in use (npm run build:font)
+│   └── install-pdf-fonts.sh  # Pretendard TrueType fonts for PDF generation
+├── .changeset/             # Changes waiting for the next release
+├── CHANGELOG.md            # Released changes (written by scripts/release.js)
 ├── pdf-config.yml          # PDF generation configuration
-├── profile/                # Profile-related pages
-│   ├── resume.md          # Resume page
-│   ├── portfolio.md        # Portfolio page
-│   └── ko/                # Korean pages
-├── posts/                  # Blog post collection
-│   └── _posts/
-├── works/                  # Works collection
-│   └── _posts/
-├── certifications/         # Certifications collection
-│   └── _posts/
-├── articles/               # Articles collection
-│   └── _posts/
+├── en/                     # English pages (resume, portfolio, posts)
+├── ko/                     # Korean pages (resume, portfolio, posts)
 ├── .github/                # GitHub settings
+│   ├── dependabot.yaml     # Grouped dependency updates
 │   └── workflows/
-│       └── publish-github-pages.yml  # Deployment workflow
+│       ├── seo-check.yml              # Pull request build, SEO/a11y, and PDF check
+│       └── publish-github-pages.yml   # Deployment + PDF workflow
 ├── Gemfile                 # Ruby dependencies
 ├── package.json            # Node.js dependencies
 └── webpack.config.js       # Webpack configuration
@@ -182,32 +184,23 @@ Stores portfolio data:
 
 Deployment is performed automatically via GitHub Actions:
 
-1. **Trigger**: Automatically runs on push to `main` branch
+1. **Trigger**: Automatically runs on push to `main` branch (PRs are verified by `.github/workflows/seo-check.yml`),
+   and on day 1 and day 24 of each month, so that the durations of current positions stay right. When a new
+   position starts, change the days in the workflow to its start day.
 2. **Build Step**:
-   - Setup Ruby 3.3 environment
-   - Setup Node.js 20 environment
-   - Run `bundle install` and `npm ci`
-   - Run `bundle exec jekyll build` (production mode)
-3. **Conditional PDF Generation** (when relevant files change):
-   - Install Playwright browser and Korean fonts
+   - Setup Ruby 4.0 environment (with Bundler cache)
+   - Setup Node.js 26 environment (with npm cache)
+   - Run `npm ci`, `npx bower install`, and `npm run build`
+   - Run `JEKYLL_ENV=production bundle exec jekyll build`
+3. **PDF Generation** (always executed on deploy):
+   - Restore Playwright cache and install Chromium + Pretendard font
    - Generate PDFs to `_site/assets/` directory
    - PDFs are included in the deployment automatically
 4. **Deployment Step**: Automatic deployment to GitHub Pages
 
-Workflow file: `.github/workflows/publish-github-pages.yml`
-
-#### PDF Generation Trigger Conditions
-
-PDFs are regenerated when any of these files change:
-- `pdf-config.yml` - PDF generation configuration
-- `_data/resume*.yml` or `_data/portfolio*.yml`
-- `profile/` pages
-- `_layouts/resume.html` or `_layouts/portfolio*.html`
-- `_includes/pro/resume/` templates
-- `_sass/` stylesheets
-- `scripts/generate-pdf.js`
-
-You can also force PDF regeneration via the GitHub Actions "Run workflow" button with the "Force PDF generation" option.
+Workflow files:
+- `.github/workflows/publish-github-pages.yml`
+- `.github/workflows/seo-check.yml`
 
 ## Data Structure and Working Guidelines
 
@@ -266,10 +259,10 @@ targets:
 pdf_options:
   format: A4
   margin:
-    top: 16mm
-    right: 16mm
-    bottom: 16mm
-    left: 16mm
+    top: 8mm
+    right: 8mm
+    bottom: 8mm
+    left: 8mm
 
 # Browser viewport for rendering
 viewport:
@@ -283,6 +276,19 @@ timeout:
   fonts: 5000
 ```
 
+#### PDF Quality Rules
+
+`scripts/generate-pdf.js` corrects the output while generating it:
+- The page is laid out `rules.render_zoom` times larger and scaled back, so that text stays centred in
+  tags, pills, and badges (Chromium snaps print positions to whole pixels).
+- Text below `rules.min_font_size` is raised to that size.
+- A document longer than its `max_pages` is tightened (spacing first, then scale) until it fits.
+- A failed page is retried twice, and an HTTP error page is never saved as a PDF.
+
+`npm run check:pdf` reports what is left (Type 3 fonts, small text, page count, title, tags, expired
+certificates) as warnings. It fails only with `node scripts/check-pdf.js --strict`. Pull requests upload
+the PDFs as the `pdf-preview` artifact.
+
 #### Local PDF Generation
 
 ```bash
@@ -292,8 +298,12 @@ bundle exec jekyll build
 # 2. Install Playwright browser (first time only)
 npx playwright install chromium
 
-# 3. Generate PDFs
+# 3. Install the Pretendard TrueType fonts (Linux, first time only)
+scripts/install-pdf-fonts.sh
+
+# 4. Generate and check PDFs
 npm run generate-pdf
+npm run check:pdf
 ```
 
 #### Environment Variables
@@ -305,6 +315,8 @@ npm run generate-pdf
 ### Adding New Posts/Works
 
 #### Blog Posts
+Read `docs/WRITING.md` first: the voice, the order of a recap, what not to write, and the file names.
+
 ```bash
 # Using Jekyll Compose
 bundle exec jekyll post "Post Title"
@@ -334,12 +346,38 @@ tags: [tag1, tag2]
 ---
 ```
 
+### The Site as Data (for AI)
+
+`_plugins/ai_data.rb` writes each post as `.json` and `.md`, the resume and portfolio as `.json`, and
+`/data/index.json`; `/llms.txt` lists them. A post about an event or a talk is an essay, not a list, and its
+facts go to `_data/facts/<slug>.yml`. Check the result with `npm run check:data`. Details: `docs/AI-DATA.md`.
+
 ### Multilingual Support
 
 This project supports Korean and English:
 - Data files: Korean versions distinguished by `-ko.yml` suffix
 - Pages: Korean pages in `profile/ko/` directory
 - `_config.yml` setting: `lang: en-US, ko-KR`
+
+### Versioning and Releases
+
+The site has its own semantic version in `package.json`. The Hydejack version (9.2.1) is separate: it stays
+in `assets/version.json` and in the bundle names, and a site release must not change it.
+
+1. Add a changeset for every change a visitor can notice: `npm run changeset`, or a file in `.changeset/`.
+   `minor` is a new or removed feature, `patch` is a fix, `major` is a break in public URLs or data.
+2. To release, run `npm run release:version` and commit the result. It consumes the changesets and updates
+   `package.json`, `CHANGELOG.md`, and `_data/release.yml` with the label `vX.Y.Z(YYYY-MM-DD)` (Korean time;
+   pass another date with `npm run release:version -- 2026-01-31`).
+3. After `main` is deployed, `publish-github-pages.yml` creates the GitHub release with the tag `site-vX.Y.Z`.
+   Plain `vX.Y.Z` tags belong to the Hyde and Hydejack history.
+
+The site footer shows the version. The resume and portfolio never do, on screen or in the PDFs.
+Plans are in `docs/ROADMAP.md`.
+
+### Theme
+
+The site has a light theme only. Do not add dark-mode styles or `prefers-color-scheme` rules.
 
 ### Commit Message Rules
 
@@ -349,6 +387,15 @@ This project supports Korean and English:
   - `Update resume with new position`
   - `Add new project to portfolio`
   - `Fix typo in resume-ko.yml`
+
+### Web Font
+
+`npm run build` reduces Pretendard to the characters in the pages and data, in three files: `latin`, `ko` (the
+Korean home page and resume), and `rest`. `_includes/head/web-font.html` preloads what the page needs first and
+holds the first paint until it is ready, at most 800 ms, so the text does not move while loading. Run
+`npm run build:font` again after adding text with new characters.
+The reduced font is named "Jyje Online", because the license reserves the name Pretendard for the original.
+If it is not built, the site uses the CDN font.
 
 ## Important Notes
 
@@ -366,7 +413,7 @@ This project supports Korean and English:
 1. ~~**Automated Resume PDF Generation**~~ ✅ **Implemented**
    - PDF generation script: `scripts/generate-pdf.js`
    - Uses Playwright for high-quality rendering
-   - Integrated with GitHub Actions (conditional execution)
+   - Integrated with GitHub Actions
    - Supports Korean fonts (Noto Sans KR)
 
 2. **Data Consistency Validation**

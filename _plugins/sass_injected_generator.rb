@@ -14,7 +14,9 @@ module Jekyll
 
       content = File.read(src)
       template = Liquid::Template.parse(content)
-      ctx = Liquid::Context.new({ "site" => site.to_liquid }, {}, { site: site })
+      # `site.to_liquid` is the whole payload, with the site nested under "site"; passing it here
+      # leaves every setting empty, and the defaults (system fonts) win without a warning.
+      ctx = Liquid::Context.new({ "site" => site.site_payload["site"] }, {}, { site: site })
       rendered = template.render(ctx)
       FileUtils.mkdir_p(File.dirname(out))
       # Only write when content changed to avoid watch loop: plugin write -> mtime change -> rebuild -> repeat

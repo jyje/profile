@@ -3,8 +3,7 @@ layout: portfolio
 title: 포트폴리오
 permalink: /ko/portfolio
 description: >
-  This is the `description` of your resume page, as it will be seen by search engines.
-  You'll probably want to modify it in `resume.md`, and maybe set `hide_description` to `true` in the front matter.
+  전제영(Jeayoung Jeon)의 국문 포트폴리오입니다. Agentic AI, AIOps, MLOps, 컴퓨터 비전 및 클라우드 네이티브 프로젝트 성과와 상세 경험을 담고 있습니다.
 hide_description: true
 data_file: portfolio-ko
 show_language_toggle: true

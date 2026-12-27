@@ -6,7 +6,7 @@
   "private": true,
   "dependencies": {
     "html5shiv": "^3.7.3",
-    "katex": "^0.16.27",
-    "MathJax": "^4.1.0"
+    "katex": "~0.17.0",
+    "MathJax": "^4.1.3"
   }
 }

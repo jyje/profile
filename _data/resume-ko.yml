@@ -14,15 +14,15 @@ basics:
   location:
     address: "" # "2712 Broadway St"
     postalCode: "" # "CA 94115"
-    city: "Seoul" # "Seoul"
-    countryCode: "KR" # "KR"
+    city: "" # "Seoul"
+    countryCode: "" # "KR"
     region: "" # "California"
   profiles:
     - network: LinkedIn
       username: LinkedIn
       url: https://www.linkedin.com/in/jyje
-    - network: Github
-      username: Github
+    - network: GitHub
+      username: GitHub
       url: http://github.com/jyje
     # - network: StackShare
     #   username: StackShare
@@ -35,13 +35,13 @@ basics:
     resume-ko:
       title: 이력서
       abstract: >
-        **도메인 특화 AI 환경을 인프라부터 워크로드까지 연결하는 AI Platform Engineer**입니다. Agentic AI 시스템과 이를 구동하는 Kubernetes·GPU·LLMOps 플랫폼, 안정적인 운영을 위한 AIOps를 함께 설계하며 현재 차량SW 검증 플랫폼의 아키텍처와 개발을 리드합니다.
+        **도메인 특화 AI 환경을 인프라부터 워크로드까지 연결하는 AI Platform Engineer**입니다. Agentic AI 시스템과 이를 구동하는 Kubernetes/GPU/LLMOps 플랫폼, 안정적인 운영을 위한 AIOps를 함께 설계하며 현재 차량SW 검증 플랫폼의 아키텍처와 개발을 리드합니다.
 
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🤖</span> **Agentic AI 시스템:** 에이전트 하네스·워크플로우와 MCP·도메인 도구를 통합하고 평가 환경을 구현할 수 있습니다.
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">☁️</span> **AI 플랫폼 & AIOps:** 하이브리드 Kubernetes, GPU, LLMOps, 관측·운영 자동화를 연결해 도메인 워크로드를 운영할 수 있습니다.
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧭</span> **아키텍처·기술 리딩:** 개발 그룹의 테크리드로서 SecOps(취약점·네트워크·인증·AI 가드레일)와 FinOps(토큰·인프라 효율화)를 설계 초기에 반영하고 우선순위에 따라 구현할 수 있습니다.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🤖</span> **Agentic AI 시스템:** 에이전트 하네스, 워크플로우, MCP, 도메인 도구를 통합하고 평가 환경을 구현할 수 있습니다.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">☁️</span> **AI 플랫폼 & AIOps:** 하이브리드 Kubernetes, GPU, LLMOps, 관측, 운영 자동화를 연결해 도메인 워크로드를 운영할 수 있습니다.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧭</span> **아키텍처 및 기술 리딩:** 개발 그룹의 테크리드로서 SecOps(취약점, 네트워크, 인증, AI 가드레일)와 FinOps(토큰, 인프라 효율화)를 설계 초기에 반영하고 우선순위에 따라 구현할 수 있습니다.
 
-        차량·Computer Vision 연구, MLOps 플랫폼 구축, Agentic AI 개발로 이어진 경력의 상세는 [**포트폴리오**](https://jyje.online/ko/portfolio)에서 확인할 수 있습니다.
+        차량 및 Computer Vision 연구, MLOps 플랫폼 구축, Agentic AI 개발로 이어진 경력의 상세는 [**포트폴리오**](https://jyje.online/ko/portfolio)에서 확인할 수 있습니다.
 
 labels:
   role: 역할
@@ -52,7 +52,12 @@ labels:
   keywords: 키워드
   gpa: GPA
   volunteer: Other Activities
-  present: present
+  present:
+    default: 현재
+    work: 재직 중
+    projects: 진행 중
+    volunteer: 진행 중
+    education: 재학 중
 
 
 work:
@@ -63,14 +68,6 @@ work:
     website: https://www.hyundai-autoever.com
     startDate: "2025-02-24"
     endDate: {}
-    roles:
-      items:
-        - header: AI/LLM Platform
-          content: >
-            사내 툴체인용 Agentic AI 통합·평가 환경의 아키텍처 및 개발 리드
-        - header: Cloud-Native AI
-          content: >
-            Kubernetes 기반 LLMOps·AIOps로 Private LLM 워크로드 환경 구성
   -
     company: 맥스트
     headerIcon: "🧑‍🔬"
@@ -78,14 +75,6 @@ work:
     website: https://www.linkedin.com/company/maxst
     startDate: "2021-01-16"
     endDate: "2024-10-31"
-    roles:
-      items:
-        - header: MLOps
-          content: >
-            Kubeflow 연구환경 자체 구축·운영 및 디지털 트윈 상품 출시 지원
-        - header: DevOps
-          content: >
-            하이브리드 Kubernetes 도입·온보딩 및 개발환경 제공
   # -
   #   company: "POSTECH"  — 연구 경험은 Skills에 표시 (Computer Vision, FPGA, SLAM)
   #   startDate: "2012-03-01"
@@ -111,12 +100,12 @@ projects:
     startDate: "2026-04-01"
     endDate: {}
     roles:
-      description: "플랫폼 아키텍트 · 테크 리드"
+      description: "플랫폼 아키텍트, 테크 리드"
     results:
       items:
         - header: 플랫폼 아키텍처
           content: >
-            Deep Agents 기반 에이전트 통합·도구 실행·평가 구조 설계 및 개발 주도
+            Deep Agents 기반 에이전트 통합, 도구 실행, 평가 구조 설계 및 개발 주도
 
   -
     headerIcon: "🤖"
@@ -130,7 +119,24 @@ projects:
       items:
         - header: 도메인 에이전트
           content: >
-            RAG·MCP 도구를 통합한 AI Assistant 구현 및 사내 툴체인 실행 검증
+            RAG와 MCP 도구를 통합한 AI Assistant 구현 및 사내 툴체인 실행 검증
+
+  -
+    headerIcon: "🌏"
+    position: "디지털 트윈 플랫폼 와이더스"
+    company: 맥스트
+    startDate: "2024-01-01"
+    endDate: "2024-10-31"
+    roles:
+      description: "ML/인프라 리드 [기여도 75%]"
+    results:
+      items:
+        - header: 비용 70% 절감
+          content: >
+            온프레미스와 AWS EKS 하이브리드 클러스터로 클라우드 비용 연간 1.5억원 절감
+        - header: 서비스 출시
+          content: >
+            플랫폼 출시와 운영, 공간맵 300개 이상 생성
 
   -
     headerIcon: "🧑‍🔬"
@@ -139,7 +145,7 @@ projects:
     startDate: "2024-01-01"
     endDate: "2024-06-30"
     roles:
-      description: "MLOps 플랫폼 아키텍트 · 테크 리드 [기여도 90%]"
+      description: "MLOps 플랫폼 아키텍트, 테크 리드 [기여도 90%]"
     results:
       items:
         - header: GPU 활용 3배
@@ -153,18 +159,11 @@ education:
   -
     institution: "포항공과대학교 (POSTECH)"
     website: "https://eee.postech.ac.kr/"
-    area: "전기전자공학 · 컴퓨터비전·신호처리"
     headerIcon: "🎓"
-    studyType: "석사학위(박사수료)"
-    keywords:
-      - 엣지컴퓨터비전
-      - 디지털트윈
-      - SLAM
-      - ADAS
+    studyType: "전기전자공학 석사 (박사수료)"
     startDate: "2012-03-01"
     endDate: "2020-08-31"
     gpa: "3.2/4.3"
-    thesis: "Virtual Visual-SLAM, 2020"
     # courses:
     #   - Advanced Driver Assistance Systems (ADAS)
     #   - Simultaneous Localization and Mapping (SLAM)
@@ -172,23 +171,16 @@ education:
   -
     institution: "금오공과대학교 (kit)"
     website: "https://eng.kumoh.ac.kr/eng"
-    area: "전자공학부, 전자 및 정보통신"
     headerIcon: "🎓"
-    studyType: "학사학위"
-    keywords:
-      - 디지털신호처리
-      - 전자통신
-      - 가시광통신
-      - FPGA
+    studyType: "전자공학 학사"
     startDate: "2008-03-01"
     endDate: "2012-02-28"
     gpa: "4.3/4.5"
-    thesis: "LED 조명을 이용한 수중 환경에서의 가시광 통신 연구, 2011"
     # courses:
     #   - Digital Signal Processing
     #   - Visual Light Communication
     #   - Electronic Communication with Complex Analysis
-    #   - Finite Programmable Gate Array (FPGA)
+    #   - Field Programmable Gate Array (FPGA)
 
 skills:
   -
@@ -268,40 +260,34 @@ skills:
 
 volunteer:
   -
+    position: "Talk"
+    highlights:
+      - title: "DDD Seoul 2026"
+        website: "https://dddseoul.kr/speakers/jeayoungjeon"
+        description: "Raspberry Pi Kubernetes 위에 AI 에이전트 팀 올리기"
+        date: "2026-12-04"
+      - title: "현대오토에버 DevTalk 2026 (사내)"
+        description: "성장형 AI 에이전트의 업무 활용과 민감정보 마스킹"
+        date: "2026-08-28"
+  -
+    position: "Open Source"
     organization: "GitHub"
-    position: "AI 플랫폼·AIOps 오픈소스 프로젝트"
     website: "https://github.com/jyje"
     startDate: "2024-08-21"
     endDate: {}
     highlights:
-      - title: "jyje/cluster"
-        website: "https://github.com/jyje/cluster"
-        description: "Raspberry Pi Kubernetes에서 GitOps·LLMOps·Agentic AI 운영"
       - title: "jyje/hermes-agent-helm"
         website: "https://github.com/jyje/hermes-agent-helm"
-        description: "Self-hosted AI 에이전트 팀을 위한 Helm chart 개발"
-      # - title: "jyje/ansible"
-      #   website: "https://github.com/jyje/ansible"
-      # - title: "jyje/claude-docker"
-      #   website: "https://github.com/jyje/claude-docker"
-  # -
-  #   organization: "LangChain OpenWiki"
-  #   position: "AI 오픈소스 기여"
-  #   website: "https://github.com/langchain-ai/openwiki/releases/tag/0.1.2"
-  #   startDate: "2026-07-13"
-  #   endDate: "2026-07-13"
-  #   highlights:
-  #     - "OpenWiki 0.1.2 릴리스 기여"
+        description: "AI 에이전트 팀을 Kubernetes에 배포하는 Helm 차트, 서명 릴리스 자동화"
+      - title: "jyje/cluster"
+        website: "https://github.com/jyje/cluster"
+        description: "Raspberry Pi 4대에서 컨테이너 약 150개를 GitOps로 운영"
   -
-    organization: "한빛앤·한빛미디어"
-    position: "AI 에이전트 개발서 베타리더"
-    website: "https://www.linkedin.com/company/hanbit-media-%ED%95%9C%EB%B9%9B%EB%AF%B8%EB%94%94%EC%96%B4/"
-    startDate: "2026-03-01"
-    endDate: "2026-03-31"
+    position: "Review"
     highlights:
-      - title: "AI 에이전트 개발서"
-        website: "https://www.linkedin.com/in/parknayeon/"
-        description: "기술 리뷰·교정 및 추천사 작성"
+      - title: "『만들면서 배우는 AI 에이전트 개발 입문+실전』 (한빛미디어)"
+        description: "베타리딩, 교정, 추천사"
+        date: "2026-03-01"
 
 
 awards:
@@ -369,20 +355,22 @@ certificates:
     verified: "2025-10-22"
     expired: "2027-10-22"
     website: https://www.credly.com/badges/759e92f0-7b3b-4788-8eff-c20ad1e2c645
-  -
-    title: "CAPA"
-    organization: Cloud Native Computing Foundation
-    organization_short: CNCF
-    verified: "2024-09-13"
-    expired: "2026-09-13"
-    website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
-  -
-    title: "CKAD"
-    organization: Cloud Native Computing Foundation
-    organization_short: CNCF
-    verified: "2024-06-01"
-    expired: "2026-06-01"
-    website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
+  # Expired on 2026-09-13; restore after renewal.
+  # -
+  #   title: "CAPA"
+  #   organization: Cloud Native Computing Foundation
+  #   organization_short: CNCF
+  #   verified: "2024-09-13"
+  #   expired: "2026-09-13"
+  #   website: https://www.credly.com/badges/ee42c2c7-2ac3-411f-8713-cc26cbec8022
+  # Expired on 2026-06-01; restore after renewal.
+  # -
+  #   title: "CKAD"
+  #   organization: Cloud Native Computing Foundation
+  #   organization_short: CNCF
+  #   verified: "2024-06-01"
+  #   expired: "2026-06-01"
+  #   website: https://www.credly.com/badges/9e072a3a-57d0-403e-8bef-5831d618675c
   -
     title: "CKA"
     organization: Cloud Native Computing Foundation

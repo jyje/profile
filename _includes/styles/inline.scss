@@ -18,12 +18,6 @@
 @use "my-variables" as *;
 @use "mixins" as *;
 
-{% if site.hydejack.dark_mode.dynamic %}
-@use "pro/dark-mode-dynamic";
-{% else %}
-@use "pro/dark-mode";
-{% endif %}
-
 @use "html";
 
 // Keep @import so __inline__ partials see root variables (they use $break-point-*, etc.)

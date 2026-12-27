@@ -59,7 +59,6 @@ main:not(.layout-resume):not(.layout-portfolio):not(.layout-cv) {
   }
 
   .project-card {
-    @extend .color-transition !optional;
     width: 100%;
     color: var(--gray-text);
     background-color: var(--gray-bg);

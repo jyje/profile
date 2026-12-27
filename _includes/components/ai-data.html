@@ -1,0 +1,8 @@
+{%- comment -%} Links to the post as data. _plugins/ai_data.rb writes the files. {%- endcomment -%}
+{%- if page.ai_data -%}
+<p class="ai-data">
+  {%- if page.url contains '/ko/' -%}AI가 읽기 좋은 형식:{%- else -%}This post for AI:{%- endif -%}
+  {{ ' ' }}<a class="no-push-state" href="{{ page.ai_data.json | relative_url }}">JSON</a>,
+  <a class="no-push-state" href="{{ page.ai_data.markdown | relative_url }}">Markdown</a>
+</p>
+{%- endif -%}

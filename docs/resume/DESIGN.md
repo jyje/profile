@@ -69,7 +69,7 @@ Results`) must render as **plain inline text**, not a one-item list, when it has
 item and no separate description. In that case the row displays like `Role`:
 
 ```
-🏆 Results — Architecture & Development — Led a Deep Agents vehicle SW verification platform
+🏆 Results: Architecture & Development: Led a Deep Agents vehicle SW verification platform
 ```
 
 instead of a `Results` heading followed by a single bulleted child. Rationale: a list of one
@@ -80,8 +80,38 @@ form is kept because it genuinely groups distinct achievements.
 Implementation: `_includes/pro/resume/projects.html` checks
 `project.results.items.size == 1` and, if true, concatenates `description` (if any),
 `item.header`, and `item.content` into one `.resume-meta-text` span using the same
-`header — content` convention, instead of emitting
+`header: content` convention, instead of emitting
 `.resume-results-list`.
+
+## Design language
+
+`_sass/components/_resume-design.scss` holds the look shared by screen and print. Sizes, colours,
+and gaps are `--doc-*` tokens; the print block reassigns them in `pt` with opaque colours, and
+`html[data-pdf-fit]` tightens them when a PDF exceeds its page limit.
+
+| Element | Rule |
+|---|---|
+| Header band (`.resume-hero`) | Name, title, and contact row on the accent colour. Shared with Portfolio. |
+| Last update (`.resume-updated`) | Small and faint, lower right corner of the band. The site version never appears here. |
+| QR code (`qr.html`) | Print/PDF only, white modules directly on the band. Links to `basics.website`; it is skipped when that value no longer matches the encoded address. |
+| Summary (`.note.abstract`) | Tinted rounded box. |
+| Section | One rounded, bordered card per section in the main column. The secondary column (`Skills`, `Certifications`, `Languages`) uses the tint instead of a border, so the main column stays dominant. |
+| Section heading | Icon badge plus accent title. `Projects` and `Work` use different icons. |
+| Item | Title on the left, period on the right. Items are separated by a hairline, not by another box. On narrow screens the period sits above the title. |
+| Ongoing item (`.resume-current-item`) | The period becomes a filled pill. |
+
+Portfolio shares the band, the summary, and the section headings, and keeps one card per item.
+
+The layout borrows from Reactive Resume (Lapras for framed sections, Pikachu for the rounded header
+band, Leafish for the tinted summary), and from neat-cv (Typst) for the narrow secondary column.
+
+### Vertical centring
+
+Chromium snaps text baselines and box edges to whole CSS pixels in print, separately. At 6.5pt this
+moves labels up to 2px off centre inside tags, pills, and badges, each by a different amount. Do not
+correct it with per-element pixel offsets: `rules.render_zoom` in `pdf-config.yml` lays the page out
+4 times larger and scales it back, which reduces the error to about 0.3px. The browser's own Print
+button does not have this step.
 
 ## Visual system
 
@@ -128,7 +158,7 @@ This is expressed with two interchangeable class pairs in
    [`.agents/skills/resume-lint/SKILL.md`](../../.agents/skills/resume-lint/SKILL.md).
 2. **Single-item lists collapse to inline text** (see above).
 3. **No literal unit labels duplicated in the value.** For example, Education's header
-   shows `🎓 학사학위 · 금오공과대학교 (kit) · 4.3/4.5`, not `… · GPA 4.3/4.5`; the GPA figure
+   shows `🎓 학사학위 | 금오공과대학교 (kit) | 4.3/4.5`, not `… | GPA 4.3/4.5`; the GPA figure
    does not need its own tag.
 4. **External link underlines are preserved** on card titles (`.resume-card-title-link`);
    they are not suppressed for a "cleaner" look, since they are the only affordance that a
@@ -182,6 +212,9 @@ labels:
   area: Field        # Education level-3 label
   keywords: Keywords # Education level-3 label
   gpa: GPA           # kept for other consumers; not rendered as a literal label in Education
+  present:           # shown for an open end date (`endDate: {}`)
+    default: present # used when the section has no label of its own
+    work / projects / volunteer / education: string   # optional
 
 projects:
   - headerIcon: emoji       # optional; web only, omitted in print/PDF
@@ -218,11 +251,15 @@ education:
     headerIcon: emoji  # optional; web only, omitted in print/PDF
     studyType: string  # first card-header metadata, before institution
     gpa: string        # optional; appended after institution, no "GPA" text
-    keywords: [string] # Keywords row, joined with middle dots
+    keywords: [string] # Keywords row, joined with commas
     startDate / endDate
 ```
 
-Resume and Portfolio Work both use `roles: { description, items }`; Resume omits the
+Resume Work and Education leave out `roles`, `area`, and `keywords`, so that each entry is one line; the
+templates still render them when present. `volunteer` highlights are
+`{ title, website?, description?, date? }`.
+
+Resume and Portfolio Work both can use `roles: { description, items }`; Resume omits the
 description and emphasizes its role-item headers, while Portfolio can include both a
 description and detailed items. `_includes/pro/resume/work.html` retains the older flat
 `role`/`results`/`growth` fields for backward compatibility. Education uses compact
@@ -244,8 +281,8 @@ across `/ko/resume`, `/en/resume` (and Portfolio equivalents), in both normal we
   `display`, `font-size`, and `line-height` as Project's `.resume-role-row` (the reference).
 - **Level-4 depth**: Project result items and Resume Work role items must stay indented
   deeper than level-3 rows, so the two levels never collapse into each other by accident.
-- **Print contact spacing**: the contact row must keep equal top and bottom margins so it
-  remains vertically separated from both the abstract and the first content section.
+- **Print contact spacing**: the contact row must keep equal top and bottom margins (both are zero
+  inside the header band; its padding does the spacing).
 - **Page integrity**: every target must return a successful HTTP response and render the
   expected card/reference elements, so an empty or error page cannot pass silently.
 
@@ -273,6 +310,14 @@ procedure for how to propose a fix rather than silently truncating text.
 
 ## Changelog
 
+- Reduced Resume `Work` and `Education` to one line per organization (position or degree, organization,
+  period). The details stay in the Portfolio, and the Widearth results moved to `Projects`.
+- Split `Other Activities` into Talk, Open Source, and Review. A highlight can have its own `date`.
+- Indented the icon rows one step from the card title, with `--doc-indent`, in both documents.
+- Made the label for an open end date depend on the section (`labels.present`), for example 재직 중.
+- Moved the last update date from the title line to the lower right corner of the header band.
+- Refactored the template into a header band, one rounded card per section, and icon badges, with all
+  tokens in `_resume-design.scss`; added the print-only QR code.
 - Introduced local `?print=1` A4 preview reusing `@media print` rules on screen, with zoom
   and physical-calibration toolbar (no `window.print()` call).
 - Unified `Projects`/`Work`/`Education` card padding, spacing, and compact date/period

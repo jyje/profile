@@ -13,9 +13,6 @@
 // You should have received a copy of the GNU General Public License
 // along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-import 'core-js/stable';
-import 'regenerator-runtime/runtime';
-
 import '../lib/version';
 import '../lib/modernizr-custom';
 import { hasFeatures } from './common';
@@ -23,7 +20,7 @@ import { hasFeatures } from './common';
 __webpack_public_path__ = window._publicPath;
 
 const BASELINE = ['classlist', 'eventlistener', 'queryselector', 'template'];
-const DARK_MODE_FEATURES = ['customproperties'];
+const COOKIES_BANNER_FEATURES = ['customproperties'];
 const DRAWER_FEATURES = ['customproperties', 'history', 'matchmedia', 'opacity'];
 const PUSH_STATE_FEATURES = ['history', 'matchmedia', 'opacity', 'cssanimations', 'cssremunit', 'documentfragment'];
 const CLAP_BUTTON_FEATURES = ['customproperties', 'cssanimations', 'cssremunit'];
@@ -35,9 +32,8 @@ if (hasFeatures(BASELINE)) {
   if (!window._noNavbar) import(/* webpackChunkName: "navbar" */ './navbar');
   if (!window._noSearch) import(/* webpackChunkName: "search" */ './pro/search');
 
-  if (hasFeatures(DARK_MODE_FEATURES)) {
+  if (hasFeatures(COOKIES_BANNER_FEATURES)) {
     import(/* webpackMode: "eager" */ './pro/cookies-banner');
-    import(/* webpackMode: "eager" */ './pro/dark-mode');
   }
 
   if (window._clapButton && hasFeatures(CLAP_BUTTON_FEATURES)) {
