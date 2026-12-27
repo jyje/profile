@@ -5,6 +5,15 @@ title: "jyje / Jeayoung Jeon (전제영)"
 
 summary: "AI Platform Engineer portfolio and blog (Agentic AI, AIOps, CV, Cloud-Native)."
 
+# Lists of documents, placed before the Optional section
+documents:
+  - heading: "Posts (EN)"
+    type: post
+    lang: en
+  - heading: "Posts (KO)"
+    type: post
+    lang: ko
+
 sections:
   - heading: "About"
     links: []
@@ -27,6 +36,28 @@ sections:
         path: "/ko/posts"
       - name: "Tags"
         path: "/tags"
+
+  - heading: "Data"
+    links:
+      - name: "Index"
+        path: "/data/index.json"
+        description: "Every document below as a list, with its language, date, tags, and the addresses of its JSON and Markdown"
+      - name: "Resume (EN)"
+        path: "/en/resume.json"
+        description: "Work, education, skills, certificates, and activities"
+      - name: "Portfolio (EN)"
+        path: "/en/portfolio.json"
+        description: "Projects with roles, results, and technologies"
+      - name: "Resume (KO)"
+        path: "/ko/resume.json"
+      - name: "Portfolio (KO)"
+        path: "/ko/portfolio.json"
+
+  - heading: "How to read the posts"
+    text: >
+      The links below are Markdown. Replace .md with .json for the same post as data: metadata, the text by
+      section, and for talks a "facts" object with the date, topics, demos, lessons, and what changed since.
+      Replace it with nothing for the page.
 
   - heading: "Contact"
     links:

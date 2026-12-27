@@ -28,13 +28,13 @@ The AI/MLOps Engineer position at Hyundai AutoEver focuses on developing enterpr
 
 ## 2. My Experience and Capabilities
 
-My background uniquely positions me for this role, standing at the intersection of three core capabilities:
+Three parts of my background fit this role:
 
 - **Automotive Domain Knowledge**: 8+ years of R&D experience in computer vision and ADAS (Advanced Driver Assistance Systems).
 - **Infrastructure & DevOps Expertise**: Designing and operating cost-effective systems based on hybrid Kubernetes clusters.
 - **GenAI & MLOps Capabilities**: Hands-on experience in building LLM+RAG systems, ML pipelines, and automation solutions.
 
-This convergence of domain expertise, robust infrastructure engineering, and modern AI capabilities forms a cohesive foundation for contributing to the innovation of software-defined vehicles (SDVs).
+With this mix of automotive knowledge, infrastructure engineering, and AI experience, I want to contribute to software-defined vehicles (SDVs).
 
 - **Technical Stack**:
   - MLOps: Kubeflow, Katib, Training Operator, JupyterHub

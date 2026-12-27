@@ -244,3 +244,16 @@ main:not(.layout-resume):not(.layout-portfolio):not(.layout-cv) .column .project
     scroll-behavior: auto !important;
   }
 }
+
+// Links to the post as JSON and Markdown, below the text
+.ai-data {
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  color: var(--gray-text, #555);
+}
+
+// Korean titles break between words, not inside one
+.post-title {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}

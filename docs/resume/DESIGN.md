@@ -69,7 +69,7 @@ Results`) must render as **plain inline text**, not a one-item list, when it has
 item and no separate description. In that case the row displays like `Role`:
 
 ```
-🏆 Results — Architecture & Development — Led a Deep Agents vehicle SW verification platform
+🏆 Results: Architecture & Development: Led a Deep Agents vehicle SW verification platform
 ```
 
 instead of a `Results` heading followed by a single bulleted child. Rationale: a list of one
@@ -80,7 +80,7 @@ form is kept because it genuinely groups distinct achievements.
 Implementation: `_includes/pro/resume/projects.html` checks
 `project.results.items.size == 1` and, if true, concatenates `description` (if any),
 `item.header`, and `item.content` into one `.resume-meta-text` span using the same
-`header — content` convention, instead of emitting
+`header: content` convention, instead of emitting
 `.resume-results-list`.
 
 ## Design language
@@ -158,7 +158,7 @@ This is expressed with two interchangeable class pairs in
    [`.agents/skills/resume-lint/SKILL.md`](../../.agents/skills/resume-lint/SKILL.md).
 2. **Single-item lists collapse to inline text** (see above).
 3. **No literal unit labels duplicated in the value.** For example, Education's header
-   shows `🎓 학사학위 · 금오공과대학교 (kit) · 4.3/4.5`, not `… · GPA 4.3/4.5`; the GPA figure
+   shows `🎓 학사학위 | 금오공과대학교 (kit) | 4.3/4.5`, not `… | GPA 4.3/4.5`; the GPA figure
    does not need its own tag.
 4. **External link underlines are preserved** on card titles (`.resume-card-title-link`);
    they are not suppressed for a "cleaner" look, since they are the only affordance that a
@@ -212,6 +212,9 @@ labels:
   area: Field        # Education level-3 label
   keywords: Keywords # Education level-3 label
   gpa: GPA           # kept for other consumers; not rendered as a literal label in Education
+  present:           # shown for an open end date (`endDate: {}`)
+    default: present # used when the section has no label of its own
+    work / projects / volunteer / education: string   # optional
 
 projects:
   - headerIcon: emoji       # optional; web only, omitted in print/PDF
@@ -248,11 +251,15 @@ education:
     headerIcon: emoji  # optional; web only, omitted in print/PDF
     studyType: string  # first card-header metadata, before institution
     gpa: string        # optional; appended after institution, no "GPA" text
-    keywords: [string] # Keywords row, joined with middle dots
+    keywords: [string] # Keywords row, joined with commas
     startDate / endDate
 ```
 
-Resume and Portfolio Work both use `roles: { description, items }`; Resume omits the
+Resume Work and Education leave out `roles`, `area`, and `keywords`, so that each entry is one line; the
+templates still render them when present. `volunteer` highlights are
+`{ title, website?, description?, date? }`.
+
+Resume and Portfolio Work both can use `roles: { description, items }`; Resume omits the
 description and emphasizes its role-item headers, while Portfolio can include both a
 description and detailed items. `_includes/pro/resume/work.html` retains the older flat
 `role`/`results`/`growth` fields for backward compatibility. Education uses compact
@@ -303,6 +310,11 @@ procedure for how to propose a fix rather than silently truncating text.
 
 ## Changelog
 
+- Reduced Resume `Work` and `Education` to one line per organization (position or degree, organization,
+  period). The details stay in the Portfolio, and the Widearth results moved to `Projects`.
+- Split `Other Activities` into Talk, Open Source, and Review. A highlight can have its own `date`.
+- Indented the icon rows one step from the card title, with `--doc-indent`, in both documents.
+- Made the label for an open end date depend on the section (`labels.present`), for example 재직 중.
 - Moved the last update date from the title line to the lower right corner of the header band.
 - Refactored the template into a header band, one rounded card per section, and icon badges, with all
   tokens in `_resume-design.scss`; added the print-only QR code.

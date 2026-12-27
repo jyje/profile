@@ -3,7 +3,7 @@ layout: portfolio
 title: Portfolio
 permalink: /en/portfolio
 description: >
-  Project portfolio of Jeayoung Jeon — detailed roles, technical stack, and outcomes across Agentic AI, AIOps, MLOps, Computer Vision, and Cloud-Native platforms.
+  Project portfolio of Jeayoung Jeon: detailed roles, technical stack, and outcomes across Agentic AI, AIOps, MLOps, Computer Vision, and Cloud-Native platforms.
 hide_description: true
 data_file: portfolio-en
 show_language_toggle: true

@@ -52,7 +52,8 @@ labels:
   keywords: Keywords
   gpa: GPA
   volunteer: Other Activities
-  present: present
+  present:
+    default: present
 
 projects:
   -
@@ -62,7 +63,7 @@ projects:
     startDate: "2026-04-01"
     endDate: {}
     roles:
-      description: "Platform Architect · Tech Lead"
+      description: "Platform Architect, Tech Lead"
     results:
       items:
         - header: Platform Architecture
@@ -84,6 +85,24 @@ projects:
             Built a RAG/MCP assistant and validated in-house toolchain execution
 
   -
+    headerIcon: "🌏"
+    position: "Widearth Digital Twin Platform"
+    company: MAXST
+    website: https://www.linkedin.com/company/maxst
+    startDate: "2024-01-01"
+    endDate: "2024-10-31"
+    roles:
+      description: "ML/Infra Lead [75% contribution]"
+    results:
+      items:
+        - header: 70% Lower Cost
+          content: >
+            Saved 150M KRW a year with on-premise and AWS EKS hybrid clusters
+        - header: Service Launch
+          content: >
+            Launched and operated the platform and produced 300+ space maps
+
+  -
     headerIcon: "🧑‍🔬"
     position: "On-Premise MLOps Platform"
     company: MAXST
@@ -91,7 +110,7 @@ projects:
     startDate: "2024-01-01"
     endDate: "2024-06-30"
     roles:
-      description: "MLOps Platform Architect · Tech Lead [90% contribution]"
+      description: "MLOps Platform Architect, Tech Lead [90% contribution]"
     results:
       items:
         - header: 3x GPU Utilization
@@ -110,14 +129,6 @@ work:
     website: https://www.hyundai-autoever.com/eng
     startDate: "2025-02-24"
     endDate: {}
-    roles:
-      items:
-        - header: AI/LLM Platform
-          content: >
-            Lead Agentic AI integration and evaluation for in-house toolchains
-        - header: Cloud-Native AI
-          content: >
-            Build Kubernetes-based LLMOps/AIOps for private LLM workloads
   -
     company: MAXST
     headerIcon: "🧑‍🔬"
@@ -125,14 +136,6 @@ work:
     website: https://www.linkedin.com/company/maxst
     startDate: "2021-01-16"
     endDate: "2024-10-31"
-    roles:
-      items:
-        - header: MLOps
-          content: >
-            Built and operated Kubeflow research environments; supported a digital twin launch
-        - header: DevOps
-          content: >
-            Introduced hybrid Kubernetes, onboarded teams, and provided development environments
   # -
   #   company: "POSTECH"  — research experience shown in skills (Computer Vision, FPGA, SLAM)
   #   startDate: "2012-03-01"
@@ -153,18 +156,11 @@ education:
   -
     institution: "POSTECH"
     website: "https://eee.postech.ac.kr/"
-    area: "Electrical Engineering · Computer Vision & Signal Processing"
     headerIcon: "🎓"
-    studyType: "Master's Degree (Ph.D. Coursework Completed)"
-    keywords:
-      - Edge Computer Vision
-      - Digital Twins
-      - SLAM
-      - ADAS
+    studyType: "M.S. in EE (Ph.D. Coursework)"
     startDate: "2012-03-01"
     endDate: "2020-08-31"
     gpa: "3.2/4.3"
-    thesis: "Virtual Visual-SLAM, 2020"
     # courses:
     #   - Advanced Driver Assistance Systems (ADAS)
     #   - Simultaneous Localization and Mapping (SLAM)
@@ -172,18 +168,11 @@ education:
   -
     institution: "kit"
     website: "https://eng.kumoh.ac.kr/eng"
-    area: "Electronics & Communications"
     headerIcon: "🎓"
-    studyType: "Bachelor's Degree"
-    keywords:
-      - Digital Signal Processing
-      - Electronic Communication
-      - Visible Light Communication
-      - FPGA
+    studyType: "B.S. in Electronic Engineering"
     startDate: "2008-03-01"
     endDate: "2012-02-28"
     gpa: "4.3/4.5"
-    thesis: "Underwater LED VLC, 2011"
     # courses:
     #   - Digital Signal Processing
     #   - Visual Light Communication
@@ -268,40 +257,34 @@ skills:
 
 volunteer:
   -
+    position: "Talk"
+    highlights:
+      - title: "DDD Seoul 2026"
+        website: "https://dddseoul.kr/speakers/jeayoungjeon"
+        description: "Running an AI agent team on Raspberry Pi Kubernetes"
+        date: "2026-12-04"
+      - title: "Hyundai AutoEver DevTalk 2026 (internal)"
+        description: "Self-improving AI agents and data masking"
+        date: "2026-08-28"
+  -
+    position: "Open Source"
     organization: "GitHub"
-    position: "Open Source AI Platform & AIOps"
     website: "https://github.com/jyje"
     startDate: "2024-08-21"
     endDate: {}
     highlights:
-      - title: "jyje/cluster"
-        website: "https://github.com/jyje/cluster"
-        description: "Run GitOps, LLMOps, and Agentic AI on Raspberry Pi Kubernetes"
       - title: "jyje/hermes-agent-helm"
         website: "https://github.com/jyje/hermes-agent-helm"
-        description: "Helm chart for self-hosted AI agent teams"
-      # - title: "jyje/ansible"
-      #   website: "https://github.com/jyje/ansible"
-      # - title: "jyje/claude-docker"
-      #   website: "https://github.com/jyje/claude-docker"
-  # -
-  #   organization: "LangChain OpenWiki"
-  #   position: "AI Open Source Contribution"
-  #   website: "https://github.com/langchain-ai/openwiki/releases/tag/0.1.2"
-  #   startDate: "2026-07-13"
-  #   endDate: "2026-07-13"
-  #   highlights:
-  #     - "Contributed to the OpenWiki 0.1.2 release"
+        description: "Helm chart for AI agent teams on Kubernetes, with signed releases"
+      - title: "jyje/cluster"
+        website: "https://github.com/jyje/cluster"
+        description: "About 150 containers on four Raspberry Pis, run with GitOps"
   -
-    organization: "Hanbit N · Hanbit Media"
-    position: "AI Agent Development Book · Beta Reader"
-    website: "https://www.linkedin.com/company/hanbit-media-%ED%95%9C%EB%B9%9B%EB%AF%B8%EB%94%94%EC%96%B4/"
-    startDate: "2026-03-01"
-    endDate: "2026-03-31"
+    position: "Review"
     highlights:
-      - title: "AI Agent Book"
-        website: "https://www.linkedin.com/in/parknayeon/"
-        description: "Technical review and endorsement"
+      - title: "Building AI Agents from Fundamentals to Practice (Hanbit Media)"
+        description: "Beta reader, endorsement"
+        date: "2026-03-01"
 
 
 awards:

@@ -1,5 +1,20 @@
 # jyje-profile
 
+## v1.2.0(2026-12-27)
+
+### Minor Changes
+
+- Publish the site as data for AI: each post as JSON and Markdown, the resume and portfolio as JSON, and a list of all of them in `/data/index.json`. `/llms.txt` now lists every post and data file.
+- Add posts about the talks at DDD Seoul 2026 and Hyundai AutoEver DevTalk 2026, in Korean and English: the preparation, the talk, the day, and what has changed since.
+
+### Patch Changes
+
+- e23ae6c: Shorter work and education in the resume, with one line per organization. The details are in the portfolio.
+- e23ae6c: Separate talks, open source, and reviews in the resume and portfolio, and show Korean labels for current positions.
+- a05e577: Correct the yearly cloud savings of Widearth in the portfolio (150M KRW) and the expiry date in the KCNA post (October 22, 2027).
+- a05e577: Plainer punctuation in the resume and portfolio: a bar between position and company, and commas and colons in place of middle dots and em dashes.
+- da98f64: Plainer writing in the posts and on the home pages, without middle dots, em dashes, and stock phrases.
+
 ## v1.1.3(2026-12-25)
 
 ### Patch Changes

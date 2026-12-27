@@ -21,29 +21,39 @@ Personal portfolio website powered by Jekyll with Hydejack theme.
 - Node.js 26 (LTS; 22.13 or later also works)
 - Bundler
 
-### Setup
+### Run the site locally
 
 ```bash
-# Install Ruby dependencies
+# 1. Get the branch to look at (main, or the branch of a pull request)
+git fetch origin
+git switch docs/ddd-seoul-2026-talk
+
+# 2. Install what the site needs
 bundle install
+npm ci
+(cd assets && npx bower install)   # KaTeX and MathJax, for posts with formulas
 
-# Update dependencies
-bundle update --bundler
+# 3. Build JavaScript, CSS, and the web font
+npm run build
 
-# Install Node.js dependencies
-npm install
-
-# Update Node.js dependencies
-npm update
-
-# Install Bower dependencies (for KaTeX and MathJax)
-cd assets && npx bower install && cd ..
-
-# Start local development server
-bundle exec jekyll serve --force_polling --livereload
+# 4. Start the server
+bundle exec jekyll serve --livereload
 ```
 
-The site will be available at `http://localhost:4000`.
+The site is then at `http://localhost:4000`. Press `Ctrl+C` to stop it.
+
+- Edits to posts and data appear by themselves. After a change to `_js/`, a `.pre.scss` file, or text with new
+  characters, run `npm run build` again. After a change to `_config.yml`, start the server again.
+- Step 3 writes `_sass/**/__inline__` and `__link__` again. If git shows changes there and you did not edit a
+  `.pre.scss` file, undo them with `git restore _sass`.
+- If the files of a page are not seen as changed, add `--force_polling`.
+
+| Page | Address |
+|---|---|
+| Home | `/` and `/en/` |
+| Resume, portfolio | `/ko/resume`, `/ko/portfolio`, and the same in `/en/` |
+| Posts | `/ko/posts`, `/en/posts` |
+| Data for AI | `/llms.txt`, `/data/index.json` ([docs/AI-DATA.md](docs/AI-DATA.md)) |
 
 ## Releases
 

@@ -178,7 +178,8 @@ labels:
   keywords: Keywords
   gpa: GPA
   volunteer: Other Activities
-  present: present
+  present:
+    default: present
 
 projects:
   -
@@ -274,7 +275,7 @@ projects:
         - header: Launch  
           content: Launched and operated a platform with 15 people, 8 developers, and <b>1 infra engineer</b>.
         - header: Low Cost
-          content: Reduced cloud costs by <b>15M KRW (70%)</b> by using hybrid clusters for <b>300+ maps</b>.
+          content: Reduced annual cloud costs by <b>150M KRW (70%)</b> by using hybrid clusters for <b>300+ maps</b>.
         - header: Robust Infra
           content: Achieved <b>96% annual availability and 14-day downtime</b> with hybrid clusters.
     skills:
@@ -480,7 +481,7 @@ education:
   -
     institution: "Pohang University of Science and Technology (POSTECH)"
     website: "https://eee.postech.ac.kr/"
-    area: "Electrical Engineering · Computer Vision & Signal Processing"
+    area: "Electrical Engineering, Computer Vision & Signal Processing"
     studyType: "Master's Degree (Ph.D. Coursework Completed)"
     keywords:
       - Computer Vision
@@ -613,36 +614,38 @@ skills:
 
 volunteer:
   -
+    position: "Talk"
+    highlights:
+      - title: "DDD Seoul 2026"
+        website: "https://dddseoul.kr/speakers/jeayoungjeon"
+        description: "Growing Raspberry Pi Kubernetes with GitHub Copilot and running an AI agent team on it"
+        date: "2026-12-04"
+      - title: "Hyundai AutoEver DevTalk 2026 (internal)"
+        description: "Self-improving AI agents at work, with sensitive-data masking"
+        date: "2026-08-28"
+  -
+    position: "Open Source"
     organization: "GitHub"
-    position: "AIOps Open Source Engineering and Operations"
     website: "https://github.com/jyje"
     startDate: "2024-08-21"
     endDate: {}
     highlights:
       - title: "jyje/hermes-agent-helm"
         website: "https://github.com/jyje/hermes-agent-helm"
-      - title: "jyje/ansible"
-        website: "https://github.com/jyje/ansible"
-      - title: "jyje/claude-docker"
-        website: "https://github.com/jyje/claude-docker"
+        description: "Helm chart for AI agent teams on Kubernetes, with signed releases"
       - title: "jyje/cluster"
         website: "https://github.com/jyje/cluster"
+        description: "About 150 containers on four Raspberry Pis, run with GitOps"
+      - title: "LangChain OpenWiki"
+        website: "https://github.com/langchain-ai/openwiki/pull/42"
+        description: "Added an AI provider (NVIDIA NIM)"
+        date: "2026-07-13"
   -
-    organization: "LangChain OpenWiki"
-    position: "AI Open Source Contribution"
-    website: "https://github.com/langchain-ai/openwiki/releases/tag/0.1.2"
-    startDate: "2026-07-13"
-    endDate: "2026-07-13"
+    position: "Review"
     highlights:
-      - "Contributed to the OpenWiki 0.1.2 release"
-  -
-    organization: "Hanbit N / Hanbit Media"
-    position: "Beta Reader: Building AI Agents from Fundamentals to Practice"
-    website: "https://www.hanbit.co.kr/"
-    startDate: "2026-03-01"
-    endDate: "2026-03-31"
-    highlights:
-      - "Science & Technology · Reviewed and proofread Park Nayeon's IT book; wrote an endorsement"
+      - title: "Building AI Agents from Fundamentals to Practice (Hanbit Media)"
+        description: "Beta reading, proofreading, endorsement"
+        date: "2026-03-01"
 
 
 awards:

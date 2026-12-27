@@ -61,7 +61,8 @@ module Jekyll
         title = item['title'].to_s.strip
         subtitle = item['subtitle'].to_s.strip
         period = item['period'].to_s.strip
-        description = item['description'].to_s.strip
+        # One line of text, or a YAML list for bullets.
+        description = Array(item['description']).map { |d| d.to_s.strip }.reject(&:empty?)
         img = item['img'].to_s.strip
         icon = item['icon'].to_s.strip
 
@@ -85,11 +86,10 @@ module Jekyll
         html << %(<p class="rm-period">#{esc(period)}</p>) unless period.empty?
 
         unless description.empty?
-          parts = description.split(' · ').map(&:strip).reject(&:empty?)
-          if parts.length <= 1
-            html << %(<p class="rm-desc">#{esc(description)}</p>)
+          if description.length == 1
+            html << %(<p class="rm-desc">#{esc(description.first)}</p>)
           else
-            lis = parts.map { |p| "<li>#{esc(p)}</li>" }.join
+            lis = description.map { |p| "<li>#{esc(p)}</li>" }.join
             html << %(<ul class="rm-desc-list">#{lis}</ul>)
           end
         end
