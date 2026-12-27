@@ -7,7 +7,7 @@ tags:
   - hyundai-autoever
   - ai
 description: >
-  In August 2026 I spoke at DevTalk_AROUND 2026, an internal event at Hyundai AutoEver, about connecting Hermes Agent to an LLM wiki and using it safely at work.
+  On August 28, 2026 I spoke at DevTalk_AROUND 2026, an internal event at Hyundai AutoEver, about connecting Hermes Agent, an LLM wiki, and H Chat, and using them safely at work.
 image:
   path: /assets/img/blog/devtalk-2026.jpg
   width: 1600
@@ -23,55 +23,87 @@ comments: true
 {:toc .large-only}
 
 ## Summary
-- **Title**: **A Self-Improving Agent That Raises Productivity at Work** (translated from Korean)
+- **Title**: **A Self-Improving Agent That Raises Productivity at Work: Hermes Agent + LLM Wiki + H Chat** (translated from Korean)
 - **Event**: DevTalk_AROUND 2026 at Hyundai AutoEver, an internal session for sharing AI best practices
-- **Date**: **August 2026**
+- **Date**: **Friday, August 28, 2026**
 - **Role**: **Speaker**
     - **Self-Improving Agent**
-        - Using Hermes Agent, an open-source agent that drew a lot of attention this year, with the company's internal LLM
+        - Connected the open-source Hermes Agent to H Chat, Hyundai AutoEver's AI service for work
     - **Knowledge Base**
-        - An LLM wiki that the agent reads and updates
+        - Kept mail, meeting notes, and project information in an LLM wiki
     - **Safe Use**
-        - Hooks and skills that mask sensitive data before inference
+        - Masking of sensitive data, and user approval for actions that reach the outside
 - **Skills**
     - Hermes Agent
+    - H Chat
     - LLM Wiki
     - Obsidian
+    - Claude Code
+    - Codex
 
 
 # Details
 
-I shared with colleagues what I had learned about AI tools while working on AI projects at the company. The topic was how to connect Hermes Agent to a knowledge base and use it at work. I paid the most attention to using it safely inside the company.
+I shared with colleagues what I had learned about AI tools while working on AI projects at the company. I prepared it for people who had used coding agents but had not yet given an agent their everyday work. This post covers the flow of the talk and leaves out the settings of internal systems.
 
-This was an internal event, so this post covers only what I can share in public. The slides are not available.
+## 1. More Than an Hour of Repetitive Work a Day
 
-## 1. Teach It Like a New Colleague
+I spent more than an hour a day on internal notifications, meeting notes, work logs, and reports. About 30 notifications waited in my inbox each morning, and only three or four of them really mattered.
 
-Hermes Agent keeps what it learns from conversations as memory and skills. That made onboarding more important than installation.
+So I split the work between agents.
 
-1. **Connect**: Set the company's internal LLM as the model provider.
-2. **Interview**: Explain your work and how you do it over several rounds of questions and answers. It is a lot like teaching a new colleague.
-3. **Use**: Start with work notes and tasks you repeat every day.
+- **Claude Code and Codex**: for software development that needs the best performance. They are like professional athletes.
+- **Hermes Agent**: for mail, schedules, meeting notes, and the knowledge base. It is like a close assistant.
 
-If you are new to it, I suggest installing it, doing a short interview, and using it for work notes for about a week. It gradually becomes an assistant that knows you well.
+When something needs to be built, Hermes gathers the meeting notes and work logs into a brief, and Claude Code or Codex implements it from that document. The results and decisions go back into the knowledge base.
 
-## 2. Build Knowledge in an LLM Wiki
+## 2. Connect It to H Chat and Teach It Like a New Assistant
 
-An LLM wiki is a knowledge base where the agent reads source material, such as meeting notes, and keeps it organized. I manage mine with Obsidian. The agent reads the wiki again for the next task, so I repeat myself less.
+First, set H Chat as the model provider for Hermes and make one successful model call. Then let Hermes interview you. It is a lot like explaining your work to a new assistant.
 
-For a team, I think it works best to keep the wiki in Git and have a person approve the agent's changes through merge requests.
+1. Your job and main role
+2. Your current projects
+3. Tasks you repeat often
+4. The tools and systems you use
+5. Work principles to remember
+6. What it must not access or run
+7. The formats you prefer for reports and dashboards
 
-## 3. Mask Sensitive Data Before Inference
+One or two real examples of your work give better results than abstract answers. The answers are kept as memory and instruction files, and a person reviews them for sensitive data and limits.
 
-Work documents contain information that must not leave the company. So I made the agent mask it before anything is sent to the model.
+## 3. Build Knowledge in an LLM Wiki
 
-- **Hooks and skills**: Hermes can improve its own skills. I used that to develop hooks and skills that find patterns of sensitive data and mask them.
-- **Isolated database**: The sensitive values are kept in a separate database. The model receives masked values, and the original values are restored in its answer.
-- **Growing with the wiki**: As the LLM wiki grows, so does the list of what to mask.
+An LLM wiki is a knowledge base where the agent organizes concepts, relations, and decisions when a source arrives. You no longer have to search through mail and meeting notes for every question.
 
-This is not 100% safe. The detection rules need constant work, and the seed that generates the masked values has to be rotated.
+- **Raw**: keeps mail, meeting notes, and documents as they arrived.
+- **Wiki**: holds summaries and judgments, with links to the sources.
+- **Schema**: the rules the agent reads first.
 
-## 4. After the Talk
+People follow links and graphs in Obsidian, and the agent reads the same files in a fixed order. Because I kept meeting notes this way, Hermes once found a decision from a meeting a year earlier that I had forgotten.
+
+## 4. Mask Sensitive Data Before Inference
+
+Work documents contain information that must not leave the company. So names, customers, and keys are replaced with aliases before anything is sent to the model. This is a made-up example from the talk, translated from Korean.
+
+- **Before**: Send the API_KEY to Jeayoung Jeon and summarize the outage at customer A.
+- **After**: Send SECRET_K2 to USER_Q7 and summarize the outage at ORG_M4.
+
+The model understands the context but never sees the real values. They stay in an isolated database and are restored only in an approved local environment. I built these hooks and skills with the help of Hermes, which can improve its own skills.
+
+This is not 100% safe. The detection rules need constant work, and the seed that generates the aliases has to be rotated. That is why these four actions always ask the user for approval.
+
+- Sending mail
+- Changing JIRA or Confluence
+- Deleting files or changing permissions
+- Running external commands
+
+## 5. Start Today With One Read-Only Task
+
+For people who are just starting, I suggested one task that only reads, such as sorting the mail since yesterday afternoon by importance. It helps if you can compare the result with the originals within five minutes. After about a week of correcting its mistakes, it gets closer to an assistant that knows you well.
+
+For teams, I proposed that the agent submit wiki changes as merge requests and that a person check the sources and approve them. Models and agents may change, but a knowledge base with sources and decisions stays as the starting point for the next agent.
+
+## 6. After the Talk
 
 I put a lot of work into the material, and I was grateful for the warm response. I had prepared three demos and could not show the one I had worked on the most, which I regret. If I get another chance, I would like to come back with a better topic.
 
