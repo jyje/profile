@@ -315,6 +315,8 @@ npm run check:pdf
 ### Adding New Posts/Works
 
 #### Blog Posts
+Read `docs/WRITING.md` first: the voice, the order of a recap, what not to write, and the file names.
+
 ```bash
 # Using Jekyll Compose
 bundle exec jekyll post "Post Title"
