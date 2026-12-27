@@ -229,7 +229,7 @@ projects:
       items:
         - header: AI 템플릿 확보
           content: >
-            재사용 가능한 AI 풀스택·지식기반·AIOps 템플릿 PoC, 사내 문서 답변률 80%+
+            재사용 가능한 AI 풀스택/지식기반/AIOps 템플릿 PoC, 사내 문서 답변률 80%+
         - header: AI 기획 방향성
           content: >
             에이전트 상품화, 에이전트 팩토리 추진
@@ -272,9 +272,9 @@ projects:
         - header: 서비스 출시
           content: 15인 총원, 8인 개발, <b>1인 인프라 담당</b>으로 기획과 개발에 참여하여 플랫폼 출시와 운영에 기여
         - header: 고효율 ML
-          content: 하이브리드 인프라로 <b>공간맵 300+개</b> 생성, 클라우드 비용 <b>70%(1.5천만원)</b> 절감
+          content: 하이브리드 인프라로 <b>공간맵 300+개</b> 생성, 연간 클라우드 비용 <b>70%(1.5억원)</b> 절감
         - header: 고가용 인프라
-          content: 하이브리드 클러스터·장애 대응으로 <b>연간 가용성 96%, 다운타임 14일</b> 달성
+          content: 하이브리드 클러스터와 장애 대응으로 <b>연간 가용성 96%, 다운타임 14일</b> 달성
     skills:
       description: 프로젝트 와이더스를 위한 기술 스택
       items:
@@ -313,10 +313,10 @@ projects:
       items:
         - header: 연구환경 개선
           content: >
-            분산 연구 서버를 Kubernetes로 통합해 용량·안정성 확보, PoC로 MLOps 도입 결정
+            분산 연구 서버를 Kubernetes로 통합해 용량과 안정성 확보, PoC로 MLOps 도입 결정
         - header: AI 플랫폼
           content: >
-            Kubeflow·JupyterHub 도입으로 사용자 2명→10명 확대, MLOps 고도화로 기술부채 해소
+            Kubeflow와 JupyterHub 도입으로 사용자 2명→10명 확대, MLOps 고도화로 기술부채 해소
         - header: GPU 활용성 개선
           content: >
             GPU 사용률 <b>3배 증가</b> 및 <b>800건 이상</b>의 AutoML 실험 수행 결과로 상품화 성공
@@ -366,7 +366,7 @@ projects:
             유휴 온프레미스 리소스의 <b>90% 활용</b>, 타부서 프로토타이핑을 위한 멀티클러스터 공급
         - header: DevOps 문화
           content: >
-            클라우드 네이티브 환경·CI/CD 도입과 모니터링 기반 의사결정 지원
+            클라우드 네이티브 환경과 CI/CD 도입, 모니터링 기반 의사결정 지원
     skills:
       description: DevOps 및 하이브리드 클러스터를 위한 기술 스택
       items:
@@ -478,7 +478,7 @@ education:
   -
     institution: "Pohang University of Science and Technology (POSTECH)"
     website: "https://eee.postech.ac.kr/"
-    area: "전기전자공학 · 컴퓨터비전·신호처리"
+    area: "전기전자공학, 컴퓨터비전 및 신호처리"
     studyType: "석사학위(박사수료)"
     keywords:
       - 컴퓨터비전
@@ -642,7 +642,7 @@ volunteer:
     highlights:
       - title: "Nayeon Park"
         website: "https://www.linkedin.com/in/parknayeon/"
-        description: "저자 / 과학기술 IT 도서 리뷰·교정·추천사 작성"
+        description: "저자 / 과학기술 IT 도서 리뷰, 교정, 추천사 작성"
 
 
 awards:

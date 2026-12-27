@@ -3,7 +3,7 @@ layout: resume
 title: Résumé
 permalink: /en/resume
 description: >
-  Résumé of Jeayoung Jeon — AI Platform Engineer specializing in Agentic AI, AIOps, MLOps, and Cloud-Native Kubernetes engineering.
+  Résumé of Jeayoung Jeon, AI Platform Engineer specializing in Agentic AI, AIOps, MLOps, and Cloud-Native Kubernetes engineering.
 hide_description: true
 data_file: resume-en
 show_language_toggle: true

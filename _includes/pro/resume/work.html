@@ -21,7 +21,7 @@
         {% capture position %}<span class="bc resume-card-secondary">{% if work.headerIcon %}<span class="resume-card-emoji no-print" aria-hidden="true">{{ work.headerIcon }}</span> {% endif %}{{ work.position }}</span>{% endcapture %}
         {% capture company_class %}resume-card-title-link resume-card-primary {% if work.endDate.size > 0 %}{% else %}org p-org h-card{% endif %}{% endcapture %}
         {% capture company %}{% include components/link.html title=work.company href=work.website class=company_class span_class="bc" property="sameAs" %}{% endcapture %}
-        {{ position }} <span class="resume-title-separator" aria-hidden="true">·</span> {{ company }}{% if work.role %} <span class="resume-card-role">({{ work.role }})</span>{% endif %}
+        {{ position }} <span class="resume-title-separator" aria-hidden="true">|</span> {{ company }}{% if work.role %} <span class="resume-card-role">({{ work.role }})</span>{% endif %}
       </h3>
     </header>
 
@@ -71,7 +71,7 @@
       <ul class="resume-detail-list resume-work-roles-list">
         {% for role_item in work.roles.items %}
           <li>
-            {% if role_item.header %}<strong class="resume-result-title">{{ role_item.header }}</strong>{% if role_item.content %}<span aria-hidden="true"> — </span>{% endif %}{% endif %}
+            {% if role_item.header %}<strong class="resume-result-title">{{ role_item.header }}</strong>{% if role_item.content %}: {% endif %}{% endif %}
             {% if role_item.content %}{{ role_item.content }}{% endif %}
           </li>
         {% endfor %}

@@ -34,7 +34,7 @@ CKA나 CKAD처럼 실제로 클러스터를 만지는 시험이 아니라, 개�
 
 ![KCNA 자격증](/assets/img/certtifications/8984032a-6f68-4aa6-bd7d-2c786141fc80.png){:.lead width="500" height="100" loading="lazy"}
 
-KCNA 자격증 2025. 2025년 10월 22일 발급. 2028년 10월 22일 만료. 자격증 확인은 [여기](https://www.credly.com/badges/759e92f0-7b3b-4788-8eff-c20ad1e2c645)에서 할 수 있습니다.
+KCNA 자격증 2025. 2025년 10월 22일 발급. 2027년 10월 22일 만료. 자격증 확인은 [여기](https://www.credly.com/badges/759e92f0-7b3b-4788-8eff-c20ad1e2c645)에서 할 수 있습니다.
 {:.figcaption}
 
 2025년 10월 22일에 KCNA 시험을 보고 합격했습니다. 이미 CKA와 CKAD를 취득한 상태였는데, KCNA는 그동안 실무에서 익힌 지식을 이론적으로 정리해볼 수 있는 좋은 기회였습니다.

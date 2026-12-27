@@ -18,7 +18,7 @@
         {% capture position %}<span class="bc resume-card-secondary">{{ vol.position }}</span>{% endcapture %}
         {% capture organization_class %}resume-card-title-link resume-card-primary{% endcapture %}
         {% capture organization %}{% include components/link.html title=vol.organization href=vol.website class=organization_class span_class="bc" %}{% endcapture %}
-        {{ position }} <span class="resume-title-separator" aria-hidden="true">·</span> {{ organization }}
+        {{ position }} <span class="resume-title-separator" aria-hidden="true">|</span> {{ organization }}
       </h3>
     </header>
 
@@ -34,7 +34,8 @@
           <span class="resume-meta-icon icon-checkmark" aria-hidden="true"></span>
           <span class="resume-meta-text">
             {% if highlight.website %}
-              {% include components/link.html title=highlight.title href=highlight.website class="resume-card-title-link" %}{% if highlight.description %}<span aria-hidden="true"> — </span>{{ highlight.description }}{% endif %}
+              {% capture highlight_link %}{% include components/link.html title=highlight.title href=highlight.website class="resume-card-title-link" %}{% endcapture %}
+              {{ highlight_link | strip }}{% if highlight.description %}: {{ highlight.description }}{% endif %}
             {% else %}
               {{ highlight.text | default:highlight }}
             {% endif %}

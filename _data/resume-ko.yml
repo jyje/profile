@@ -35,13 +35,13 @@ basics:
     resume-ko:
       title: 이력서
       abstract: >
-        **도메인 특화 AI 환경을 인프라부터 워크로드까지 연결하는 AI Platform Engineer**입니다. Agentic AI 시스템과 이를 구동하는 Kubernetes·GPU·LLMOps 플랫폼, 안정적인 운영을 위한 AIOps를 함께 설계하며 현재 차량SW 검증 플랫폼의 아키텍처와 개발을 리드합니다.
+        **도메인 특화 AI 환경을 인프라부터 워크로드까지 연결하는 AI Platform Engineer**입니다. Agentic AI 시스템과 이를 구동하는 Kubernetes/GPU/LLMOps 플랫폼, 안정적인 운영을 위한 AIOps를 함께 설계하며 현재 차량SW 검증 플랫폼의 아키텍처와 개발을 리드합니다.
 
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🤖</span> **Agentic AI 시스템:** 에이전트 하네스·워크플로우와 MCP·도메인 도구를 통합하고 평가 환경을 구현할 수 있습니다.
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">☁️</span> **AI 플랫폼 & AIOps:** 하이브리드 Kubernetes, GPU, LLMOps, 관측·운영 자동화를 연결해 도메인 워크로드를 운영할 수 있습니다.
-          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧭</span> **아키텍처·기술 리딩:** 개발 그룹의 테크리드로서 SecOps(취약점·네트워크·인증·AI 가드레일)와 FinOps(토큰·인프라 효율화)를 설계 초기에 반영하고 우선순위에 따라 구현할 수 있습니다.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🤖</span> **Agentic AI 시스템:** 에이전트 하네스, 워크플로우, MCP, 도메인 도구를 통합하고 평가 환경을 구현할 수 있습니다.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">☁️</span> **AI 플랫폼 & AIOps:** 하이브리드 Kubernetes, GPU, LLMOps, 관측, 운영 자동화를 연결해 도메인 워크로드를 운영할 수 있습니다.
+          - <span class="resume-abstract-emoji no-print" aria-hidden="true">🧭</span> **아키텍처 및 기술 리딩:** 개발 그룹의 테크리드로서 SecOps(취약점, 네트워크, 인증, AI 가드레일)와 FinOps(토큰, 인프라 효율화)를 설계 초기에 반영하고 우선순위에 따라 구현할 수 있습니다.
 
-        차량·Computer Vision 연구, MLOps 플랫폼 구축, Agentic AI 개발로 이어진 경력의 상세는 [**포트폴리오**](https://jyje.online/ko/portfolio)에서 확인할 수 있습니다.
+        차량 및 Computer Vision 연구, MLOps 플랫폼 구축, Agentic AI 개발로 이어진 경력의 상세는 [**포트폴리오**](https://jyje.online/ko/portfolio)에서 확인할 수 있습니다.
 
 labels:
   role: 역할
@@ -67,10 +67,10 @@ work:
       items:
         - header: AI/LLM Platform
           content: >
-            사내 툴체인용 Agentic AI 통합·평가 환경의 아키텍처 및 개발 리드
+            사내 툴체인용 Agentic AI 통합 및 평가 환경의 아키텍처 및 개발 리드
         - header: Cloud-Native AI
           content: >
-            Kubernetes 기반 LLMOps·AIOps로 Private LLM 워크로드 환경 구성
+            Kubernetes 기반 LLMOps/AIOps로 Private LLM 워크로드 환경 구성
   -
     company: 맥스트
     headerIcon: "🧑‍🔬"
@@ -82,10 +82,10 @@ work:
       items:
         - header: MLOps
           content: >
-            Kubeflow 연구환경 자체 구축·운영 및 디지털 트윈 상품 출시 지원
+            Kubeflow 연구환경 자체 구축과 운영, 디지털 트윈 상품 출시 지원
         - header: DevOps
           content: >
-            하이브리드 Kubernetes 도입·온보딩 및 개발환경 제공
+            하이브리드 Kubernetes 도입과 온보딩, 개발환경 제공
   # -
   #   company: "POSTECH"  — 연구 경험은 Skills에 표시 (Computer Vision, FPGA, SLAM)
   #   startDate: "2012-03-01"
@@ -111,12 +111,12 @@ projects:
     startDate: "2026-04-01"
     endDate: {}
     roles:
-      description: "플랫폼 아키텍트 · 테크 리드"
+      description: "플랫폼 아키텍트, 테크 리드"
     results:
       items:
         - header: 플랫폼 아키텍처
           content: >
-            Deep Agents 기반 에이전트 통합·도구 실행·평가 구조 설계 및 개발 주도
+            Deep Agents 기반 에이전트 통합, 도구 실행, 평가 구조 설계 및 개발 주도
 
   -
     headerIcon: "🤖"
@@ -130,7 +130,7 @@ projects:
       items:
         - header: 도메인 에이전트
           content: >
-            RAG·MCP 도구를 통합한 AI Assistant 구현 및 사내 툴체인 실행 검증
+            RAG와 MCP 도구를 통합한 AI Assistant 구현 및 사내 툴체인 실행 검증
 
   -
     headerIcon: "🧑‍🔬"
@@ -139,7 +139,7 @@ projects:
     startDate: "2024-01-01"
     endDate: "2024-06-30"
     roles:
-      description: "MLOps 플랫폼 아키텍트 · 테크 리드 [기여도 90%]"
+      description: "MLOps 플랫폼 아키텍트, 테크 리드 [기여도 90%]"
     results:
       items:
         - header: GPU 활용 3배
@@ -153,7 +153,7 @@ education:
   -
     institution: "포항공과대학교 (POSTECH)"
     website: "https://eee.postech.ac.kr/"
-    area: "전기전자공학 · 컴퓨터비전·신호처리"
+    area: "전기전자공학, 컴퓨터비전 및 신호처리"
     headerIcon: "🎓"
     studyType: "석사학위(박사수료)"
     keywords:
@@ -269,14 +269,14 @@ skills:
 volunteer:
   -
     organization: "GitHub"
-    position: "AI 플랫폼·AIOps 오픈소스 프로젝트"
+    position: "AI 플랫폼/AIOps 오픈소스 프로젝트"
     website: "https://github.com/jyje"
     startDate: "2024-08-21"
     endDate: {}
     highlights:
       - title: "jyje/cluster"
         website: "https://github.com/jyje/cluster"
-        description: "Raspberry Pi Kubernetes에서 GitOps·LLMOps·Agentic AI 운영"
+        description: "Raspberry Pi Kubernetes에서 GitOps, LLMOps, Agentic AI 운영"
       - title: "jyje/hermes-agent-helm"
         website: "https://github.com/jyje/hermes-agent-helm"
         description: "Self-hosted AI 에이전트 팀을 위한 Helm chart 개발"
@@ -293,7 +293,7 @@ volunteer:
   #   highlights:
   #     - "OpenWiki 0.1.2 릴리스 기여"
   -
-    organization: "한빛앤·한빛미디어"
+    organization: "한빛앤, 한빛미디어"
     position: "AI 에이전트 개발서 베타리더"
     website: "https://www.linkedin.com/company/hanbit-media-%ED%95%9C%EB%B9%9B%EB%AF%B8%EB%94%94%EC%96%B4/"
     startDate: "2026-03-01"
@@ -301,7 +301,7 @@ volunteer:
     highlights:
       - title: "AI 에이전트 개발서"
         website: "https://www.linkedin.com/in/parknayeon/"
-        description: "기술 리뷰·교정 및 추천사 작성"
+        description: "기술 리뷰, 교정 및 추천사 작성"
 
 
 awards:

@@ -62,7 +62,7 @@ projects:
     startDate: "2026-04-01"
     endDate: {}
     roles:
-      description: "Platform Architect · Tech Lead"
+      description: "Platform Architect, Tech Lead"
     results:
       items:
         - header: Platform Architecture
@@ -91,7 +91,7 @@ projects:
     startDate: "2024-01-01"
     endDate: "2024-06-30"
     roles:
-      description: "MLOps Platform Architect · Tech Lead [90% contribution]"
+      description: "MLOps Platform Architect, Tech Lead [90% contribution]"
     results:
       items:
         - header: 3x GPU Utilization
@@ -153,7 +153,7 @@ education:
   -
     institution: "POSTECH"
     website: "https://eee.postech.ac.kr/"
-    area: "Electrical Engineering · Computer Vision & Signal Processing"
+    area: "Electrical Engineering, Computer Vision & Signal Processing"
     headerIcon: "🎓"
     studyType: "Master's Degree (Ph.D. Coursework Completed)"
     keywords:
@@ -293,8 +293,8 @@ volunteer:
   #   highlights:
   #     - "Contributed to the OpenWiki 0.1.2 release"
   -
-    organization: "Hanbit N · Hanbit Media"
-    position: "AI Agent Development Book · Beta Reader"
+    organization: "Hanbit N, Hanbit Media"
+    position: "Beta Reader, AI Agent Development Book"
     website: "https://www.linkedin.com/company/hanbit-media-%ED%95%9C%EB%B9%9B%EB%AF%B8%EB%94%94%EC%96%B4/"
     startDate: "2026-03-01"
     endDate: "2026-03-31"

@@ -34,7 +34,7 @@ KCNA has no hands-on tasks like CKA or CKAD. It tests concepts and theory, so it
 
 ![KCNA Certification](/assets/img/certtifications/8984032a-6f68-4aa6-bd7d-2c786141fc80.png){:.lead width="500" height="100" loading="lazy"}
 
-My KCNA certification 2025. Issued on October 22, 2025. Expires on October 22, 2028. You can verify my certification [here](https://www.credly.com/badges/759e92f0-7b3b-4788-8eff-c20ad1e2c645).
+My KCNA certification 2025. Issued on October 22, 2025. Expires on October 22, 2027. You can verify my certification [here](https://www.credly.com/badges/759e92f0-7b3b-4788-8eff-c20ad1e2c645).
 {:.figcaption}
 
 I took the KCNA exam on October 22, 2025, and passed. I already had CKA and CKAD, and KCNA was a good chance to organize the theory behind what I had learned in practice.
