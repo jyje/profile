@@ -176,7 +176,12 @@ labels:
   keywords: 키워드
   gpa: GPA
   volunteer: Other Activities
-  present: present
+  present:
+    default: 현재
+    work: 재직 중
+    projects: 진행 중
+    volunteer: 진행 중
+    education: 재학 중
 
 projects:
   -
@@ -611,38 +616,38 @@ skills:
 
 volunteer:
   -
+    position: "Talk"
+    highlights:
+      - title: "DDD Seoul 2026"
+        website: "https://dddseoul.kr/speakers/jeayoungjeon"
+        description: "Raspberry Pi Kubernetes를 GitHub Copilot과 키우고, 그 위에 AI 에이전트 팀 올리기"
+        date: "2026-12-04"
+      - title: "현대오토에버 DevTalk 2026 (사내)"
+        description: "성장형 AI 에이전트의 업무 활용과 민감정보 마스킹"
+        date: "2026-08-01"
+  -
+    position: "Open Source"
     organization: "GitHub"
-    position: "AIOps 오픈소스 구성 및 운영"
     website: "https://github.com/jyje"
     startDate: "2024-08-21"
     endDate: {}
     highlights:
       - title: "jyje/hermes-agent-helm"
         website: "https://github.com/jyje/hermes-agent-helm"
-      - title: "jyje/ansible"
-        website: "https://github.com/jyje/ansible"
-      - title: "jyje/claude-docker"
-        website: "https://github.com/jyje/claude-docker"
+        description: "AI 에이전트 팀을 Kubernetes에 배포하는 Helm 차트, 서명 릴리스 자동화"
       - title: "jyje/cluster"
         website: "https://github.com/jyje/cluster"
+        description: "Raspberry Pi 4대에서 컨테이너 약 150개를 GitOps로 운영"
+      - title: "LangChain OpenWiki"
+        website: "https://github.com/langchain-ai/openwiki/pull/42"
+        description: "AI 프로바이더 기능 추가 (NVIDIA NIM)"
+        date: "2026-07-13"
   -
-    organization: "LangChain OpenWiki"
-    position: "AI 오픈소스 기여"
-    website: "https://github.com/langchain-ai/openwiki/releases/tag/0.1.2"
-    startDate: "2026-07-13"
-    endDate: "2026-07-13"
+    position: "Review"
     highlights:
-      - "OpenWiki 0.1.2 릴리스 기여"
-  -
-    organization: "Hanbit N(한빛앤) / Hanbit Media(한빛미디어)"
-    position: "『만들면서 배우는 AI 에이전트 개발 입문+실전』 베타리더"
-    website: "https://www.linkedin.com/company/hanbit-media-%ED%95%9C%EB%B9%9B%EB%AF%B8%EB%94%94%EC%96%B4/"
-    startDate: "2026-03-01"
-    endDate: "2026-03-31"
-    highlights:
-      - title: "Nayeon Park"
-        website: "https://www.linkedin.com/in/parknayeon/"
-        description: "저자 / 과학기술 IT 도서 리뷰, 교정, 추천사 작성"
+      - title: "『만들면서 배우는 AI 에이전트 개발 입문+실전』 (한빛미디어)"
+        description: "베타리딩, 교정, 추천사"
+        date: "2026-03-01"
 
 
 awards:

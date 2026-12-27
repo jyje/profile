@@ -7,13 +7,13 @@
   </h2>
   </div>
   {% for work in resume.work %}
-  <section class="work-item resume-work-item{% unless work.endDate.size > 0 %} resume-current-item{% endunless %}">
+  <section class="work-item resume-work-item{% unless work.roles.description or work.roles.items.size > 0 or work.results or work.growth %} resume-brief-item{% endunless %}{% unless work.endDate.size > 0 %} resume-current-item{% endunless %}">
     <header class="{% unless forloop.first %}mt2{% endunless %}"
             property="{% if work.endDate.size > 0 %}alumniOf{% else %}worksFor{% endif %}"
             typeof="Organization" >
       {% if work.startDate.size > 0 %}
         <p class="faded">
-          {% include components/from-to.html from=work.startDate to=work.endDate format=from_to_format duration=work.duration %}
+          {% include components/from-to.html section="work" from=work.startDate to=work.endDate format=from_to_format duration=work.duration %}
         </p>
       {% endif %}
       <h3 class="h4 faded resume-card-title">

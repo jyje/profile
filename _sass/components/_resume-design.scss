@@ -9,6 +9,7 @@
 // =============================================================================
 
 #_main:is(.layout-resume, .layout-portfolio, .layout-cv) {
+  --doc-indent: 0.7rem;
   --doc-band: #680c2c;
   --doc-accent: var(--accent-color);
   --doc-line: color-mix(in srgb, var(--accent-color) 24%, transparent);
@@ -302,15 +303,35 @@
     }
   }
 
+  // Details start one step in from the card title.
   .resume-role-row,
   .resume-results,
-  .resume-detail-group {
-    margin-left: 0;
+  .resume-detail-group,
+  .resume-role-row + ul.work {
+    margin-left: var(--doc-indent);
   }
 
   .resume-meta-icon {
     color: var(--doc-accent);
     transform: translateY(0.08em);
+  }
+
+  .resume-volunteer-item > header > .resume-card-title {
+    margin-right: auto !important;
+  }
+
+  .resume-meta-title {
+    color: var(--body-color);
+  }
+
+  // The date of one talk or review, in line with the periods of the cards.
+  .resume-meta-date {
+    flex: none;
+    margin-left: auto;
+    padding-left: 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
   }
 
   .resume-detail-list li::marker {
@@ -355,6 +376,28 @@
   }
 }
 
+// Portfolio: details start one step in from the title too, with the lists under them.
+#_main.layout-portfolio {
+  .resume-role-row,
+  .resume-detail-group,
+  .resume-role-row + ul.work {
+    margin-left: var(--doc-indent);
+  }
+
+  .resume-meta-row:has(> .resume-meta-date) {
+    position: relative;
+    padding-right: 5em;
+  }
+
+  .resume-meta-date {
+    position: absolute;
+    top: 0;
+    right: 0;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+}
+
 // Two columns, each with its own stack of cards.
 @media screen and (min-width: 86em) {
   #_main.layout-resume .columns:not(.contact) {
@@ -395,6 +438,7 @@
 @media print {
   #_main:is(.layout-resume, .layout-portfolio, .layout-cv) {
     // Opaque colours: transparency makes the PDF heavier and slower to print.
+    --doc-indent: 8pt;
     --doc-accent: #680c2c;
     --doc-line: #dcc8cf;
     --doc-hair: #eadfe3;
@@ -587,8 +631,16 @@
       margin: 0 !important;
     }
 
+    .resume-volunteer-item > header > .resume-card-title {
+      margin-right: auto !important;
+    }
+
     .resume-current-item > header > p.faded {
       padding: 1.2pt 5pt !important;
+    }
+
+    .resume-meta-date {
+      font-size: 6.5pt;
     }
 
     .resume-detail-list {

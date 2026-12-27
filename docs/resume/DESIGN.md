@@ -212,6 +212,9 @@ labels:
   area: Field        # Education level-3 label
   keywords: Keywords # Education level-3 label
   gpa: GPA           # kept for other consumers; not rendered as a literal label in Education
+  present:           # shown for an open end date (`endDate: {}`)
+    default: present # used when the section has no label of its own
+    work / projects / volunteer / education: string   # optional
 
 projects:
   - headerIcon: emoji       # optional; web only, omitted in print/PDF
@@ -252,7 +255,11 @@ education:
     startDate / endDate
 ```
 
-Resume and Portfolio Work both use `roles: { description, items }`; Resume omits the
+Resume Work and Education leave out `roles`, `area`, and `keywords`, so that each entry is one line; the
+templates still render them when present. `volunteer` highlights are
+`{ title, website?, description?, date? }`.
+
+Resume and Portfolio Work both can use `roles: { description, items }`; Resume omits the
 description and emphasizes its role-item headers, while Portfolio can include both a
 description and detailed items. `_includes/pro/resume/work.html` retains the older flat
 `role`/`results`/`growth` fields for backward compatibility. Education uses compact
@@ -303,6 +310,11 @@ procedure for how to propose a fix rather than silently truncating text.
 
 ## Changelog
 
+- Reduced Resume `Work` and `Education` to one line per organization (position or degree, organization,
+  period). The details stay in the Portfolio, and the Widearth results moved to `Projects`.
+- Split `Other Activities` into Talk, Open Source, and Review. A highlight can have its own `date`.
+- Indented the icon rows one step from the card title, with `--doc-indent`, in both documents.
+- Made the label for an open end date depend on the section (`labels.present`), for example 재직 중.
 - Moved the last update date from the title line to the lower right corner of the header band.
 - Refactored the template into a header band, one rounded card per section, and icon badges, with all
   tokens in `_resume-design.scss`; added the print-only QR code.

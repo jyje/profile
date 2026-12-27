@@ -13,7 +13,7 @@
             typeof="Organization" >
       {% if project.startDate.size > 0 %}
         <p class="faded">
-          {% include components/from-to.html from=project.startDate to=project.endDate format=from_to_format duration=project.duration %}
+          {% include components/from-to.html section="projects" from=project.startDate to=project.endDate format=from_to_format duration=project.duration %}
         </p>
       {% endif %}
       <h3 class="h4 faded resume-card-title">
