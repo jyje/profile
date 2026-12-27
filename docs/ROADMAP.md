@@ -2,6 +2,13 @@
 
 Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.changeset](../.changeset).
 
+## v1.1.4
+
+| # | Step | Done when | Status |
+|---|---|---|---|
+| 1 | Plainer writing | No middle dots or em dashes in the posts, home pages, resume, and portfolio, and no stock phrases in the posts | Done |
+| 2 | Correct two facts | The Widearth savings and the KCNA expiry date are the same everywhere | Done |
+
 ## v1.1.3
 
 | # | Step | Done when | Status |

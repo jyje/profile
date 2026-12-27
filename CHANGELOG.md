@@ -1,5 +1,13 @@
 # jyje-profile
 
+## v1.1.4(2026-12-27)
+
+### Patch Changes
+
+- a05e577: Correct the yearly cloud savings of Widearth in the portfolio (150M KRW) and the expiry date in the KCNA post (October 22, 2027).
+- a05e577: Plainer punctuation in the resume and portfolio: a bar between position and company, and commas and colons in place of middle dots and em dashes.
+- da98f64: Plainer writing in the posts and on the home pages, without middle dots, em dashes, and stock phrases.
+
 ## v1.1.3(2026-12-25)
 
 ### Patch Changes
