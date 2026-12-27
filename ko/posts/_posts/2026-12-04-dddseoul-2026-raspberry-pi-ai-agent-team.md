@@ -11,13 +11,13 @@ tags:
 description: >
   2026년 12월 DDD Seoul 2026에서 첫 컨퍼런스 발표를 한 경험을 돌아보며 준비 과정과 발표 내용, 아쉬웠던 점과 그 이후를 정리합니다.
 image:
-  path: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
+  path: /assets/img/blog/dddseoul-2026-hermes-agent-team.jpg
   width: 1600
   height: 900
   srcset:
-    1600w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
-    800w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,5x.jpg
-    400w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,25x.jpg
+    1600w: /assets/img/blog/dddseoul-2026-hermes-agent-team.jpg
+    800w: /assets/img/blog/dddseoul-2026-hermes-agent-team@0,5x.jpg
+    400w: /assets/img/blog/dddseoul-2026-hermes-agent-team@0,25x.jpg
 comments: true
 ---
 
