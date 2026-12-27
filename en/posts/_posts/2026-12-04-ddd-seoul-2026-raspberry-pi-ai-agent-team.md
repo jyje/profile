@@ -1,7 +1,7 @@
 ---
 layout: post
 categories: posts
-title: "DDD Seoul 2026 Talk: An AI Agent Team on a Raspberry Pi Kubernetes Cluster"
+title: "Looking Back on DDD Seoul 2026: An AI Agent Team on Raspberry Pi Kubernetes"
 tags:
   - achievements
   - raspberrypi
@@ -9,7 +9,7 @@ tags:
   - ai
   - devops
 description: >
-  On December 4, 2026, I gave my first conference session at DDD Seoul 2026 about a hobby Raspberry Pi Kubernetes cluster and the AI agent team that runs on it.
+  My first conference talk was about a Raspberry Pi cluster I built as a hobby and the AI agent team on it. How I got ready for DDD Seoul 2026 in December 2026, what I said, how the day went, and what has changed since.
 image:
   path: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright.jpg
   width: 1600
@@ -24,115 +24,58 @@ comments: true
 * toc
 {:toc .large-only}
 
-## Summary
-- **Title**: **Growing a Raspberry Pi Kubernetes Cluster with GitHub Copilot, and Putting an AI Agent Team on Top** (translated from the Korean session title)
-- **Event**: [DDD Seoul 2026](https://dddseoul.kr) ([speaker page](https://dddseoul.kr/speakers/jeayoungjeon), in Korean)
-- **Date**: **Friday, December 4, 2026, 17:10 - 17:50**, last session of Track A
-- **Venue**: Microsoft Korea, 13th floor (Gwanghwamun, Seoul)
-- **Role**: **Session speaker (my first conference talk)**
-    - **Homelab Infrastructure**
-        - A four-node Raspberry Pi cluster, GitOps with Argo CD, and GitHub Actions runners for ARM64 builds
-    - **AI Agent Team**
-        - A lead, an infrastructure admin, a researcher, and a critic built on Hermes Agent, collaborating in Discord
-    - **Open Source**
-        - Introduced [hermes-agent-helm](https://github.com/jyje/hermes-agent-helm), a Helm chart for deploying agent teams, for the first time at a conference
-- **Results: Turning a hobby project into a talk and an open-source project**
-    - **Talk**
-        - A 40-minute session, Q&A included, from homelab setup to running an agent team and applying it at work
-    - **Open Source**
-        - hermes-agent-helm had about 20 GitHub stars at the time of the talk
-- **Skills**
-    - Raspberry Pi
-    - Kubernetes
-    - Argo CD
-    - GitHub Actions Runner Controller
-    - Helm
-    - Hermes Agent
-    - GitHub Copilot
-    - Discord
+Late in the afternoon of Friday, December 4, 2026, I gave my first conference talk, on the 13th floor of Microsoft Korea in Gwanghwamun. It was the last session of Track A at [DDD Seoul 2026](https://dddseoul.kr), titled **Raspberry Pi Kubernetes raised with GitHub Copilot, and an AI agent team on top of it** (translated from Korean). This is the story from November, when I was reworking the proposal, to today, three weeks after the talk.
 
+## Getting ready: an agent team that had names first
 
-# Details
+My first proposal held six stories. I wanted to cover GitOps, moving to the cloud, GitHub Copilot, CI/CD runners, a live demo, and an agent team. When I read it again in early November, I narrowed it down to what I could actually show on the day. Moving to the cloud became a short story near the end, and the cluster I work on at home every day and the agent team moved to the center.
 
-I talked about growing a hobby Raspberry Pi into a personal cluster that also helps with my work, and what I learned running an AI agent team on top of it. I wanted to leave the audience with one message: start small with AI and expand one step at a time, and it pays off.
+At that point the agent team was a plan that I had to build and prove before the talk. I started with the names. Henry would lead, and Hana would look after the cluster. Victoria and Louis, first imagined as assistants for daily life and career, became the critic and the researcher as I built and used them over the next month.
 
-![The Raspberry Pi cluster rack shown in the talk](/assets/img/blog/ddd-seoul-2026-rack-collage.jpg){:.lead width="800" loading="lazy"}
-The Raspberry Pi cluster rack shown in the talk
+I also collected the introductions of the other speakers and checked where our topics overlapped. Then I decided not to add any words that dressed me up, and to put the effort into the content itself.
+
+## The talk: a cluster that began with a gift
+
+It started with a Raspberry Pi, a gift from a former colleague. I bought more one at a time until four of them sat in a small rack on my desk, and about 150 containers now run in it. A board that cost about 100,000 won then costs three or four times as much now, so I might hesitate if I had to start again.
+
+![The Raspberry Pi cluster rack from the talk](/assets/img/blog/ddd-seoul-2026-rack-collage.jpg){:.lead width="800" loading="lazy"}
+The Raspberry Pi cluster rack from the talk. I took the photos while cleaning off the dust.
 {:.figcaption}
 
-## 1. The Raspberry Pi Cluster and GitOps
+Installing everything again each time I took the rack apart was tedious, so I moved all the settings into one [public repository](https://github.com/jyje/cluster). Argo CD watches it and deploys the rest. I left the first drafts of the YAML and Helm charts to GitHub Copilot, and concentrated on deciding the structure. A tight rack heats up quickly, so it also needed a fan. I wrote [pifanctl](https://github.com/jyje/pifanctl), which drives the fan by the hottest board, and that in turn had to be built on a Raspberry Pi. So I put GitHub Actions runners on the cluster too. It became a cluster that builds the programs it runs.
 
-It started as a gift from a former colleague and has grown to four nodes (two Raspberry Pi 4 and two Raspberry Pi 5). The configuration is public in [jyje/cluster](https://github.com/jyje/cluster).
+The agent team sits on top of that. When I ask for something in Discord, Henry takes it, hands work to one member at a time, and answers with the results. Hana looks over the cluster with read-only access, and proposes any change as a pull request. Louis finds sources. Victoria reads with a skeptical eye, on a model from a different family, and points out what is missing. You do not need four from the start. I began with one, and split off a role whenever a pattern appeared.
 
-- **Bootstrap**: I used to reinstall with scripts every time I reassembled the cluster. I replaced that with a bootstrap step and a Git repository. Secrets are encrypted with a cluster key before they go into the repository.
-- **GitOps**: An Argo CD root app detects the other apps and deploys them, so one person can manage the whole thing.
-- **Cooling**: One big fan in the middle is controlled by the temperature of the hottest node, using [pifanctl](https://github.com/jyje/pifanctl), which I wrote.
-- **ARM64 builds**: I solved them by running GitHub Actions runners (ARC) inside the cluster. There are zero runners normally, and they scale up when needed.
-- **Sharing work with GitHub Copilot**: Copilot drafts YAML and Helm charts and handles repetitive expansion. I focus on decisions, such as how environments are layered. I put in the initial setup by hand.
+Setting up a team by hand was tedious as well. The result is [hermes-agent-helm](https://github.com/jyje/hermes-agent-helm), an open source Helm chart that deploys a whole team. It started from a chart by [Sigrid Jin](https://www.linkedin.com/in/sigridjineth/), who gladly agreed to both the development and the promotion. I had never announced it, even as it gathered about twenty stars, so this talk was its first introduction.
 
-I first received cluster check-up reports through GitHub Actions. It started to feel like an abuse of CI, and the reports lacked insight, so an agent teammate now analyzes the cluster instead.
+I talked about failures too. The first two agents I made kept replying to each other until the tokens ran out. I added a hook, so that the code stops them.
 
-## 2. The AI Agent Team
+What I most wanted to say came near the end. What you practice at home can go to work with you. I showed this repository at my company, proposed building things the same way, and we started on it. Settings that someone changed quietly are gone, I can see what changed while I was on vacation, and colleagues catch my mistakes. A hobby became evidence that helped me argue for decisions.
 
-In the age of AI, personal effort, judgment, and even writing code all cost something. So I delegate or automate whatever I can.
+## The day: a cluster in trouble since morning
 
-- **Start with one**: You do not need a team or a big system from the start. Start with one agent, and split roles once you see patterns in the work. I prefer a single leader: the first agent stays the leader, and I peel teammates off one at a time.
-- **Why Hermes Agent**: It was the newest option when I chose it, around June 2026, and I needed a gateway to reach it from outside my home. It is open source, so I can customize it, and it works with cheap or free model providers. I picked Discord as the channel.
-- **How it runs**: The agent prototypes, skills, and team roster are managed with a Helm chart and GitOps. Inference comes from external providers such as GitHub Copilot and OpenAI Codex.
-- **Permissions by role**: I set permissions before I picked models. Hana, for example, only reads the state of the cluster and proposes infrastructure changes as pull requests instead of applying them.
+I was still working on the cluster on the morning of the talk. At 9:42 I paused Airflow, Argo Workflows, and Open WebUI to make room, and around noon I reserved memory for Prometheus. I also gave Hana kubectl that morning. The commit times in the public repository still show how rushed I was.
 
-| Name | Role | What they do |
-|---|---|---|
-| Henry | Lead | Splits requests, delegates to one member at a time, and gathers the results |
-| Hana | Infrastructure admin | Checks the state of the Raspberry Pis and Kubernetes, and reviews code |
-| Louis | Researcher | Finds and organizes information |
-| Victoria | Critic | Points out risks and alternatives from a different angle |
+The cluster acted up anyway, as if it knew what day it was. In the end I gave up the live demo and showed screenshots of a Discord conversation from a day when everything worked. I told the audience so from the stage.
 
-Each member has a personal workspace and shares a common knowledge base that only the lead can edit. Using a model from a different family for the critic helped.
+It was the last session of a long day. I began by thanking people for staying, lucky draw or not. Then I asked who runs their own infrastructure or agents at home, and more hands went up than I expected. I was very nervous about my first talk, and those hands were a welcome sight.
 
-## 3. Open Source: hermes-agent-helm
+Two people asked questions. One asked whether the leader keeps waiting for its members to answer. It does not: it hands over the work, forgets about it, and gets a report later. The other asked whether I host the models myself. I tried Gemma on the Raspberry Pi early on, but it was too slow, and the agents did not hand work over well enough, so I use external models for now. That person already had my repository open, and I could say that the whole setup is public there.
 
-Setting everything up by hand was tedious and the system prompts are huge, so I built a chart that deploys a whole team. It is based on the Hermes Agent Helm chart that [Sigrid Jin (Jin Hyung Park)](https://www.linkedin.com/in/sigridjineth/) built first, and they kindly allowed me to develop and promote it.
+## Looking back on the preparation
 
-- It builds a resource-efficient team with just a Helm chart, no Operator needed.
-- I kept the upstream Hermes skills as they are and only added a skill for collaboration between agents. By default, Hermes runs several personas in one process, and I wanted a team made of separate containers.
+I divided the time badly. A talk planned for 30 minutes took about 36, which left a little over four for questions. The agent team part at the front ran long, and I hurried through the later part, the one I most wanted to share. Next time that part goes first.
 
-This talk was the first time I promoted the chart publicly.
+I will change how I prepare demos as well. A recording of a successful run will be the default, and a live demo will be a bonus when it works. I had learned this at DevTalk, where I could not show one of my demos, and learned it once more three months later.
 
-## 4. Lessons Learned
+Some people told me they wanted to go home and try it right away, and some said they could feel that I enjoyed it. It was a first talk with much to improve, and I was very happy on the way home. Thank you to the DDD Seoul organizers and sponsors, and to everyone who stayed to the end.
 
-- **Infinite loop**: Two agents replied to each other until they ran out of tokens. I fixed it by controlling the behavior in code with hooks.
-- **Resource allocation**: About 150 containers run on low-spec hardware. Most have no limits, and I only capped the ones that use a lot of resources.
-- **Exposure**: The public address gets a steady stream of sign-up and login attempts, so access control needed attention.
+## Since then: this time, agents that were too quiet
 
-## 5. From Hobby to Work
+The infinite loop got a sequel within three weeks. Hermes v1.0.0, which I added to the chart four days after the talk, has a guard that stops bots from replying to each other forever. I was glad to see it, but it was too strict for my team. Members ignored every handoff after the first one. On December 26 I [adjusted the limits for teams](https://github.com/jyje/hermes-agent-helm/pull/548). The first time I fixed agents that talked too much, and this time agents that were too quiet.
 
-The ingress, storage, and node-selection patterns I verified in the homelab are designed to move easily to commercial clouds such as AKS or to a private cloud inside a company. I showed this repository at work, proposed building the same way there, and started the actual work.
+The chart was at 1.30.0 the day before the talk and reached 1.37.2 on December 27. I have set up Henry so that I can reach it from a phone app too. The cluster that troubled me on the day now backs up its databases outside, and I tested that the backups really restore.
 
-I summarized the practical benefits of GitOps in three points. There are no secret changes, it is easy to track what changed, and people can review each other's changes. It also gave me solid grounds to persuade people of a decision as an architect. If cloud cost is a concern, I suggested trying it on a mini PC.
+The next goal is to make the agent team more stable. If I get the chance, I would like to buy a GPU and run a team on a private LLM. I hope to bring that story to DDD Seoul 2027.
 
-## 6. Q&A
-
-- **Does the lead keep waiting for the members' replies?** No. It hands the task off asynchronously and goes back to waiting. Members read the lead's knowledge base and report when they finish.
-- **Is inference done with frontier models or self-hosted?** All external providers for now. I tried running Gemma on a Raspberry Pi early on, but the handoff quality of the team was low and it was too slow.
-- **Is the whole system public?** Yes, as YAML in [jyje/cluster](https://github.com/jyje/cluster).
-- **Can the sandbox also be built as infrastructure?** Yes, by applying security policies in the chart. I have not considered microVMs yet.
-
-## 7. After the Talk
-
-Since it was my first talk, there were many things I could have prepared and delivered better, and I was very nervous. Still, people asked a lot of questions and told me they enjoyed it, and I was happy all the way home.
-
-- **Attendee comments**: Some said they wanted to try this as soon as they got home, and some said they could tell I was enjoying it.
-- **What I would change**: A problem with the cluster on the day meant I used a captured Discord conversation from an earlier successful run instead of a live demo. The agent-team part ran long, so Q&A shrank to about four minutes. Next time I will make a successful recording the default and plan the timing again.
-- **Thanks**: Thank you to the DDD Seoul organizers and sponsors for the opportunity, and to everyone who cheered me on.
-
-Next, I plan to make the agent team more stable and, if I get the chance, build a private LLM team on GPUs. I will keep going with side projects, and I would like to try again at DDD Seoul 2027 with better content.
-
-## Links
-
-- [Hyundai AutoEver DevTalk 2026 talk: A Self-Improving Agent at Work](/en/posts/hae-devtalk-2026-self-improving-agent-at-work)
-- [Speaker page (DDD Seoul 2026)](https://dddseoul.kr/speakers/jeayoungjeon)
-- [LinkedIn post](https://www.linkedin.com/posts/jyje_dddseoul-dddseoul2026-microsoft-ugcPost-7535058964015665152-pxPG) (in Korean)
-- [jyje/cluster](https://github.com/jyje/cluster), [jyje/hermes-agent-helm](https://github.com/jyje/hermes-agent-helm), [jyje/pifanctl](https://github.com/jyje/pifanctl)
-
-I will add links to the slides and the recording here once they are ready to share.
+If you want to build something similar, I suggest starting small. I started with one board that was a gift. The agent story I shared inside the company before this one is in [my DevTalk 2026 post](/en/posts/hae-devtalk-2026-self-improving-agent-at-work), and there is more about the talk on [the speaker page](https://dddseoul.kr/speakers/jeayoungjeon) and [LinkedIn](https://www.linkedin.com/posts/jyje_dddseoul-dddseoul2026-microsoft-ugcPost-7535058964015665152-pxPG). I will add links to the slides and the video here when they are ready to share.

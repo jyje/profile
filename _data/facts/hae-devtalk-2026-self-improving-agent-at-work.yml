@@ -1,0 +1,54 @@
+# Facts behind the post with the same slug, for the JSON next to it.
+# A value with only the keys `ko` and `en` is a translation: each page gets its own language.
+# See docs/AI-DATA.md. No survey scores, and nothing that the post itself could not say.
+kind: talk
+title:
+  ko: "업무 생산성을 높이는 성장형 에이전트 사례: Hermes Agent + LLM Wiki + H Chat"
+  en: "A self-improving agent that raises productivity at work: Hermes Agent + LLM Wiki + H Chat"
+event:
+  name: "DevTalk_AROUND 2026"
+  organizer: { ko: "현대오토에버", en: "Hyundai AutoEver" }
+  session: { ko: "사내 AX BP 공유회", en: "AX BP sharing session (internal)" }
+  type: internal
+date: "2026-08-28"
+role: speaker
+talk_language: ko
+planned_minutes: { talk: 20, questions: 20 }
+audience:
+  ko: "코딩 에이전트는 써 봤지만 일상 업무까지 맡겨 본 적은 없는 동료"
+  en: "Colleagues who have used a coding agent, but never for everyday work"
+technologies: [Hermes Agent, H Chat, LLM Wiki, Obsidian, Claude Code, Codex]
+preparation:
+  - date: "2026-08-20"
+    note: { ko: "Hermes Agent에 첫 원고를 부탁하며 시작", en: "Started by asking Hermes Agent for a first draft" }
+  - note: { ko: "문서, 대본, 슬라이드 순서로 작성", en: "Wrote the document first, then the script, then the slides" }
+  - note: { ko: "AI가 파트마다 질문하고 발표자가 답하는 인터뷰로 대본을 수정", en: "Revised the script through interviews: the AI asked, the speaker answered" }
+  - note: { ko: "부록 포함 100장이 넘는 슬라이드에서 본문을 40장 정도로 축소", en: "Cut the main part to about 40 slides, from more than 100 with the appendix" }
+topics:
+  - name: { ko: "반복 업무", en: "Repetitive work" }
+    point: { ko: "매일 한 시간 이상. 아침 알림 30통 중 꼭 볼 메일은 서너 통", en: "More than an hour a day. Of about 30 morning notifications, three or four matter" }
+  - name: { ko: "역할 나누기", en: "Splitting roles" }
+    point: { ko: "Claude Code와 Codex는 개발, Hermes Agent는 메일과 회의록, 지식기반 관리", en: "Claude Code and Codex for development; Hermes Agent for mail, meeting notes, and the knowledge base" }
+  - name: { ko: "온보딩 인터뷰", en: "Onboarding interview" }
+    point: { ko: "에이전트가 역할, 프로젝트, 반복 업무, 원칙, 금지 범위를 묻고 답을 메모리로 저장", en: "The agent asks about the role, projects, repeated work, principles, and limits, and keeps the answers as memory" }
+  - name: { ko: "LLM 위키", en: "LLM wiki" }
+    point: { ko: "원문을 보존하고, 그 위에 요약과 결정을 출처와 함께 정리", en: "Keep the originals, and write summaries and decisions on top of them with sources" }
+  - name: { ko: "민감정보 마스킹", en: "Masking sensitive data" }
+    point: { ko: "모델에 보내기 전에 별칭으로 바꾸고, 승인된 로컬 환경에서만 복원. 100% 안전하지는 않음", en: "Replace values with aliases before the model sees them, and restore them only in an approved local environment. Not 100% safe" }
+  - name: { ko: "사람의 승인", en: "Human approval" }
+    point: { ko: "메일 발송, JIRA와 Confluence 변경, 파일 삭제와 권한 변경, 외부 명령 실행", en: "Sending mail, changing JIRA and Confluence, deleting files or changing permissions, running external commands" }
+demos: { prepared: 3, not_shown: 1 }
+advice:
+  ko: "읽기 전용 업무 하나로 시작하고, 일주일쯤 틀린 부분을 고치며 쓴다"
+  en: "Start with one read-only task, and correct it for about a week"
+lessons:
+  - { ko: "대본을 먼저 쓰면 슬라이드를 덜어낼 기준이 생긴다", en: "A script written first is the yardstick for cutting slides" }
+  - { ko: "꼭 보여 줄 데모 하나를 먼저 정하고 나머지를 배치한다", en: "Choose the one demo that must be shown, then arrange the rest" }
+since_then:
+  - date: "2026-12-04"
+    change: { ko: "에이전트 팀을 주제로 DDD Seoul 2026에서 첫 외부 컨퍼런스 발표", en: "First conference talk outside the company, at DDD Seoul 2026, about an agent team" }
+  - date: "2026-12-27"
+    change: { ko: "이 블로그의 모든 글을 JSON과 Markdown으로도 공개", en: "Every post of this blog is also published as JSON and Markdown" }
+links:
+  linkedin: "https://lnkd.in/p/gATazebH"
+  hermes_agent: "https://github.com/NousResearch/hermes-agent"
