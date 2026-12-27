@@ -65,7 +65,7 @@ advice:
   ko: "작게 시작해서, 일의 패턴이 보이면 역할을 나눈다"
   en: "Start small, and split roles when a pattern appears"
 lessons:
-  - { ko: "가장 하고 싶은 말을 앞에 둔다", en: "Put the most important part first" }
+  - { ko: "시간 배분을 더 연습한다", en: "Practice the timing more" }
   - { ko: "성공한 녹화를 기본으로 두고 라이브 데모는 덤으로 생각한다", en: "Make a recording of a successful run the default, and a live demo the bonus" }
 since_then:
   - date: "2026-12-18"

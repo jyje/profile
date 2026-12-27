@@ -7,7 +7,7 @@ tags:
   - hyundai-autoever
   - ai
 description: >
-  I prepared a talk about an agent together with that agent. How I got ready for DevTalk_AROUND 2026 at Hyundai AutoEver in August 2026, what I said, how the day went, and what has changed since.
+  Looking back on my talk at DevTalk_AROUND 2026 at Hyundai AutoEver in August 2026: how I prepared, what I shared, what I could have done better, and what came after.
 image:
   path: /assets/img/blog/hae-devtalk-2026.jpg
   width: 1600
@@ -22,48 +22,75 @@ comments: true
 * toc
 {:toc .large-only}
 
-On August 28, 2026, I spoke at the AX BP sharing session of DevTalk_AROUND 2026, an internal event at Hyundai AutoEver. The title was **A self-improving agent that raises productivity at work: Hermes Agent + LLM Wiki + H Chat** (translated from Korean). It was a case talk: how to use Hermes Agent well, plus how to use it inside the company. I had one kind of listener in mind: a colleague who has used a coding agent, but has never handed it everyday work such as mail and meeting notes. This is the story from my first note to today, four months later.
+Hello. On August 28, 2026, I had the chance to speak at the AX BP sharing session of **DevTalk_AROUND 2026**, an internal event at Hyundai AutoEver. I'd like to look back on it in my own way, from the preparation to what came after.
 
-## Getting ready: writing an agent talk with an agent
+```card
+---
+- title: Talk
+  icon: icon-bubbles
+  description: |
+    A self-improving agent that raises productivity at work
 
-I wrote the first note on August 20, eight days before the talk. It was addressed to Hermes Agent. "I need to make material that introduces how to install and use Hermes Agent in our company environment." In other words, I began by asking Hermes to draft a talk about Hermes.
+    (Hermes Agent + LLM Wiki + H Chat)
+- title: Preparation
+  icon: icon-edit
+  description: |
+    Eight days from August 20, 2026
 
-The text came first and the slides later. I wrote down everything I wanted to say as a document, then a script for six parts, and only then went back to the slides. The talk was 20 minutes, with another 20 for questions. Even at 30 seconds a slide, that is 40 slides at most. So I decided to collect everything first and cut later. With the appendix the deck grew past 100 slides, and the main part came down to about 40.
+    (Script written through interviews with AI)
+---
+```
 
-What helped most was being interviewed. The AI asked me questions for each part, and I revised the script with my answers. Why did I need this tool? What was the first job I gave it? If the audience does only one thing the next day, what should it be? When a draft contained a sentence that only posed an abstract question, I asked for it to be removed. Such lines sound good and leave the listener with nothing.
+This talk introduced a case: how to use Hermes Agent well, plus how to use it inside the company. I prepared it for colleagues who had used a coding agent but had never given it everyday work such as mail and meeting notes.
 
-A live demo can always fail, so I also prepared screenshots and recordings. One thing still did not go to plan, and I will come to that.
+## 1. Preparation: A Script Written with an Agent
 
-## The talk: training a new assistant
+I started on August 20, eight days before the talk. Since the talk was about Hermes Agent, I asked Hermes Agent for the first draft too. I put everything I wanted to say into a document first, wrote a script in six parts, and then moved it to slides.
 
-The story started with my mornings. When I get to work, about 30 notifications are waiting in my mailbox, and three or four of them matter. Add meeting notes, work logs, and reports, and repetitive work took more than an hour every day. Newsletters piled up until they were deleted two months later.
+With 20 minutes for the talk and 20 for questions, time was shorter than I thought. Even at 30 seconds a slide, 40 slides is the limit. So I decided to collect enough material first and trim it later. I made more than 100 slides with the appendix, and cut the main part down to about 40. The details moved to the appendix.
 
-To give this work to Claude Code or Codex, which I use for development, I would have had to build each function myself. So I split the roles. In the talk I compared those two to professional athletes, and Hermes Agent to a personal assistant. The assistant gathers meeting notes and work logs into a brief, the athlete takes it and builds, and the results and decisions go back into the knowledge base.
+To put my own experience into the script, I also did **interviews with AI**. The AI asked questions for each part, I answered, and we revised the script with my answers. It helped me sort out, one by one, why I needed this tool, what I first asked it to do, and what the audience should try if they do only one thing the next day. A live demo can fail, so I prepared screenshots and recordings as well.
 
-Bringing in an assistant is much like working with a new colleague. First I connected H Chat, the AI service we use at work, as the model. Then I let Hermes interview me. It asks about my role, my current projects, the work I repeat, the principles to keep, and the things it must not touch. One or two real examples make the result far more accurate. My answers stay as memory and working instructions, and a person reads them once more to take out anything sensitive.
+## 2. The Talk: A Self-Improving Agent at Work
 
-What it learns goes into an LLM wiki. Mail and meeting notes stay as they arrived, and the agent keeps summaries and decisions on top of them, with their sources. Once I asked about a topic that felt familiar, and Hermes brought back a decision from a meeting a year earlier. I had forgotten it. It does not find something every time, but that moment is why I kept using Hermes.
+### 2.1. Work That Repeats Every Day
 
-To use an agent at work, it has to be safe. Work documents contain information that must not leave the company, so I showed a way to replace names, customers, and keys with aliases before anything reaches the model. The model receives a sentence like "Send SECRET_K2 to USER_Q7 and summarize the outage at ORG_M4." It understands how the parts relate, but not the real values. Those stay in an isolated database and are restored only in an approved local environment. This is not 100% safe either. The detection rules need constant care, and sending mail, changing JIRA, deleting files, and running external commands always need a person's approval.
+I was spending more than an hour every day on repetitive work. When I arrive in the morning, about 30 notifications are waiting in my mailbox, and only three or four of them really matter. There are meeting notes to write, work logs to keep, and reports to make. Some newsletters piled up until they disappeared two months later.
 
-I closed by suggesting just one thing to try the next day. A single read-only task is enough, such as sorting the mail since yesterday afternoon by importance. You can check the result against the originals in five minutes, and after a week of corrections you have an assistant that knows you fairly well.
+Claude Code and Codex can do this work too, but building each function I need also costs time and money. So I ended up splitting the roles. Claude Code and Codex take software development, and Hermes Agent takes mail, meeting notes, and the knowledge base. In the talk, I compared them to professional athletes and a personal assistant.
 
-## The day: the demo I could not show
+### 2.2. Teaching a New Assistant
 
-I had prepared three demos, and I could not show the one I had worked on the most. I still regret it.
+First, I connected H Chat, which we can use inside the company, to Hermes Agent. Then I let Hermes interview me. I told it about my role, my current projects, the work I repeat often, the principles to follow, and what it must not do. It is similar to explaining the job to a new employee. Giving real examples makes it more accurate.
 
-Even so, the audience responded warmly to material I had prepared with care. That day I wrote on [LinkedIn](https://lnkd.in/p/gATazebH) that, given another chance, I would like to share insights on an even better topic. Thank you again to the leaders and the team who supported me, and to the colleagues who cheered me on.
+What it learns goes into a knowledge base called an **LLM wiki**. The original mail and meeting notes stay as they are, and the agent organizes summaries and decisions with their sources. Once, when I asked about a similar topic, Hermes found a decision from a meeting a year earlier that I had forgotten. It doesn't always find things, but this experience is why I kept using Hermes.
 
-## Looking back on the preparation
+### 2.3. Using It Safely
 
-Writing the text first was a good choice. When I had to decide what to keep out of more than 100 slides, the script was the yardstick. I would also use the interview again. It is the same method I recommended for training an agent, applied to preparing a talk, and my own experience came out much more easily than in front of an empty page.
+Work documents contain information that must not leave the company. So I introduced a way to replace names, customers, and API keys with aliases before anything is sent to the model. The model receives a sentence like "Send SECRET_K2 to USER_Q7 and summarize the outage at ORG_M4." It can understand the context but cannot know the real values. Those stay in an isolated database and are restored only in an approved local environment.
 
-The regret came from wanting too much. Fitting six parts into 20 minutes sent many stories to the appendix. Next time I will choose the one demo I most want to show, and arrange the rest around it.
+Of course, this is not 100% safe. The detection rules need constant improvement, and a person must approve anything hard to undo, such as sending mail, deleting files, or running external commands.
 
-## Since then: from a method to an example
+For those just starting, I recommended one read-only task. Sorting the mail since yesterday afternoon by importance is enough. If you keep correcting it for about a week, you'll have an assistant that knows you well.
 
-The talk ended as the introduction of a case, and a few colleagues came to me with questions afterwards. The case did not become a company system. I still use Hermes for my own work in the way I described.
+## 3. The Day of the Talk: Gratitude and Regret
 
-"Another chance" came sooner than I expected. On December 4, three months later, I stood on a conference stage outside the company for the first time, at [DDD Seoul 2026](/en/posts/ddd-seoul-2026-raspberry-pi-ai-agent-team). DevTalk was about how to use Hermes Agent well. DDD Seoul was about one example of putting that into practice: the agent team in my personal homelab project.
+I was thankful for the good response to something I had worked hard on. However, of the three demos I prepared, I could not show the one I had put the most effort into. I still regret that.
 
-Near the end of DevTalk I said that models and agents may change, but a knowledge base with its sources and decisions remains the starting point for the next agent. I have now applied the same idea to this blog. Every post is also published as [JSON](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.json) and [Markdown](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.md) that AI can read easily. The facts told here as a story, such as the date, the demos, and the lessons, are listed there as fields. The full list is in [llms.txt](/llms.txt), so feel free to let your own agent read it.
+I'm grateful to the leaders and teammates who supported the talk, and to everyone who cheered me on. I also left my thoughts from that day on [LinkedIn](https://lnkd.in/p/gATazebH).
+
+## 4. Looking Back: What Fell Short and Where to Go
+
+I was able to organize a lot of material in a short time. The interviews with AI helped in particular. I had used the same method I use to teach Hermes to prepare a talk.
+
+There were things that fell short too. Fitting six parts into 20 minutes meant moving many stories to the appendix, and I missed the demo I most wanted to show. Next time, I'll take care of what I most want to show first.
+
+## 5. After the Talk: Keep Using, Keep Sharing
+
+The talk ended as the introduction of a case, and afterwards a few colleagues asked me questions. The case was not adopted as a company system. I still use Hermes for my own work in the same way.
+
+And three months later, thankfully, I got another chance. On December 4, I gave my first conference talk outside the company at [DDD Seoul 2026](/en/posts/ddd-seoul-2026-raspberry-pi-ai-agent-team). If DevTalk was about how to use Hermes Agent well, DDD Seoul was about one example of putting it into practice: the agent team in my personal homelab project.
+
+I also tried something small while writing this post. If a knowledge base is well kept, the next agent can start from it. So the posts on this blog now come as [JSON](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.json) and [Markdown](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.md) too, which AI can read easily. The full list is in [llms.txt](/llms.txt). If you're busy, feel free to ask your own assistant to read it for you 🤖.
+
+I'll keep sharing what I learn and growing together with others. Thank you for reading.

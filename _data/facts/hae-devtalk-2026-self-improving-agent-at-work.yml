@@ -45,8 +45,8 @@ advice:
   ko: "읽기 전용 업무 하나로 시작하고, 일주일쯤 틀린 부분을 고치며 쓴다"
   en: "Start with one read-only task, and correct it for about a week"
 lessons:
-  - { ko: "대본을 먼저 쓰면 슬라이드를 덜어낼 기준이 생긴다", en: "A script written first is the yardstick for cutting slides" }
-  - { ko: "꼭 보여 줄 데모 하나를 먼저 정하고 나머지를 배치한다", en: "Choose the one demo that must be shown, then arrange the rest" }
+  - { ko: "AI와의 인터뷰는 발표 준비에도 도움이 된다", en: "Interviews with AI help in preparing a talk too" }
+  - { ko: "꼭 보여 주고 싶은 것부터 챙긴다", en: "Take care of what must be shown first" }
 since_then:
   - change: { ko: "동료 몇 명의 질문을 받음. 발표자는 같은 방식을 자신의 업무에 계속 사용", en: "A few colleagues asked questions. The speaker keeps using the same way of working for their own work" }
   - date: "2026-12-04"
