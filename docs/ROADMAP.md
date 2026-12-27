@@ -2,7 +2,7 @@
 
 Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.changeset](../.changeset).
 
-## v1.1.4
+## v1.2.0
 
 | # | Step | Done when | Status |
 |---|---|---|---|
@@ -10,7 +10,8 @@ Released changes are in [CHANGELOG.md](../CHANGELOG.md). Pending ones are in [.c
 | 2 | Correct two facts | The Widearth savings and the KCNA expiry date are the same everywhere | Done |
 | 3 | Shorter resume | Work and education take one line per organization, and the details are in the portfolio | Done |
 | 4 | Clearer activities | Talks, open source, and reviews are separate groups with dates, in the resume and portfolio | Done |
-| 5 | Talk write-ups | Posts about DDD Seoul 2026 and DevTalk 2026 in Korean and English | Done |
+| 5 | Talk write-ups | Essays about DDD Seoul 2026 and DevTalk 2026 in Korean and English | Done |
+| 6 | The site as data | Each post, the resume, and the portfolio can be read as JSON, and `/llms.txt` leads to all of it ([AI-DATA.md](AI-DATA.md)) | Done |
 
 ## v1.1.3
 
