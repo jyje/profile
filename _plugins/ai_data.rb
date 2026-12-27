@@ -43,6 +43,9 @@ module Jekyll
     end
 
     module Text
+      # The strip_html filter of Liquid, the same one that the templates use
+      HTML = Object.new.extend(Liquid::StandardFilters)
+
       module_function
 
       # The Markdown source without the parts that only the site understands
@@ -85,7 +88,7 @@ module Jekyll
       end
 
       def plain(value)
-        value.to_s.gsub(/<[^>]+>/, '').gsub(/[ \t]+/, ' ').gsub(/ ?\n ?/, "\n").strip
+        HTML.strip_html(value.to_s).gsub(/[ \t]+/, ' ').gsub(/ ?\n ?/, "\n").strip
       end
     end
 
