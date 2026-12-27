@@ -11,13 +11,13 @@ tags:
 description: >
   Looking back on my first conference talk, at DDD Seoul 2026 in December 2026: how I prepared, what I shared, what I could have done better, and what came after.
 image:
-  path: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright.jpg
+  path: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
   width: 1600
   height: 900
   srcset:
-    1600w: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright.jpg
-    800w: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright@0,5x.jpg
-    400w: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright@0,25x.jpg
+    1600w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
+    800w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,5x.jpg
+    400w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,25x.jpg
 comments: true
 ---
 
@@ -59,7 +59,7 @@ I also collected and read the introductions of all the other speakers. I checked
 
 A former colleague introduced me to the Raspberry Pi and gave me one as a gift. That was the start. I bought more one at a time, and it became a cluster of four. It now runs about 150 containers. One board cost about 100,000 won back then, and it costs three or four times that now.
 
-![The Raspberry Pi cluster rack from the talk](/assets/img/blog/ddd-seoul-2026-rack-collage.jpg){:.lead width="800" loading="lazy"}
+![The Raspberry Pi cluster rack from the talk](/assets/img/blog/dddseoul-2026-rack-collage.jpg){:.lead width="800" loading="lazy"}
 The Raspberry Pi cluster rack from the talk. It had gathered a lot of dust, so I took the photos while cleaning it.
 {:.figcaption}
 

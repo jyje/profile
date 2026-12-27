@@ -11,13 +11,13 @@ tags:
 description: >
   2026년 12월 DDD Seoul 2026에서 첫 컨퍼런스 발표를 한 경험을 돌아보며 준비 과정과 발표 내용, 아쉬웠던 점과 그 이후를 정리합니다.
 image:
-  path: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright.jpg
+  path: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
   width: 1600
   height: 900
   srcset:
-    1600w: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright.jpg
-    800w: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright@0,5x.jpg
-    400w: /assets/img/blog/ddd-seoul-2026-logo-pi-hermes-upright@0,25x.jpg
+    1600w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
+    800w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,5x.jpg
+    400w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,25x.jpg
 comments: true
 ---
 
@@ -59,7 +59,7 @@ comments: true
 
 예전 직장 동료가 라즈베리파이를 소개하면서 하나 선물해 주었습니다. 그게 시작이 되어 한 대씩 사 모으다 보니 4대로 된 클러스터가 되었습니다. 지금은 컨테이너 150개 정도를 운영하고 있습니다. 당시에는 한 대에 10만 원 정도였는데 요즘은 서너 배가 되었습니다.
 
-![발표에서 소개한 라즈베리파이 클러스터 랙](/assets/img/blog/ddd-seoul-2026-rack-collage.jpg){:.lead width="800" loading="lazy"}
+![발표에서 소개한 라즈베리파이 클러스터 랙](/assets/img/blog/dddseoul-2026-rack-collage.jpg){:.lead width="800" loading="lazy"}
 발표에서 소개한 라즈베리파이 클러스터 랙. 먼지가 많이 쌓여서 청소하는 김에 촬영했습니다.
 {:.figcaption}
 

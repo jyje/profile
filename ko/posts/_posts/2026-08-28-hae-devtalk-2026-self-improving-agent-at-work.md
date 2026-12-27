@@ -89,7 +89,7 @@ Claude Code나 Codex에도 이런 일을 맡길 수 있지만, 필요한 기능�
 
 발표는 사례 소개로 마무리되었고, 이후에 몇몇 동료분들이 질문을 해 주셨습니다. 이 사례가 회사 시스템으로 도입된 것은 아닙니다. 다만 저는 지금도 같은 방식으로 Hermes를 제 업무에 활용하고 있습니다.
 
-그리고 감사하게도 석 달 뒤에 또 다른 기회를 얻게 되었습니다. 12월 4일 [DDD Seoul 2026](/ko/posts/ddd-seoul-2026-raspberry-pi-ai-agent-team)에서 처음으로 사외 컨퍼런스 발표를 했습니다. DevTalk에서 Hermes Agent를 잘 쓰는 방법을 소개했다면, DDD Seoul에서는 그 사용법을 실천한 사례로 개인 홈랩 프로젝트의 에이전트 팀을 소개했습니다.
+그리고 감사하게도 석 달 뒤에 또 다른 기회를 얻게 되었습니다. 12월 4일 [DDD Seoul 2026](/ko/posts/dddseoul-2026-raspberry-pi-ai-agent-team)에서 처음으로 사외 컨퍼런스 발표를 했습니다. DevTalk에서 Hermes Agent를 잘 쓰는 방법을 소개했다면, DDD Seoul에서는 그 사용법을 실천한 사례로 개인 홈랩 프로젝트의 에이전트 팀을 소개했습니다.
 
 이번에 후기를 쓰면서 작은 시도도 하나 했습니다. 지식기반을 잘 쌓아 두면 다음 에이전트도 그 위에서 시작할 수 있습니다. 그래서 이 블로그의 글도 AI가 읽기 좋은 [JSON](/ko/posts/hae-devtalk-2026-self-improving-agent-at-work.json)과 [Markdown](/ko/posts/hae-devtalk-2026-self-improving-agent-at-work.md)으로 함께 제공하게 되었습니다. 전체 목록은 [llms.txt](/llms.txt)에 있습니다. 바쁘시면 여러분의 비서에게 대신 읽어 달라고 하셔도 좋습니다 🤖.
 

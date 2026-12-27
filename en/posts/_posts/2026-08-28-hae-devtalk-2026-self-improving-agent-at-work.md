@@ -89,7 +89,7 @@ There were things that fell short too. Fitting six parts into 20 minutes meant m
 
 The talk ended as the introduction of a case, and afterwards a few colleagues asked me questions. The case was not adopted as a company system. I still use Hermes for my own work in the same way.
 
-And three months later, thankfully, I got another chance. On December 4, I gave my first conference talk outside the company at [DDD Seoul 2026](/en/posts/ddd-seoul-2026-raspberry-pi-ai-agent-team). If DevTalk was about how to use Hermes Agent well, DDD Seoul was about one example of putting it into practice: the agent team in my personal homelab project.
+And three months later, thankfully, I got another chance. On December 4, I gave my first conference talk outside the company at [DDD Seoul 2026](/en/posts/dddseoul-2026-raspberry-pi-ai-agent-team). If DevTalk was about how to use Hermes Agent well, DDD Seoul was about one example of putting it into practice: the agent team in my personal homelab project.
 
 I also tried something small while writing this post. If a knowledge base is well kept, the next agent can start from it. So the posts on this blog now come as [JSON](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.json) and [Markdown](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.md) too, which AI can read easily. The full list is in [llms.txt](/llms.txt). If you're busy, feel free to ask your own assistant to read it for you 🤖.
 
