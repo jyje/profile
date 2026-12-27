@@ -130,7 +130,7 @@ Next, I plan to make the agent team more stable and, if I get the chance, build 
 
 ## Links
 
-- [Hyundai AutoEver DevTalk 2026 talk: A Self-Improving Agent at Work](/en/posts/devtalk-2026-self-improving-agent-at-work)
+- [Hyundai AutoEver DevTalk 2026 talk: A Self-Improving Agent at Work](/en/posts/hae-devtalk-2026-self-improving-agent-at-work)
 - [Speaker page (DDD Seoul 2026)](https://dddseoul.kr/speakers/jeayoungjeon)
 - [LinkedIn post](https://www.linkedin.com/posts/jyje_dddseoul-dddseoul2026-microsoft-ugcPost-7535058964015665152-pxPG) (in Korean)
 - [jyje/cluster](https://github.com/jyje/cluster), [jyje/hermes-agent-helm](https://github.com/jyje/hermes-agent-helm), [jyje/pifanctl](https://github.com/jyje/pifanctl)

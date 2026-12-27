@@ -9,13 +9,13 @@ tags:
 description: >
   2026년 8월 28일 현대오토에버 사내 행사 DevTalk_AROUND 2026에서 Hermes Agent, LLM 위키, H Chat을 연결해 업무에 안전하게 쓰는 방법을 발표했습니다.
 image:
-  path: /assets/img/blog/devtalk-2026.jpg
+  path: /assets/img/blog/hae-devtalk-2026.jpg
   width: 1600
   height: 900
   srcset:
-    1600w: /assets/img/blog/devtalk-2026.jpg
-    800w: /assets/img/blog/devtalk-2026@0,5x.jpg
-    400w: /assets/img/blog/devtalk-2026@0,25x.jpg
+    1600w: /assets/img/blog/hae-devtalk-2026.jpg
+    800w: /assets/img/blog/hae-devtalk-2026@0,5x.jpg
+    400w: /assets/img/blog/hae-devtalk-2026@0,25x.jpg
 comments: true
 ---
 

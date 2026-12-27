@@ -130,7 +130,7 @@ GitOps의 실무 장점은 세 가지로 정리했습니다. 몰래 고치는 �
 
 ## 링크
 
-- [현대오토에버 DevTalk 2026 발표: 업무에 쓰는 성장형 에이전트](/ko/posts/devtalk-2026-self-improving-agent-at-work)
+- [현대오토에버 DevTalk 2026 발표: 업무에 쓰는 성장형 에이전트](/ko/posts/hae-devtalk-2026-self-improving-agent-at-work)
 - [발표자 소개 (DDD Seoul 2026)](https://dddseoul.kr/speakers/jeayoungjeon)
 - [LinkedIn 후기](https://www.linkedin.com/posts/jyje_dddseoul-dddseoul2026-microsoft-ugcPost-7535058964015665152-pxPG)
 - [jyje/cluster](https://github.com/jyje/cluster), [jyje/hermes-agent-helm](https://github.com/jyje/hermes-agent-helm), [jyje/pifanctl](https://github.com/jyje/pifanctl)

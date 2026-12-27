@@ -9,13 +9,13 @@ tags:
 description: >
   On August 28, 2026 I spoke at DevTalk_AROUND 2026, an internal event at Hyundai AutoEver, about connecting Hermes Agent, an LLM wiki, and H Chat, and using them safely at work.
 image:
-  path: /assets/img/blog/devtalk-2026.jpg
+  path: /assets/img/blog/hae-devtalk-2026.jpg
   width: 1600
   height: 900
   srcset:
-    1600w: /assets/img/blog/devtalk-2026.jpg
-    800w: /assets/img/blog/devtalk-2026@0,5x.jpg
-    400w: /assets/img/blog/devtalk-2026@0,25x.jpg
+    1600w: /assets/img/blog/hae-devtalk-2026.jpg
+    800w: /assets/img/blog/hae-devtalk-2026@0,5x.jpg
+    400w: /assets/img/blog/hae-devtalk-2026@0,25x.jpg
 comments: true
 ---
 
