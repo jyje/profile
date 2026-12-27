@@ -19,6 +19,9 @@ first_conference_talk: true
 talk_language: ko
 planned_minutes: { talk: 30, questions: 10 }
 actual_minutes: { talk: 36, questions: 4 }
+scope:
+  ko: "Hermes Agent 사용법을 실천한 한 사례로, 개인 홈랩 프로젝트의 에이전트 팀을 소개. 회사 프로젝트가 아님"
+  en: "One example of using Hermes Agent: the agent team of a personal homelab project. Not a company project"
 technologies: [Raspberry Pi, Kubernetes, Argo CD, GitHub Actions Runner Controller, Helm, Hermes Agent, GitHub Copilot, Discord]
 preparation:
   - date: "2026-11-05"

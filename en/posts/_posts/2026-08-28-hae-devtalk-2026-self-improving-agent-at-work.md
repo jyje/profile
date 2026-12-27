@@ -22,7 +22,7 @@ comments: true
 * toc
 {:toc .large-only}
 
-On August 28, 2026, I spoke at the AX BP sharing session of DevTalk_AROUND 2026, an internal event at Hyundai AutoEver. The title was **A self-improving agent that raises productivity at work: Hermes Agent + LLM Wiki + H Chat** (translated from Korean). I had one kind of listener in mind: a colleague who has used a coding agent, but has never handed it everyday work such as mail and meeting notes. This is the story from my first note to today, four months later.
+On August 28, 2026, I spoke at the AX BP sharing session of DevTalk_AROUND 2026, an internal event at Hyundai AutoEver. The title was **A self-improving agent that raises productivity at work: Hermes Agent + LLM Wiki + H Chat** (translated from Korean). It was a case talk: how to use Hermes Agent well, plus how to use it inside the company. I had one kind of listener in mind: a colleague who has used a coding agent, but has never handed it everyday work such as mail and meeting notes. This is the story from my first note to today, four months later.
 
 ## Getting ready: writing an agent talk with an agent
 
@@ -44,7 +44,7 @@ Bringing in an assistant is much like working with a new colleague. First I conn
 
 What it learns goes into an LLM wiki. Mail and meeting notes stay as they arrived, and the agent keeps summaries and decisions on top of them, with their sources. Once I asked about a topic that felt familiar, and Hermes brought back a decision from a meeting a year earlier. I had forgotten it. It does not find something every time, but that moment is why I kept using Hermes.
 
-To use an agent at work, it has to be safe. Work documents contain information that must not leave the company, so names, customers, and keys are replaced with aliases before anything reaches the model. The model receives a sentence like "Send SECRET_K2 to USER_Q7 and summarize the outage at ORG_M4." It understands how the parts relate, but not the real values. Those stay in an isolated database and are restored only in an approved local environment. This is not 100% safe either. The detection rules need constant care, and sending mail, changing JIRA, deleting files, and running external commands always need a person's approval.
+To use an agent at work, it has to be safe. Work documents contain information that must not leave the company, so I showed a way to replace names, customers, and keys with aliases before anything reaches the model. The model receives a sentence like "Send SECRET_K2 to USER_Q7 and summarize the outage at ORG_M4." It understands how the parts relate, but not the real values. Those stay in an isolated database and are restored only in an approved local environment. This is not 100% safe either. The detection rules need constant care, and sending mail, changing JIRA, deleting files, and running external commands always need a person's approval.
 
 I closed by suggesting just one thing to try the next day. A single read-only task is enough, such as sorting the mail since yesterday afternoon by importance. You can check the result against the originals in five minutes, and after a week of corrections you have an assistant that knows you fairly well.
 
@@ -60,8 +60,10 @@ Writing the text first was a good choice. When I had to decide what to keep out 
 
 The regret came from wanting too much. Fitting six parts into 20 minutes sent many stories to the appendix. Next time I will choose the one demo I most want to show, and arrange the rest around it.
 
-## Since then: from one agent to four
+## Since then: from a method to an example
 
-"Another chance" came sooner than I expected. On December 4, three months later, I stood on a conference stage outside the company for the first time, at [DDD Seoul 2026](/en/posts/ddd-seoul-2026-raspberry-pi-ai-agent-team). At DevTalk I talked about training one agent as an assistant. At DDD Seoul I talked about four agents working as a team. The advice in the second talk, to start with one and split roles when a pattern appears, is exactly the order I followed.
+The talk ended as the introduction of a case, and a few colleagues came to me with questions afterwards. The case did not become a company system. I still use Hermes for my own work in the way I described.
+
+"Another chance" came sooner than I expected. On December 4, three months later, I stood on a conference stage outside the company for the first time, at [DDD Seoul 2026](/en/posts/ddd-seoul-2026-raspberry-pi-ai-agent-team). DevTalk was about how to use Hermes Agent well. DDD Seoul was about one example of putting that into practice: the agent team in my personal homelab project.
 
 Near the end of DevTalk I said that models and agents may change, but a knowledge base with its sources and decisions remains the starting point for the next agent. I have now applied the same idea to this blog. Every post is also published as [JSON](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.json) and [Markdown](/en/posts/hae-devtalk-2026-self-improving-agent-at-work.md) that AI can read easily. The facts told here as a story, such as the date, the demos, and the lessons, are listed there as fields. The full list is in [llms.txt](/llms.txt), so feel free to let your own agent read it.

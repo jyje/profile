@@ -14,6 +14,9 @@ date: "2026-08-28"
 role: speaker
 talk_language: ko
 planned_minutes: { talk: 20, questions: 20 }
+scope:
+  ko: "Hermes Agent를 잘 쓰는 방법에 사내 활용법을 더한 사례 소개. 회사 시스템에 도입한 사례는 아님"
+  en: "A case talk: how to use Hermes Agent well, plus how to use it inside the company. Not a company rollout"
 audience:
   ko: "코딩 에이전트는 써 봤지만 일상 업무까지 맡겨 본 적은 없는 동료"
   en: "Colleagues who have used a coding agent, but never for everyday work"
@@ -45,8 +48,9 @@ lessons:
   - { ko: "대본을 먼저 쓰면 슬라이드를 덜어낼 기준이 생긴다", en: "A script written first is the yardstick for cutting slides" }
   - { ko: "꼭 보여 줄 데모 하나를 먼저 정하고 나머지를 배치한다", en: "Choose the one demo that must be shown, then arrange the rest" }
 since_then:
+  - change: { ko: "동료 몇 명의 질문을 받음. 발표자는 같은 방식을 자신의 업무에 계속 사용", en: "A few colleagues asked questions. The speaker keeps using the same way of working for their own work" }
   - date: "2026-12-04"
-    change: { ko: "에이전트 팀을 주제로 DDD Seoul 2026에서 첫 외부 컨퍼런스 발표", en: "First conference talk outside the company, at DDD Seoul 2026, about an agent team" }
+    change: { ko: "개인 홈랩의 에이전트 팀을 사례로 DDD Seoul 2026에서 첫 외부 컨퍼런스 발표", en: "First conference talk outside the company, at DDD Seoul 2026, with the agent team of a personal homelab as the example" }
   - date: "2026-12-27"
     change: { ko: "이 블로그의 모든 글을 JSON과 Markdown으로도 공개", en: "Every post of this blog is also published as JSON and Markdown" }
 links:
