@@ -10,6 +10,7 @@
     "generate-pdf": "node scripts/generate-pdf.js",
     "generate-pdf:resume": "node scripts/generate-pdf.js --targets=resume",
     "check:pdf": "node scripts/check-pdf.js",
+    "check:data": "node scripts/check-data.js",
     "check:seo": "node scripts/check-seo-a11y.js",
     "optimize:images": "node scripts/optimize-images.js",
     "build:js": "webpack --mode production --color",

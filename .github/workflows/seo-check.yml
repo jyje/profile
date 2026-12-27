@@ -77,6 +77,9 @@ jobs:
       - name: Run SEO & accessibility checks
         run: npm run check:seo
 
+      - name: Check the data for AI (JSON, Markdown, llms.txt)
+        run: npm run check:data
+
       - name: Install Pretendard font for PDF
         run: scripts/install-pdf-fonts.sh
 

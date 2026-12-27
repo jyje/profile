@@ -49,6 +49,8 @@ profile/
 │   ├── portfolio-ko.yml    # Portfolio data (Korean)
 │   ├── authors.yml         # Author information
 │   ├── social.yml          # Social media links
+│   ├── facts/              # Facts behind a post, for its JSON (same slug, Korean and English in one file)
+│   ├── llms.yml            # Fixed links of /llms.txt
 │   └── ...
 ├── _layouts/               # Layout templates
 │   ├── home.html          # Homepage layout
@@ -75,6 +77,7 @@ profile/
 ├── _fonts/                 # Source of the web font (Pretendard, SIL OFL)
 ├── scripts/                # Build and automation scripts
 │   ├── generate-pdf.js    # PDF generation script (Playwright-based)
+│   ├── check-data.js      # Check of the JSON, Markdown, and llms.txt for AI
 │   ├── check-pdf.js       # PDF lint (fonts, text size, page count, metadata)
 │   ├── release.js         # Site version, changelog, and release notes
 │   ├── build-webfont.js  # Web font reduced to the characters in use (npm run build:font)
@@ -340,6 +343,12 @@ image: /assets/img/path/to/image.jpg
 tags: [tag1, tag2]
 ---
 ```
+
+### The Site as Data (for AI)
+
+`_plugins/ai_data.rb` writes each post as `.json` and `.md`, the resume and portfolio as `.json`, and
+`/data/index.json`; `/llms.txt` lists them. A post about an event or a talk is an essay, not a list, and its
+facts go to `_data/facts/<slug>.yml`. Check the result with `npm run check:data`. Details: `docs/AI-DATA.md`.
 
 ### Multilingual Support
 

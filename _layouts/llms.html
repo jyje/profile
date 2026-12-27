@@ -1,5 +1,6 @@
 ---
 # Layout for llms.txt - plain text/markdown only. Leading/trailing and H2 spacing controlled.
+# The fixed links come from _data/llms.yml, the posts and data files from _plugins/ai_data.rb.
 ---
 {%- assign llms = site.data.llms %}
 {%- assign title = llms.title | default: site.title %}
@@ -12,7 +13,13 @@
 
 {% for section in llms.sections -%}
 {% if section.optional -%}
-## Optional
+{%- for group in llms.documents %}
+{%- assign docs = site.data.ai_data.documents | where: "type", group.type | where: "lang", group.lang %}
+{%- if docs.size > 0 %}## {{ group.heading }}{{ nl }}{{ nl }}
+{%- for doc in docs %}- [{{ doc.title }}]({{ doc.markdown }}): {% if doc.date %}{{ doc.date }}. {% endif %}{{ doc.description }}{{ nl }}
+{%- endfor %}{{ nl }}
+{%- endif %}
+{%- endfor %}## Optional
 {% else -%}
 ## {{ section.heading }}
 {% endif -%}{{ nl }}{{ nl }}
@@ -23,7 +30,8 @@
 {%- endif %}
 {%- endfor %}
 {%- else %}
-{%- if section.heading == "About" %}
+{%- if section.text %}{{ section.text | strip }}{{ nl }}
+{%- elsif section.heading == "About" %}
 {{ site.description | strip_html | strip | truncate: 200 }}{{ nl }}
 {%- endif %}
 {%- endif %}

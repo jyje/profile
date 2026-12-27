@@ -24,3 +24,5 @@
 {% else %}
 <link rel="alternate" href="{{ page.url | absolute_url }}" hreflang="{{ lang | downcase | replace: '_', '-' }}">
 {% endif %}
+{% if page.ai_data.json %}<link rel="alternate" type="application/json" href="{{ page.ai_data.json | absolute_url }}">{% endif %}
+{% if page.ai_data.markdown %}<link rel="alternate" type="text/markdown" href="{{ page.ai_data.markdown | absolute_url }}">{% endif %}
