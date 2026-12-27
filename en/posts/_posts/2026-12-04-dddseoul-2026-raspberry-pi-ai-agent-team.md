@@ -11,13 +11,13 @@ tags:
 description: >
   Looking back on my first conference talk, at DDD Seoul 2026 in December 2026: how I prepared, what I shared, what I could have done better, and what came after.
 image:
-  path: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
+  path: /assets/img/blog/dddseoul-2026-hermes-agent-team.jpg
   width: 1600
   height: 900
   srcset:
-    1600w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright.jpg
-    800w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,5x.jpg
-    400w: /assets/img/blog/dddseoul-2026-logo-pi-hermes-upright@0,25x.jpg
+    1600w: /assets/img/blog/dddseoul-2026-hermes-agent-team.jpg
+    800w: /assets/img/blog/dddseoul-2026-hermes-agent-team@0,5x.jpg
+    400w: /assets/img/blog/dddseoul-2026-hermes-agent-team@0,25x.jpg
 comments: true
 ---
 
