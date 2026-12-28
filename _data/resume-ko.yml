@@ -202,6 +202,7 @@ skills:
     name: AI Platform & AIOps
     keywords:
       - Public/Private LLM
+      - AWS Bedrock
       - AIOps/LLMOps
       - LangSmith
       - Langfuse
@@ -210,6 +211,7 @@ skills:
       - Kubeflow
       - Run:ai
       - Milvus/Qdrant/pgvector
+      - OpenSearch
   -
     name: Cloud-Native Infrastructure
     keywords:
