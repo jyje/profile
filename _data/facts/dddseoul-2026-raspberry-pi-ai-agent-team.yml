@@ -71,12 +71,17 @@ since_then:
   - date: "2026-12-18"
     change: { ko: "Henry를 휴대폰 앱에서 부를 수 있게 구성", en: "Henry can be reached from a phone app" }
   - date: "2026-12-26"
-    change: { ko: "Hermes v1의 루프 방지 기능이 막던 팀 업무 전달을 수정", en: "Fixed team handoffs that the loop guard of Hermes v1 was blocking" }
+    change: { ko: "Hermes v1의 루프 방지 기능이 막던 팀 업무 전달을 수정하고, 다음 날 Discord 예제도 함께 갱신", en: "Fixed team handoffs blocked by the Hermes v1 bot loop guard, and updated the Discord examples the next day" }
     source: "https://github.com/jyje/hermes-agent-helm/pull/548"
   - date: "2026-12-26"
-    change: { ko: "클러스터 데이터베이스를 외부에 백업하고 복원을 시험", en: "Cluster databases are backed up outside, and a restore was tested" }
+    change: { ko: "pifanctl을 1.7.1로 갱신(팬 속도 측정 튐 현상 필터링 등)해 클러스터에 반영", en: "Updated pifanctl to 1.7.1 with fan speed spike filtering and deployed it to the cluster" }
   - date: "2026-12-27"
-    change: { ko: "hermes-agent-helm이 1.30.0(발표 전날)에서 1.37.2로 갱신", en: "hermes-agent-helm went from 1.30.0, the day before the talk, to 1.37.2" }
+    change: { ko: "Grafana, Open WebUI, LiteLLM, Authentik 등 주요 서비스 데이터베이스를 외부에 백업하고 임시 클러스터 복원을 시험", en: "Backed up databases for Grafana, Open WebUI, LiteLLM, and Authentik off-cluster and verified restores in temporary clusters" }
+  - date: "2026-12-27"
+    change: { ko: "발표 당일 잠시 멈추었던 Open WebUI를 2개 레플리카로 복구하고, 새 에이전트 템플릿(jyje/agent)을 클러스터에 올려 Authentik 및 LiteLLM과 연동", en: "Restored Open WebUI to two replicas and deployed the new agent template (jyje/agent) on the cluster with Authentik sign-in and in-cluster LiteLLM models" }
+    source: "https://github.com/jyje/agent"
+  - date: "2026-12-28"
+    change: { ko: "hermes-agent-helm이 1.30.0(발표 전날)에서 1.38.0으로 갱신되었고 upstream 이미지 v1.1.2 반영 및 스타 25개 달성", en: "hermes-agent-helm reached 1.38.0 (from 1.30.0 the day before the talk) with upstream image v1.1.2 merged and 25 stars" }
 next:
   - { ko: "에이전트 팀 안정화", en: "A more stable agent team" }
   - { ko: "GPU를 마련해 Private LLM으로 움직이는 팀", en: "A team on a private LLM with a GPU" }
