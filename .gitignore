@@ -51,3 +51,6 @@ _data/deploy.yml
 .mypy_cache/
 .ruby-lsp/
 tmp/
+
+# Local scratch (excluded from Jekyll build via _config.yml, never tracked)
+temp/

@@ -224,7 +224,7 @@ projects:
             RAG, Tool을 이용한 대화형 Agentic AI 자체개발
         - header: RAG
           content: >
-            다양한 전략의 벡터스토어 지식기반을 구성하여 문맥증강
+            AWS Bedrock, OpenSearch 기반 벡터스토어 지식기반을 구성하여 문맥증강
         - header: 도구 연동
           content: >
             MCP 도구, 도메인 특화 도구를 활용하여 현대오토에버 툴체인 연동, 실행
@@ -244,6 +244,8 @@ projects:
         - RAG
         - LLM
         - VectorDB
+        - AWS Bedrock
+        - OpenSearch
         - MCP
         - Agentic AI
         - AIOps
