@@ -1,6 +1,8 @@
 {% assign google_fonts = site.google_fonts %}
-{% capture style_url %}{{ 'assets/css/hydejack-9.2.1.css' | relative_url }}{% endcapture %}
-{% capture icons_url %}{{ 'assets/icomoon/style.css' | relative_url }}{% endcapture %}
+{% assign asset_rev = site.github.build_revision | slice: 0, 8 %}
+{% if asset_rev == "" %}{% assign asset_rev = site.time | date: "%s" %}{% endif %}
+{% capture style_url %}{{ 'assets/css/hydejack-9.2.1.css' | relative_url }}?v={{ asset_rev }}{% endcapture %}
+{% capture icons_url %}{{ 'assets/icomoon/style.css' | relative_url }}?v={{ asset_rev }}{% endcapture %}
 {% if google_fonts %}
   {% capture fonts_url %}{{ site.google_fonts_url | default:'https://fonts.googleapis.com' }}/css?family={{ google_fonts | uri_escape }}&display=swap{% endcapture %}
 {% endif %}

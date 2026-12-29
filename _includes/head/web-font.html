@@ -1,10 +1,12 @@
 {% if site.data.webfont %}
   {% comment %}Pretendard reduced to the characters in use: scripts/build-webfont.js{% endcomment %}
+  {% assign asset_rev = site.github.build_revision | slice: 0, 8 %}
+  {% if asset_rev == "" %}{% assign asset_rev = site.time | date: "%s" %}{% endif %}
   {% assign web_font_url = '/assets/fonts/jyje-online-' | relative_url %}
-  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}latin.woff2">
-  {% unless page.lang == 'en' %}<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}ko.woff2">{% endunless %}
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}latin.woff2?v={{ asset_rev }}">
+  {% unless page.lang == 'en' %}<link rel="preload" as="font" type="font/woff2" crossorigin href="{{ web_font_url }}ko.woff2?v={{ asset_rev }}">{% endunless %}
   <style>
-    {% for font in site.data.webfont %}@font-face{font-family:"Jyje Online";font-weight:400 900;font-display:swap;src:url("{{ web_font_url }}{{ font.name }}.woff2") format("woff2");unicode-range:{{ font.range }}}{% endfor %}
+    {% for font in site.data.webfont %}@font-face{font-family:"Jyje Online";font-weight:400 900;font-display:swap;src:url("{{ web_font_url }}{{ font.name }}.woff2?v={{ asset_rev }}") format("woff2");unicode-range:{{ font.range }}}{% endfor %}
     .font-wait body{visibility:hidden}
   </style>
   {% comment %}Holds the first paint until the preloaded fonts are ready, for a limited time, so the text does not move.{% endcomment %}
