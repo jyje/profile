@@ -5,5 +5,5 @@ title: Math
 slug: math
 sidebar: true
 description: >
-   My math note
+  Mathematics study notes
 ---

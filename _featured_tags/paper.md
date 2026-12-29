@@ -5,5 +5,5 @@ title: Paper
 slug: paper
 sidebar: true
 description: >
-   Paper Works
+  Research papers and publication notes
 ---

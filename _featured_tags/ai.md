@@ -5,5 +5,5 @@ title: AI
 slug: ai
 sidebar: true
 description: >
-   AI and related topics 🧑‍💻
+  AI systems and related engineering notes
 ---

@@ -5,5 +5,5 @@ title: MAXST
 slug: maxst
 sidebar: true
 description: >
-   Works at [MAXST](https://www.linkedin.com/company/maxst). 
+  MLOps and DevOps engineering at [MAXST](https://www.linkedin.com/company/maxst)
 ---

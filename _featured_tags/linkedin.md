@@ -5,5 +5,5 @@ title: LinkedIn
 slug: linkedin
 sidebar: true
 description: >
-   Articles and updates shared on LinkedIn 🔗
+  Articles and updates shared on LinkedIn
 ---
