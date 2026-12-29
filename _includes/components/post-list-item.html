@@ -4,8 +4,7 @@
 <li class="h4" {% if include.data_tags %}data-tags="{{ include.data_tags }}"{% endif %}>
   <a href="{{ post.url | relative_url }}" class="flip-title">
     <span>
-      {% if post.path contains 'en/' %}🇬🇧 {% elsif post.path contains 'ko/' %}🇰🇷 {% endif %}
-      {{ post.title }}
+      {% if post.path contains 'en/' %}<span class="post-lang-badge" aria-label="English">EN</span>{% elsif post.path contains 'ko/' %}<span class="post-lang-badge" aria-label="한국어">KO</span>{% endif %}{{ post.title }}
     </span>
   </a>
   {% unless site.hydejack.hide_dates %}<time class="faded fine" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date:format }}</time>{% endunless %}

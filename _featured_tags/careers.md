@@ -5,5 +5,5 @@ title: Careers
 slug: careers
 sidebar: true
 description: >
-   My career journey and experiences 🧑‍💻
+  Career milestones and engineering experiences
 ---

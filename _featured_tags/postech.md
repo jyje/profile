@@ -5,5 +5,5 @@ title: POSTECH
 slug: postech
 sidebar: true
 description: >
-   Study in POSTECH
+  Graduate research and study notes at POSTECH
 ---

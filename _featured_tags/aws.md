@@ -5,5 +5,5 @@ title: AWS
 slug: aws
 sidebar: true
 description: >
-   For an in-depth understanding, this is my detailed article related to Amazon Web Services (AWS), covering its features, practical applications. I focus on AWS services including EKS, EC2, S3, and more.
+  Practical notes on Amazon Web Services including EKS, EC2, and S3
 ---

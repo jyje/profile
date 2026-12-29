@@ -5,5 +5,5 @@ title: Awards
 slug: awards
 sidebar: true
 description: >
-   Awards and achievements 🎉
+  Awards and professional recognitions
 ---

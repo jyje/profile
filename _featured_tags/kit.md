@@ -1,9 +1,9 @@
 ---
 layout: tag-collection
 type: tag
-title: kit
+title: KIT
 slug: kit
 sidebar: true
 description: >
-   Study in kit
+  Undergraduate study notes at KIT
 ---
