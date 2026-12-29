@@ -34,33 +34,33 @@ layout: page
   .tag-filter-bar {
     display: flex !important;
     flex-wrap: wrap !important;
-    gap: 0.4rem !important;
+    gap: 0.5rem !important;
     padding: 0 !important;
-    margin-bottom: 1.25rem !important;
+    margin-bottom: 1rem !important;
     align-items: center !important;
   }
 
   .tag-filter-hint {
-    font-size: 0.65rem !important;
-    color: #9ca3af !important;
-    margin: -0.6rem 0 1rem 0 !important;
+    font-size: 0.75rem !important;
+    color: var(--gray, #666) !important;
+    margin: -0.25rem 0 1rem 0 !important;
     opacity: 0 !important;
-    transition: opacity 0.2s ease !important;
+    transition: opacity var(--ui-duration-fast, 150ms) var(--ui-ease, ease) !important;
   }
 
   .tag-filter-bar:hover ~ .tag-filter-hint {
-    opacity: 0.7 !important;
+    opacity: 0.85 !important;
   }
 
   .tag-filter-hint kbd {
     display: inline-block !important;
-    padding: 0.05rem 0.35rem !important;
-    font-size: 0.62rem !important;
+    padding: 1px 6px !important;
+    font-size: 0.75rem !important;
     font-family: inherit !important;
-    border: 1px solid rgba(0, 0, 0, 0.2) !important;
-    border-radius: 4px !important;
-    background: rgba(0, 0, 0, 0.04) !important;
-    color: inherit !important;
+    border: 1px solid var(--ui-hairline, rgba(23, 23, 23, 0.14)) !important;
+    border-radius: var(--ui-radius-sm, 4px) !important;
+    background: var(--ui-surface-raised, #f4f4f5) !important;
+    color: var(--body-color, #171717) !important;
     line-height: 1.4 !important;
   }
 
@@ -75,44 +75,48 @@ layout: page
     appearance: none !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.3rem !important;
-    padding: 0.22rem 0.65rem !important;
-    border: 1px solid rgba(0, 0, 0, 0.28) !important;
-    border-radius: 20px !important;
-    background: transparent !important;
-    color: #4b5563 !important;
-    -webkit-text-fill-color: #4b5563 !important;
-    font-size: 0.72rem !important;
+    gap: 0.375rem !important;
+    padding: 4px 10px !important;
+    border: 1px solid var(--ui-hairline, rgba(23, 23, 23, 0.14)) !important;
+    border-radius: 6px !important;
+    background: var(--body-bg, #fff) !important;
+    color: var(--gray-text, #525252) !important;
+    -webkit-text-fill-color: var(--gray-text, #525252) !important;
+    font-size: 0.75rem !important;
     font-weight: 500 !important;
     font-family: inherit !important;
     cursor: pointer !important;
-    transition: background 0.15s, color 0.15s, border-color 0.15s !important;
+    transition: background-color var(--ui-duration-fast, 150ms) var(--ui-ease, ease),
+      color var(--ui-duration-fast, 150ms) var(--ui-ease, ease),
+      border-color var(--ui-duration-fast, 150ms) var(--ui-ease, ease) !important;
     white-space: nowrap !important;
     line-height: 1.4 !important;
   }
 
   .tag-filter-btn:hover {
-    background: rgba(0, 0, 0, 0.06) !important;
-    border-color: rgba(0, 0, 0, 0.5) !important;
-    color: #111827 !important;
-    -webkit-text-fill-color: #111827 !important;
+    background: var(--ui-surface-raised, #f4f4f5) !important;
+    border-color: rgba(23, 23, 23, 0.25) !important;
+    color: var(--body-color, #171717) !important;
+    -webkit-text-fill-color: var(--body-color, #171717) !important;
+  }
+
+  .tag-filter-btn:focus-visible {
+    outline: 2px solid var(--accent-color) !important;
+    outline-offset: 1px !important;
   }
 
   .tag-filter-btn.active {
-    background: var(--accent-color, #3182ce) !important;
-    border-color: transparent !important;
+    background: var(--accent-color, #680c2c) !important;
+    border-color: var(--accent-color, #680c2c) !important;
     color: #fff !important;
     -webkit-text-fill-color: #fff !important;
     font-weight: 600 !important;
   }
 
-  .tag-filter-btn.active:hover {
-    filter: brightness(1.08) !important;
-  }
-
   .tag-filter-btn .tag-count {
-    font-size: 0.72rem !important;
-    opacity: 0.6 !important;
+    font-size: 0.75rem !important;
+    font-variant-numeric: tabular-nums !important;
+    opacity: 0.7 !important;
     color: inherit !important;
     -webkit-text-fill-color: inherit !important;
   }
@@ -180,7 +184,7 @@ layout: page
   </button>
   {% endfor %}
 </div>
-<p class="tag-filter-hint">⌨️ <kbd>Shift</kbd> + Click to select multiple tags</p>
+<p class="tag-filter-hint"><kbd>Shift</kbd> + Click to select multiple tags</p>
 {% endif %}
 
 <div class="category-view-toggle mb3" role="group" aria-label="View mode">

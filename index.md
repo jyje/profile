@@ -11,10 +11,10 @@ show_language_toggle: true
 현재 [현대오토에버]{:.heading.flip-title} 개발환경플랫폼팀에서 AI 개발을 리드하고 있습니다.
 저는 다음의 전문성을 가지고 있습니다:
 
-- 🤖 **Agentic AI 개발**: Agentic AI 앱과 인프라를 Zero to Product로 만들 수 있습니다. AI Slop이 아닌, AI-Native한 개발 문화를 만듭니다.  
-- 🐳 **클라우드 네이티브 운영**: 클라우드 네이티브 환경에서 Agentic AI 앱과 AIOps, GPU 플랫폼을 구현/운영할 수 있습니다.  
-- 🤝 **팀 리딩**: 10인 내외 팀 프로젝트에서 개발 협업, 아키텍트 및 플랫폼 엔지니어링을 리딩할 수 있습니다.  
-- 🧑‍🎓 **기술지식**: 머신러닝, 컴퓨터비전, 차량기술 연구원 경험을 활용하여 AIOps/MLOps/DevOps 관련 의사 결정에 기여할 수 있습니다.
+- **Agentic AI 개발**: Agentic AI 앱과 인프라를 Zero to Product로 만들 수 있습니다. AI Slop이 아닌, AI-Native한 개발 문화를 만듭니다.
+- **클라우드 네이티브 운영**: 클라우드 네이티브 환경에서 Agentic AI 앱과 AIOps, GPU 플랫폼을 구현/운영할 수 있습니다.
+- **팀 리딩**: 10인 내외 팀 프로젝트에서 개발 협업, 아키텍트 및 플랫폼 엔지니어링을 리딩할 수 있습니다.
+- **기술지식**: 머신러닝, 컴퓨터비전, 차량기술 연구원 경험을 활용하여 AIOps/MLOps/DevOps 관련 의사 결정에 기여할 수 있습니다.
 
 저는 AI와 특화 도메인의 다양한 도전을 꿈꾸고 있습니다. 기여할 수 있는 팀이 있다면 연락 부탁드립니다. 자세한 경력은 [포트폴리오]{:.heading.flip-title}를 참고해 주세요.
 
@@ -22,37 +22,42 @@ show_language_toggle: true
 ---
 - title: 이력서
   icon: icon-clipboard
-  description: 경력, 성과, 자격을 담은 2페이지 요약 문서.
+  description: 경력, 성과, 자격을 담은 2페이지 요약 문서
   link: /ko/resume
   cta: "바로가기 →"
 - title: 포트폴리오
   icon: icon-briefcase
-  description: 프로젝트 중심의 경력 문서.
+  description: 프로젝트 중심의 경력 문서
   link: /ko/portfolio
   cta: "바로가기 →"
 - title: 데모
   icon: icon-rocket
-  description: 작업물 라이브 데모 (Raspberry Pi 클러스터).
+  description: 작업물 라이브 데모 (Raspberry Pi 클러스터)
   link: https://app.jyje.online
   cta: "바로가기 →"
 - title: 포스트
   icon: icon-book
-  description: 기술 포스팅 및 연구 게시물.
+  description: 기술 포스팅 및 연구 게시물
   link: /ko/posts
   cta: "바로가기 →"
 - title: 성과
   icon: icon-trophy
-  description: 주요 전문 활동 및 프로젝트 성과.
+  description: 주요 전문 활동 및 프로젝트 성과
   link: /ko/posts/#tags=achievements
   cta: "바로가기 →"
 - title: 자격증
   icon: icon-certificate
-  description: 전문 자격증 및 인증 내역.
+  description: 전문 자격증 및 인증 내역
   link: /ko/posts/#tags=certifications
+  cta: "바로가기 →"
+- title: 태그
+  icon: icon-price-tags
+  description: 주제별 태그로 모든 포스트 탐색
+  link: /tags
   cta: "바로가기 →"
 - title: 블로그
   icon: icon-bubble
-  description: 커리어와 기술 주제에 대한 개인 블로그.
+  description: 커리어와 기술 주제에 대한 개인 블로그
   link: https://blog.jyje.online
   cta: "바로가기 →"
 ---
@@ -60,12 +65,12 @@ show_language_toggle: true
 
 문의 또는 협업은 [LinkedIn]{:.heading}으로 연락해 주세요.
 
-<div style="margin-top: 5rem;">
+<div class="section-break">
   {% include components/dingbat.html %}
 </div>
 
 
-## 💼 상세 경력
+## 상세 경력
 
 ### 1. 조직별 경력 및 역할
 
@@ -193,7 +198,7 @@ items:
 이 사이트는 저의 전문 프로필 페이지입니다. [이력서]{:.heading.flip-title}와 [포트폴리오]{:.heading.flip-title} 등 경력 문서, 기술과 경험을 담은 [포스트]{:.heading.flip-title}, 그리고 [자격증]{:.heading.flip-title} 기록 등을 담고 있습니다.
 
 
-<div style="margin-top: 5rem;">
+<div class="section-break">
   {% include components/dingbat.html %}
 </div>
 
@@ -227,8 +232,8 @@ items:
 
 {% include components/author.html author=site.data.authors.jyje heading="저자 소개" %}
 
-<div style="margin-top: 7rem;">
+<div class="section-break">
   {% include components/dingbat.html %}
 </div>
 
-![이 사이트의 로고](/assets/icons/icon-128x128.png){:.centered width="128" height="128" style="margin-top:10rem; margin-bottom:10rem;"}
+![이 사이트의 로고](/assets/icons/icon-128x128.png){:.centered .site-mark width="128" height="128"}

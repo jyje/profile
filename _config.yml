@@ -92,7 +92,7 @@ legal:
 
 
 # This text will appear in a `<small>` tag in the footer of every page.
-copyright:             "2023-2026 ⓒ jyje.online by Jeayoung Jeon 🧑‍💻"
+copyright:             "2023-2026 ⓒ jyje.online by Jeayoung Jeon"
 
 # Format of the permalinks
 # permalink:             /posts/:title # /:categories/:year-:month-:day-:title/

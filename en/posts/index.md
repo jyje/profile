@@ -6,7 +6,7 @@ slug: posts
 permalink: /en/posts/
 language: en
 description: >
-  🎉 Articles for good news, achievements, and posts.
+  Articles, achievements, and technical notes
 no_groups: false
 accent_image: 
   background: url('/assets/img/common/biglovecoffee-wall-1.jpg') center/cover

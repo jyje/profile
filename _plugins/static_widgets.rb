@@ -12,11 +12,12 @@ require 'yaml'
 
 module Jekyll
   module StaticWidgets
+    # Neutral slate progression with single brand accent (#680c2c) for current phase
     PHASE_COLORS = {
-      '1' => '#2166ac',
-      '2' => '#1d6a96',
-      '3' => '#1f7a3d',
-      '4' => '#762a83',
+      '1' => '#64748b',
+      '2' => '#475569',
+      '3' => '#334155',
+      '4' => '#193747',
       '5' => '#680c2c',
     }.freeze
 
@@ -43,10 +44,13 @@ module Jekyll
       CGI.escapeHTML(str.to_s)
     end
 
-    def self.render_roadmap(raw_content)
+    def self.render_roadmap(raw_content, lang: 'en')
       content = strip_front_matter_fences(raw_content)
       items = YAML.safe_load(content)
       return nil unless items.is_a?(Array) && !items.empty?
+
+      is_ko = lang.to_s.downcase.start_with?('ko')
+      current_label = is_ko ? '현재' : 'Current'
 
       html = ['<div class="rm-wrap">']
       items.each_with_index do |item, i|
@@ -80,7 +84,7 @@ module Jekyll
         end
 
         html << '<div class="rm-card">'
-        html << '<div class="rm-badge-current">Current</div>' if is_current
+        html << %(<div class="rm-badge-current">#{esc(current_label)}</div>) if is_current
         html << %(<p class="rm-org">#{esc(title)}</p>)
         html << %(<p class="rm-role">#{esc(subtitle)}</p>) unless subtitle.empty?
         html << %(<p class="rm-period">#{esc(period)}</p>) unless period.empty?
@@ -130,12 +134,12 @@ module Jekyll
         pitems = phase_map[pid]
         next if pitems.empty?
 
-        color = PHASE_COLORS[pid] || '#666666'
-        is_current = (pid == '5')
+        color = PHASE_COLORS[pid] || '#525252'
+        is_current = (pid == '5' || phase['current'].to_s == 'true')
         phase_label = is_ko ? (phase['label_ko'] || phase['label']) : phase['label']
 
         html << '<div class="exp-phase">'
-        html << %(<div class="exp-phase-header" style="border-color:#{color};color:#{color};">)
+        html << %(<div class="exp-phase-header" style="color:#{color};">)
         html << %(<span class="exp-phase-dot" style="background:#{color};"></span>)
         html << esc(phase_label)
         html << '</div>'
@@ -146,11 +150,10 @@ module Jekyll
           to_y = now_y if to_y.zero?
           to_str = to_y >= now_y ? (is_ko ? '현재' : 'Present') : to_y.to_s
           card_class = is_current ? 'exp-card exp-card--current' : 'exp-card'
-          name_color = is_current ? 'rgba(255,255,255,0.95)' : color
           skills = item['skills'].to_s.strip
 
-          html << %(<div class="#{card_class}" style="border-left-color:#{color};">)
-          html << %(<p class="exp-name" style="color:#{name_color};">#{esc(item['label'])}</p>)
+          html << %(<div class="#{card_class}">)
+          html << %(<p class="exp-name">#{esc(item['label'])}</p>)
           html << %(<p class="exp-period">#{esc(item['from'])} – #{esc(to_str)}</p>)
           html << %(<p class="exp-skills">#{esc(skills)}</p>) unless skills.empty?
           html << '</div>'
@@ -184,9 +187,10 @@ Jekyll::Hooks.register([:posts, :documents, :pages], :post_render) do |item|
   next unless item.output
 
   if item.output.include?('language-roadmap')
+    lang = item.data['lang'] || item.site.config['lang'] || 'en'
     item.output = item.output.gsub(STATIC_ROADMAP_PATTERN) do
       raw = Regexp.last_match(1) || Regexp.last_match(2)
-      Jekyll::StaticWidgets.render_roadmap(raw.to_s) || Regexp.last_match(0)
+      Jekyll::StaticWidgets.render_roadmap(raw.to_s, lang: lang) || Regexp.last_match(0)
     end
   end
 

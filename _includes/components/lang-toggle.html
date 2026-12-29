@@ -14,7 +14,7 @@
   {%- else -%}
   <span class="lang-toggle-opt is-disabled" aria-disabled="true" title="{{ t.unavailable }}">
   {%- endif -%}
-    <span class="sr-only">한국어</span>🇰🇷
+    <span class="sr-only">한국어</span><span aria-hidden="true">KO</span>
   {%- if ko_state == "link" -%}</a>{%- else -%}</span>{%- endif -%}
   {%- if en_state == "link" -%}
   <a href="{{ en_url | relative_url }}" class="lang-toggle-opt no-push-state no-mark-external" title="{{ t.view_in_en }}">
@@ -23,6 +23,6 @@
   {%- else -%}
   <span class="lang-toggle-opt is-disabled" aria-disabled="true" title="{{ t.unavailable }}">
   {%- endif -%}
-    <span class="sr-only">English</span>🇬🇧
+    <span class="sr-only">English</span><span aria-hidden="true">EN</span>
   {%- if en_state == "link" -%}</a>{%- else -%}</span>{%- endif -%}
 </div>
